@@ -69,6 +69,21 @@ input, select, textarea {
 }
 
 /* -------- Shared Component Styles (moved from inline HTML) -------- */
+.modal-box > .card-header {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 10px;
+}
+.modal-box > .card-header > div:first-child {
+  flex: 1 1 auto;
+}
+.modal-box > .card-header > [data-close] {
+  flex: 0 0 auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+
 .modal-box-wide {
   max-width: min(780px, 100%);
 }

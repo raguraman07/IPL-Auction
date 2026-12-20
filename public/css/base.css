@@ -105,7 +105,7 @@ h1, h2, h3, h4, .font-display {
 }
 
 .animate-in {
-  animation: fade-up 0.26s var(--ease-out) both;
+  animation: fade-up 0.18s var(--ease-out) both;
 }
 
 .player-reveal {
