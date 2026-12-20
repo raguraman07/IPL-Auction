@@ -32,7 +32,11 @@
             }
           },
           "players": {
-            ".indexOn": ["status", "role", "category"],
+            ".indexOn": [
+              "status",
+              "role",
+              "category"
+            ],
             "$playerId": {
               ".write": true,
               ".validate": "newData.hasChildren(['playerId', 'name', 'role', 'basePrice', 'status']) && newData.child('basePrice').val() > 0"
@@ -43,7 +47,10 @@
           },
           "bidHistory": {
             "$playerId": {
-              ".indexOn": ["timestamp", "amount"],
+              ".indexOn": [
+                "timestamp",
+                "amount"
+              ],
               "$bidId": {
                 ".write": "!data.exists()",
                 ".validate": "newData.hasChildren(['bidId', 'playerId', 'teamId', 'amount', 'timestamp']) && newData.child('amount').isNumber() && newData.child('amount').val() > 0"
@@ -51,20 +58,28 @@
             }
           },
           "auctionHistory": {
-            ".indexOn": ["timestamp", "status", "teamId"],
+            ".indexOn": [
+              "timestamp",
+              "status",
+              "teamId"
+            ],
             "$historyId": {
               ".write": "!data.exists()",
               ".validate": "newData.hasChildren(['historyId', 'playerId', 'playerName', 'status', 'timestamp'])"
             }
           },
           "activityLogs": {
-            ".indexOn": ["timestamp"],
+            ".indexOn": [
+              "timestamp"
+            ],
             "$logId": {
               ".write": "!data.exists()"
             }
           },
           "chatMessages": {
-            ".indexOn": ["timestamp"],
+            ".indexOn": [
+              "timestamp"
+            ],
             "$msgId": {
               ".write": "!data.exists()",
               ".validate": "newData.hasChildren(['displayName', 'text', 'timestamp']) && newData.child('text').isString() && newData.child('text').val().length <= 180"
