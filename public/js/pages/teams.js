@@ -8,7 +8,7 @@ import {
 } from '../room-service.js';
 import { renderTopbar, updateNetworkPill, renderConfigBanner } from '../components.js';
 import { escapeHtml, formatINR, showToast, friendlyError } from '../utils.js';
-import { setOfflineBanner } from '../pwa.js';
+import { setOfflineBanner } from '../network.js';
 
 const roomId = getRoomIdFromUrl();
 const participantId = getParticipantId();

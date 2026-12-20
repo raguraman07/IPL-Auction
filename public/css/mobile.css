@@ -1,6 +1,12 @@
 /* ============================================================
-   IPL AUCTION ARENA — Android & Mobile PWA Enhancements
-   Safe-area insets • Touch targets • Horizontal team strip
+   IPL AUCTION ARENA — Responsive Mobile & Android Browser CSS
+   Pure Web Application (No PWA / No App Installation)
+   Breakpoints:
+     - Small mobile:    <= 375px  (360×800, 375×812)
+     - Standard mobile: 376–480px (390×844, 412×915, 430×932)
+     - Large mobile:    481–767px
+     - Tablet:          768–1024px
+     - Desktop:         > 1024px
    ============================================================ */
 
 html, body {
@@ -16,15 +22,17 @@ button, a, input, select, .btn, .team-pick-card, .creator-team-card, .tab-btn {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Safe-area inset support for notched Android phones & gesture nav */
-.topbar {
-  padding-top: env(safe-area-inset-top, 0px);
+/* Prevent focused inputs from hiding behind Android soft keyboard */
+input, select, textarea {
+  scroll-margin-top: 84px;
+  scroll-margin-bottom: 140px;
 }
-.page-main {
-  padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px));
-}
+
+/* Safe-area inset support for notched Android phones */
+.topbar { padding-top: env(safe-area-inset-top, 0px); }
+.page-main { padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px)); }
 .toast-container {
-  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
   right: max(12px, env(safe-area-inset-right, 0px));
   left: max(12px, env(safe-area-inset-left, 0px));
   max-width: 380px;
@@ -39,7 +47,6 @@ button, a, input, select, .btn, .team-pick-card, .creator-team-card, .tab-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
   padding: 9px 14px;
   background: #7f1d1d;
   color: #fecaca;
@@ -49,186 +56,168 @@ button, a, input, select, .btn, .team-pick-card, .creator-team-card, .tab-btn {
   text-align: center;
 }
 
-/* Install App Banner / Button */
-.pwa-install-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+/* Immediate visual tap feedback without hover */
+.btn:active:not(:disabled),
+.team-pick-card:active:not(:disabled),
+.creator-team-card:active:not(:disabled) {
+  transform: scale(0.975);
 }
 
-/* Visual tap ripple/press feel */
-.btn-bid:active:not(:disabled) {
-  transform: scale(0.97);
-  filter: brightness(1.08);
+/* -------- Tablet (768px – 1024px) -------- */
+@media (max-width: 1024px) and (min-width: 768px) {
+  .arena-3col {
+    grid-template-columns: 1fr 1fr;
+  }
+  .arena-teams-col {
+    grid-column: 1 / -1;
+  }
+  .team-mini-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    max-height: none;
+  }
+  .team-select-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .creator-team-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .five-steps-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
-/* Mobile Portrait Optimizations */
-@media (max-width: 760px) {
-  .container {
-    padding: 0 12px;
-  }
+/* -------- Large Mobile (<= 767px) -------- */
+@media (max-width: 767px) {
+  .container { padding: 0 12px; }
+  .card, .glass-card { padding: 14px; border-radius: 14px; }
 
-  .card, .glass-card {
-    padding: 14px;
-    border-radius: 14px;
-  }
+  /* Minimum 44px touch targets & prevent mobile zoom on inputs */
+  .btn { min-height: 44px; }
+  .btn-lg { min-height: 48px; width: 100%; }
+  .btn-bid { min-height: 58px; font-size: 1.28rem; }
+  .input, .select { min-height: 46px; font-size: 16px; }
 
-  .btn {
-    min-height: 46px;
-  }
-
-  .btn-sm {
-    min-height: 38px;
-    padding: 6px 12px;
-  }
-
-  .btn-bid {
-    min-height: 60px;
-    font-size: 1.32rem;
-  }
-
-  .input, .select {
-    min-height: 48px;
-    font-size: 16px; /* Prevents auto-zoom on Android/iOS inputs */
-  }
-
-  /* Home page compact fit on small phones */
-  .home-hero {
-    margin: 20px auto 20px;
-  }
-  .home-logo {
-    width: 56px;
-    height: 56px;
-    margin-bottom: 12px;
-  }
+  /* Responsive Home */
+  .home-hero { margin: 22px auto 22px; }
+  .home-logo { width: 58px; height: 58px; margin-bottom: 12px; }
   .home-cta-row {
     flex-direction: column;
-    width: 100%;
     max-width: 340px;
     margin: 0 auto;
-  }
-  .home-cta-row .btn {
     width: 100%;
   }
+  .five-steps-grid { grid-template-columns: 1fr; gap: 10px; }
 
-  /* Arena dashboard mobile stacking order:
-     Player → Bid & Timer & Place Bid → Horizontal Team Strip → Tabs */
-  .arena-header-bar {
-    padding: 10px 12px;
+  /* Two team cards per row on mobile */
+  .team-select-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .team-pick-card { padding: 16px 10px; gap: 7px; }
+  .team-pick-card img { width: 52px; height: 52px; }
+
+  .creator-team-grid {
+    grid-template-columns: repeat(2, 1fr);
     gap: 8px;
   }
-  .arena-header-bar h1 {
-    font-size: 1.1rem !important;
+
+  /* Responsive Create Room form fields */
+  #create-room-form .form-grid {
+    grid-template-columns: 1fr !important;
   }
 
-  .arena-3col {
-    gap: 12px;
+  /* Room ID banner fits cleanly on mobile */
+  .room-id-banner {
+    width: 100%;
+    justify-content: space-between;
   }
+  .room-id-code { font-size: 1.28rem; letter-spacing: 0.14em; }
 
-  .timer-ring-wrap {
-    width: 88px;
-    height: 88px;
-  }
-  .timer-seconds {
-    font-size: 1.65rem;
-  }
+  /* Lobby */
+  .lobby-grid { grid-template-columns: 1fr; }
+  .participant-row { padding: 10px 12px; }
 
-  /* Horizontal snap scroll for team cards so bidding stays above the fold */
+  /* Live Auction Dashboard:
+     TOP Status → PLAYER → BIDDING + TIMER + PLACE BID → 2-COL TEAMS → TABS */
+  .arena-header-bar { padding: 10px 12px; gap: 8px; }
+  .arena-header-bar h1 { font-size: 1.08rem !important; }
+  .arena-3col { grid-template-columns: 1fr; gap: 12px; }
+
+  .timer-ring-wrap { width: 88px; height: 88px; }
+  .timer-seconds { font-size: 1.65rem; }
+
   .team-mini-list {
-    flex-direction: row !important;
-    max-height: none !important;
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    padding-bottom: 6px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    max-height: none;
+    overflow-y: visible;
     gap: 8px;
   }
   .team-mini-card {
-    min-width: 156px;
-    flex-shrink: 0;
-    scroll-snap-align: start;
     flex-direction: column;
-    align-items: flex-start !important;
-    gap: 6px !important;
-    padding: 10px !important;
+    align-items: flex-start;
+    gap: 5px;
+    padding: 10px;
   }
+  .team-mini-card img { width: 30px; height: 30px; }
 
-  /* Nav bar compact horizontal scroll without wrapping overflow */
-  .nav-links {
-    flex-wrap: nowrap;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-  .nav-links::-webkit-scrollbar {
-    display: none;
-  }
-  .nav-link {
-    padding: 7px 10px;
-    font-size: 0.82rem;
-    white-space: nowrap;
-  }
-
-  /* Tabs full-width scrollable on narrow phones */
-  .tabs {
+  /* Scrollable top nav & bottom tabs without page overflow */
+  .nav-links, .tabs {
     width: 100%;
     flex-wrap: nowrap;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
-  .tabs::-webkit-scrollbar {
-    display: none;
-  }
-  .tab-btn {
-    white-space: nowrap;
-    padding: 8px 12px;
-    flex-shrink: 0;
-  }
+  .nav-links::-webkit-scrollbar, .tabs::-webkit-scrollbar { display: none; }
+  .nav-link { padding: 7px 10px; font-size: 0.82rem; white-space: nowrap; }
+  .tab-btn { white-space: nowrap; padding: 8px 12px; flex-shrink: 0; }
 
-  /* Room ID banner full width on small phones */
-  .room-id-banner {
-    width: 100%;
-    justify-content: space-between;
-  }
-  .room-id-code {
-    font-size: 1.25rem;
-  }
+  /* Results page */
+  .results-teams-grid { grid-template-columns: 1fr; }
 
-  /* Modals slide nicely on small phones */
-  .modal-backdrop {
-    padding: 10px;
-    align-items: flex-end;
-  }
+  /* Modals */
+  .modal-backdrop { padding: 10px; align-items: flex-end; }
   .modal-box {
-    max-height: 88vh;
-    border-radius: 20px 20px 14px 14px;
+    max-height: 90vh;
+    border-radius: 18px 18px 12px 12px;
     padding: 18px;
   }
 }
 
-/* Android Landscape compact height */
-@media (max-height: 520px) and (orientation: landscape) {
-  .topbar {
-    height: 48px;
-  }
-  .arena-3col {
-    grid-template-columns: 1fr 1.1fr !important;
-  }
-  .arena-teams-col {
-    grid-column: 1 / -1;
-  }
-  .team-mini-list {
-    flex-direction: row !important;
-    overflow-x: auto !important;
-  }
-  .team-mini-card {
-    min-width: 150px;
-    flex-shrink: 0;
-  }
+/* -------- Standard Mobile (376px – 480px) -------- */
+@media (max-width: 480px) and (min-width: 376px) {
+  .home-title { font-size: 2.25rem; }
+  .stage-photo-frame { width: 112px !important; height: 136px !important; }
+  .current-bid-amount { font-size: 2.2rem; }
 }
 
-/* Respect low-performance / reduced-motion preference */
+/* -------- Small Mobile (<= 375px: 360×800, 375×812) -------- */
+@media (max-width: 375px) {
+  .container { padding: 0 10px; }
+  .home-title { font-size: 1.95rem; }
+  .home-tagline { font-size: 0.96rem; }
+  .stage-photo-frame { width: 96px !important; height: 116px !important; }
+  .stage-player-name { font-size: 1.4rem !important; }
+  .current-bid-amount { font-size: 1.95rem; }
+  .timer-ring-wrap { width: 76px; height: 76px; }
+  .timer-seconds { font-size: 1.45rem; }
+  .stage-facts, .bid-meta-strip { gap: 6px; }
+  .fact-box { padding: 6px 8px; }
+  .fact-box .value { font-size: 0.85rem; }
+  .team-pick-card strong { font-size: 0.92rem; }
+}
+
+/* -------- Landscape Orientation (short height) -------- */
+@media (max-height: 520px) and (orientation: landscape) {
+  .topbar { height: 48px; }
+  .arena-3col { grid-template-columns: 1fr 1.1fr !important; }
+  .arena-teams-col { grid-column: 1 / -1; }
+  .team-mini-list { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

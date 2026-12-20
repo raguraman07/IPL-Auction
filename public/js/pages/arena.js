@@ -24,7 +24,7 @@ import {
 } from '../components.js';
 import { escapeHtml, formatINR, formatTime, getPlayerPhoto, isOverseas, showToast, friendlyError } from '../utils.js';
 import { isMuted, toggleMuted, playBidSound, playTickSound, playSoldSound, playUnsoldSound } from '../sound.js';
-import { setOfflineBanner } from '../pwa.js';
+import { setOfflineBanner } from '../network.js';
 
 const roomId = getRoomIdFromUrl();
 const participantId = getParticipantId();

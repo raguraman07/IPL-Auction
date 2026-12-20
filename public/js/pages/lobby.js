@@ -12,7 +12,7 @@ import {
 } from '../room-service.js';
 import { renderTopbar, updateNetworkPill, renderConfigBanner, teamChipHtml } from '../components.js';
 import { escapeHtml, showToast, friendlyError } from '../utils.js';
-import { setOfflineBanner } from '../pwa.js';
+import { setOfflineBanner } from '../network.js';
 
 const roomId = getRoomIdFromUrl();
 const participantId = getParticipantId();

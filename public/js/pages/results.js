@@ -3,7 +3,7 @@ import { getDisplayName, getRoomIdFromUrl } from '../session.js';
 import { subscribeConnection, subscribeRoom } from '../room-service.js';
 import { renderTopbar, updateNetworkPill, renderConfigBanner } from '../components.js';
 import { escapeHtml, formatINR, isOverseas, downloadCSV, showToast, getPlayerPhoto } from '../utils.js';
-import { setOfflineBanner } from '../pwa.js';
+import { setOfflineBanner } from '../network.js';
 
 const roomId = getRoomIdFromUrl();
 const displayName = getDisplayName();

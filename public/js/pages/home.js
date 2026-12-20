@@ -4,11 +4,10 @@ import { DEFAULT_CATEGORY_ORDER, createRoom, joinRoom, subscribeConnection } fro
 import { LOCAL_TEAM_LOGOS } from '../assets.js';
 import { renderTopbar, updateNetworkPill, renderConfigBanner } from '../components.js';
 import { escapeHtml, showToast, friendlyError } from '../utils.js';
-import { initInstallPrompt, setOfflineBanner } from '../pwa.js';
+import { setOfflineBanner } from '../network.js';
 
 renderTopbar('home');
 if (!configured) renderConfigBanner();
-initInstallPrompt(document.getElementById('pwa-install-btn'));
 subscribeConnection((online) => {
   updateNetworkPill(online, configured);
   if (configured) setOfflineBanner(online);
