@@ -451,13 +451,72 @@ export async function startAuction(roomId, serverOffsetMs = 0) {
   }
 
   const now = Date.now() + Number(serverOffsetMs || 0);
-  await update(ref(database, roomPath(roomId, 'meta')), {
+  const settings = normalizeSettings(room.settings || {});
+  const allPlayers = Object.values(room.players || {});
+
+  // Pick the first random AVAILABLE player BEFORE switching status to LIVE
+  // so no client ever navigates to arena.html with an empty/stuck PICKING state.
+  let firstPick = null;
+  let activeCategory = settings.categoryOrder[0] || 'Marquee';
+  let activeCategoryIndex = 0;
+
+  for (let i = 0; i < settings.categoryOrder.length; i++) {
+    const cat = settings.categoryOrder[i];
+    const inCat = allPlayers.filter((p) => p.status === 'AVAILABLE' && p.category === cat);
+    if (inCat.length) {
+      firstPick = inCat[Math.floor(Math.random() * inCat.length)];
+      activeCategory = cat;
+      activeCategoryIndex = i;
+      break;
+    }
+  }
+  if (!firstPick) {
+    const fallback = allPlayers.filter((p) => p.status === 'AVAILABLE');
+    if (!fallback.length) throw new Error('No available players found in this room.');
+    firstPick = fallback[Math.floor(Math.random() * fallback.length)];
+    activeCategory = firstPick.category || 'Players';
+  }
+
+  const basePrice = Number(firstPick.basePrice || 2000000);
+  const timerSeconds = settings.auctionDuration;
+  const startUpdates = {};
+  startUpdates[roomPath(roomId, 'meta/status')] = 'LIVE';
+  startUpdates[roomPath(roomId, 'meta/startedAt')] = now;
+  startUpdates[roomPath(roomId, 'meta/updatedAt')] = now;
+  startUpdates[roomPath(roomId, 'meta/activeCategoryIndex')] = activeCategoryIndex;
+  startUpdates[roomPath(roomId, `players/${firstPick.playerId}/status`)] = 'LIVE';
+  startUpdates[roomPath(roomId, 'currentAuction')] = {
     status: 'LIVE',
-    startedAt: now,
+    roundNumber: 1,
+    category: activeCategory,
+    playerId: firstPick.playerId,
+    playerName: firstPick.name,
+    photoUrl: firstPick.photoUrl || '',
+    nationality: firstPick.nationality || firstPick.country || 'India',
+    age: firstPick.age || '',
+    role: firstPick.role,
+    isOverseas: isOverseas(firstPick),
+    basePrice,
+    currentBid: basePrice,
+    hasBids: false,
+    highestBidTeamId: '',
+    highestBidTeamName: '',
+    highestBidTeamShortName: '',
+    highestBidTeamColor: '',
+    highestBidderName: '',
+    highestBidderTeamLogo: '',
+    bidCount: 0,
+    bidIncrement: settings.bidIncrement,
+    timerSeconds,
+    countdownDeadline: now + timerSeconds * 1000,
+    nextPlayerAt: null,
+    biddingEnabled: true,
     updatedAt: now,
-  });
-  await logRoomActivity(roomId, 'AUCTION_STARTED', 'Auction started! Picking the first player...');
-  await autoPickNextRandomPlayer(roomId, 0, serverOffsetMs);
+    lastResult: null,
+  };
+
+  await update(ref(database), startUpdates);
+  await logRoomActivity(roomId, 'AUCTION_STARTED', `Auction started! First player: [${activeCategory}] ${firstPick.name}.`);
 }
 
 export async function closeRoom(roomId) {
@@ -485,8 +544,11 @@ export async function autoPickNextRandomPlayer(roomId, expectedRound, serverOffs
 
   const lockTx = await runTransaction(ref(database, roomPath(roomId, 'currentAuction')), (current) => {
     if (current === null) return null;
-    if (current.status === 'LIVE' || current.status === 'PICKING') return;
-    if (Number(current.roundNumber || 0) !== Number(expectedRound || 0)) return;
+    if (current.status === 'LIVE' && current.playerId) return;
+    // Allow recovery if another client got stuck in PICKING for >5 seconds
+    const pickingStale = current.status === 'PICKING' && (serverNow - Number(current.updatedAt || 0) > 5000);
+    if (current.status === 'PICKING' && !pickingStale) return;
+    if (!pickingStale && Number(current.roundNumber || 0) !== Number(expectedRound || 0)) return;
     if (current.status === 'RESULT' && current.nextPlayerAt && serverNow < Number(current.nextPlayerAt)) return;
     return {
       ...current,

@@ -51,7 +51,7 @@ const bidHint = document.getElementById('ar-bid-hint');
 const photoEl = document.getElementById('ar-photo');
 const muteBtn = document.getElementById('btn-mute-toggle');
 
-photoEl.addEventListener('error', () => { photoEl.src = './assets/placeholders/player-placeholder.svg'; });
+photoEl.addEventListener('error', () => { photoEl.src = './assets/avatars/default.svg'; });
 
 function syncMuteLabel() {
   muteBtn.textContent = isMuted() ? '🔇 Muted' : '🔊 Sound';
@@ -192,7 +192,7 @@ function renderArena(data) {
     document.getElementById('ar-role-badge').textContent = current.role;
     document.getElementById('ar-type-badge').textContent = current.isOverseas ? 'Overseas' : 'Indian';
     document.getElementById('ar-name').textContent = current.playerName;
-    document.getElementById('ar-country').textContent = current.nationality || '—';
+    document.getElementById('ar-country').textContent = current.nationality || current.country || '—';
     document.getElementById('ar-cat-text').textContent = current.category || '—';
     document.getElementById('ar-age').textContent = current.age ? `${current.age} yrs` : '—';
     document.getElementById('ar-base').textContent = formatINR(current.basePrice);
@@ -325,7 +325,7 @@ function renderMySquad(myTeam, settings) {
             squad.length
               ? squad
                   .sort((a, b) => Number(b.soldPrice || 0) - Number(a.soldPrice || 0))
-                  .map((p) => `<tr><td><div class="squad-player-cell"><img class="squad-player-avatar" src="${escapeHtml(getPlayerPhoto(p))}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.src='./assets/placeholders/player-placeholder.svg'" /><strong>${escapeHtml(p.name)}</strong></div></td><td>${escapeHtml(p.role)}</td><td>${escapeHtml(p.nationality)}${p.isOverseas ? ' <span class="badge badge-blue">OS</span>' : ''}</td><td class="mono" style="color:var(--gold-300);font-weight:700;">${formatINR(p.soldPrice)}</td></tr>`)
+                  .map((p) => `<tr><td><div class="squad-player-cell"><img class="squad-player-avatar" src="${escapeHtml(getPlayerPhoto(p))}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.src='./assets/avatars/default.svg'" /><strong>${escapeHtml(p.name)}</strong></div></td><td>${escapeHtml(p.role)}</td><td>${escapeHtml(p.nationality || p.country || '')}${p.isOverseas ? ' <span class="badge badge-blue">OS</span>' : ''}</td><td class="mono" style="color:var(--gold-300);font-weight:700;">${formatINR(p.soldPrice)}</td></tr>`)
                   .join('')
               : `<tr><td colspan="4" class="card-subtitle" style="text-align:center;padding:18px;">No players bought yet.</td></tr>`
           }
@@ -403,7 +403,11 @@ function startAutoLoop() {
         catch (err) { console.warn('[AutoNext]', err); }
         finally { advanceInFlight = false; }
       }
-    } else if (current.status === 'IDLE' && !advanceInFlight && shouldCoordinate) {
+    } else if (
+      (current.status === 'IDLE' || (current.status === 'PICKING' && serverNow - Number(current.updatedAt || 0) > 5000)) &&
+      !advanceInFlight &&
+      shouldCoordinate
+    ) {
       advanceInFlight = true;
       try { await autoPickNextRandomPlayer(roomId, Number(current.roundNumber || 0), serverOffset); }
       catch (err) { console.warn('[AutoStart]', err); }

@@ -112,7 +112,7 @@ function renderResults(room) {
                   squad.length
                     ? squad
                         .sort((a, b) => Number(b.soldPrice || 0) - Number(a.soldPrice || 0))
-                        .map((p) => `<tr><td><div class="squad-player-cell"><img class="squad-player-avatar" src="${escapeHtml(getPlayerPhoto(p))}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.src='./assets/placeholders/player-placeholder.svg'" /><span>${escapeHtml(p.name)}</span>${p.isOverseas ? ' <span class="badge badge-blue">OS</span>' : ''}</div></td><td class="card-subtitle">${escapeHtml(p.role)}</td><td class="mono" style="color:var(--gold-300);">${formatINR(p.soldPrice)}</td></tr>`)
+                        .map((p) => `<tr><td><div class="squad-player-cell"><img class="squad-player-avatar" src="${escapeHtml(getPlayerPhoto(p))}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.src='./assets/avatars/default.svg'" /><span>${escapeHtml(p.name)}</span>${p.isOverseas ? ' <span class="badge badge-blue">OS</span>' : ''}</div></td><td class="card-subtitle">${escapeHtml(p.role)}</td><td class="mono" style="color:var(--gold-300);">${formatINR(p.soldPrice)}</td></tr>`)
                         .join('')
                     : `<tr><td colspan="3" class="card-subtitle" style="text-align:center;padding:12px;">No players purchased</td></tr>`
                 }
@@ -130,7 +130,7 @@ function renderResults(room) {
     ? unsoldPlayers
         .sort((a, b) => a.name.localeCompare(b.name))
         .map(
-          (p) => `<tr><td><div class="squad-player-cell"><img class="squad-player-avatar" src="${escapeHtml(getPlayerPhoto(p))}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.src='./assets/placeholders/player-placeholder.svg'" /><strong>${escapeHtml(p.name)}</strong></div></td><td>${escapeHtml(p.role)}</td><td>${escapeHtml(p.nationality)}</td><td class="mono">${escapeHtml(p.age)}</td><td class="mono">${formatINR(p.basePrice)}</td></tr>`
+          (p) => `<tr><td><div class="squad-player-cell"><img class="squad-player-avatar" src="${escapeHtml(getPlayerPhoto(p))}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.src='./assets/avatars/default.svg'" /><strong>${escapeHtml(p.name)}</strong></div></td><td>${escapeHtml(p.role)}</td><td>${escapeHtml(p.nationality || p.country || '')}</td><td class="mono">${escapeHtml(p.age)}</td><td class="mono">${formatINR(p.basePrice)}</td></tr>`
         )
         .join('')
     : `<tr><td colspan="5" class="card-subtitle" style="text-align:center;padding:20px;">No unsold players yet.</td></tr>`;

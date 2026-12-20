@@ -3,10 +3,17 @@
  * Zero Firebase Storage dependencies.
  */
 
-export const LOCAL_PLAYERS_DIR = './assets/players/player-images/';
+export const LOCAL_PLAYERS_DIR = './assets/avatars/';
 export const LOCAL_TEAMS_DIR = './assets/teams/';
-export const DEFAULT_PLAYER_ASSET = './assets/placeholders/player-placeholder.svg';
+export const DEFAULT_PLAYER_ASSET = './assets/avatars/default.svg';
 export const DEFAULT_TEAM_ASSET = './assets/placeholders/team-placeholder.svg';
+
+export const ROLE_AVATARS = {
+  Batter: './assets/avatars/batter.svg',
+  Bowler: './assets/avatars/bowler.svg',
+  'All-rounder': './assets/avatars/allrounder.svg',
+  Wicketkeeper: './assets/avatars/wicketkeeper.svg',
+};
 
 export const LOCAL_TEAM_LOGOS = [
   { id: 'csk',  label: 'Chennai Super Kings',         shortName: 'CSK',  path: './assets/teams/csk.png' },
@@ -40,7 +47,9 @@ export function normalizeAssetPath(rawPath) {
 }
 
 export function resolvePlayerImage(player) {
-  return normalizeAssetPath(player?.photoUrl) || DEFAULT_PLAYER_ASSET;
+  const normalized = normalizeAssetPath(player?.photoUrl);
+  if (normalized && normalized.includes('assets/avatars/')) return normalized;
+  return ROLE_AVATARS[player?.role] || DEFAULT_PLAYER_ASSET;
 }
 
 export function resolveTeamLogo(team) {

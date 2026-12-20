@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <rect width="240" height="240" rx="28" fill="#131d33"/>
+  <circle cx="120" cy="120" r="92" stroke="#94a3b8" stroke-opacity="0.28" stroke-width="3" stroke-dasharray="6 6"/>
+  <circle cx="120" cy="88" r="32" fill="#94a3b8" fill-opacity="0.2" stroke="#94a3b8" stroke-width="3"/>
+  <path d="M62 204C66 164 89 140 120 140C151 140 174 164 178 204" fill="#94a3b8" fill-opacity="0.14" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <text x="120" y="226" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="14" fill="#cbd5e1" letter-spacing="2">PLAYER</text>
+</svg>

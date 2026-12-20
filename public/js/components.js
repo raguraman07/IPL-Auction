@@ -187,7 +187,7 @@ export function renderResultOverlay(result) {
       <img
         src="${escapeHtml(getPlayerPhoto(result))}"
         alt="${escapeHtml(result.playerName)}"
-        onerror="this.src='./assets/placeholders/player-placeholder.svg'"
+        onerror="this.src='./assets/avatars/default.svg'"
         style="width:118px;height:118px;border-radius:50%;object-fit:cover;object-position:top center;margin:0 auto 14px;border:3px solid ${isSold ? '#34d399' : '#64748b'};"
       />
       <h2 style="font-size:2rem;text-transform:uppercase;margin-bottom:4px;">${escapeHtml(result.playerName)}</h2>

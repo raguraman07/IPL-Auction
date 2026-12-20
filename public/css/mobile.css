@@ -226,3 +226,33 @@ input, select, textarea {
     scroll-behavior: auto !important;
   }
 }
+
+/* -------- Contain Animations Safely Inside Parent Bounds -------- */
+#ar-player-reveal-box,
+.bid-console-card,
+.result-card,
+.team-mini-card,
+.team-pick-card {
+  overflow: hidden;
+  max-width: 100%;
+}
+
+/* -------- Ultra-Small Mobile (<= 340px: 320×568) -------- */
+@media (max-width: 340px) {
+  .brand { font-size: 1.05rem; }
+  .home-title { font-size: 1.7rem; }
+  .stage-photo-frame { width: 82px !important; height: 98px !important; }
+  .stage-player-name { font-size: 1.25rem !important; }
+  .current-bid-amount { font-size: 1.75rem; }
+  .btn-bid { font-size: 1.12rem; min-height: 52px; }
+  .team-select-grid, .team-mini-list { gap: 6px; }
+  .team-pick-card { padding: 12px 6px; }
+  .result-stamp { font-size: 2.2rem; padding: 2px 14px; }
+}
+
+/* -------- Large Desktop (1440px – 1920px+) -------- */
+@media (min-width: 1440px) {
+  :root { --container-max: 1420px; }
+  .arena-3col { gap: 20px; }
+  .stage-photo-frame { width: 148px; height: 174px; }
+}
