@@ -24,6 +24,7 @@ import {
 } from '../components.js';
 import { escapeHtml, formatINR, formatTime, getPlayerPhoto, isOverseas, showToast, friendlyError } from '../utils.js';
 import { isMuted, toggleMuted, playBidSound, playTickSound, playSoldSound, playUnsoldSound } from '../sound.js';
+import { setOfflineBanner } from '../pwa.js';
 
 const roomId = getRoomIdFromUrl();
 const participantId = getParticipantId();
@@ -69,7 +70,14 @@ if (!configured) {
 }
 
 renderTopbar('arena', { roomId, displayName: savedName });
-subscribeConnection((online) => updateNetworkPill(online, configured));
+let isDbConnected = true;
+
+subscribeConnection((online) => {
+  isDbConnected = online;
+  updateNetworkPill(online, configured);
+  if (configured) setOfflineBanner(online);
+  if (room) updateBidButtonState(getMyTeam(), room.currentAuction, room.settings || {});
+});
 subscribeServerTimeOffset((offset) => { serverOffset = offset; });
 
 window.addEventListener('beforeunload', (e) => {
@@ -341,6 +349,12 @@ function updateBidButtonState(myTeam, current, settings) {
   const osCount = squad.filter((p) => p.isOverseas || isOverseas(p)).length;
   const expired = current.countdownDeadline && Date.now() + serverOffset >= Number(current.countdownDeadline);
 
+  if (!navigator.onLine || !isDbConnected) {
+    bidBtn.disabled = true;
+    bidBtn.textContent = 'Offline — Reconnecting...';
+    bidHint.textContent = 'Bidding is paused until connection returns.';
+    return;
+  }
   if (bidSubmitting) { bidBtn.disabled = true; bidBtn.textContent = 'Placing Bid...'; return; }
   bidBtn.textContent = `Place Bid · ${formatINR(nextBid)}`;
 
@@ -399,12 +413,17 @@ function startAutoLoop() {
 }
 
 bidBtn.addEventListener('click', async () => {
+  if (!navigator.onLine || !isDbConnected) {
+    showToast('You are offline. Cannot place bid until reconnected.', 'error');
+    return;
+  }
   const myTeam = getMyTeam();
   const current = room?.currentAuction;
   if (!myTeam || !current?.playerId || current.status !== 'LIVE' || bidSubmitting) return;
   const nextBid = getNextBidAmount(current, room.settings);
   bidSubmitting = true;
   updateBidButtonState(myTeam, current, room.settings || {});
+  navigator.vibrate?.(35);
   try {
     await placeBid({
       roomId,
