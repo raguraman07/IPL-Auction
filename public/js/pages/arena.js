@@ -192,9 +192,9 @@ function renderArena(data) {
     document.getElementById('ar-role-badge').textContent = current.role;
     document.getElementById('ar-type-badge').textContent = current.isOverseas ? 'Overseas' : 'Indian';
     document.getElementById('ar-name').textContent = current.playerName;
-    document.getElementById('ar-country').textContent = current.nationality || current.country || '—';
+    const flag = current.countryFlag || room.players?.[current.playerId]?.countryFlag || '';
+    document.getElementById('ar-country').textContent = `${flag ? flag + ' ' : ''}${current.nationality || current.country || '—'}`;
     document.getElementById('ar-cat-text').textContent = current.category || '—';
-    document.getElementById('ar-age').textContent = current.age ? `${current.age} yrs` : '—';
     document.getElementById('ar-base').textContent = formatINR(current.basePrice);
 
     const bidEl = document.getElementById('ar-bid');
@@ -469,4 +469,105 @@ document.getElementById('btn-leave-arena').addEventListener('click', () => {
   if (confirm('Leave this live auction and return to the Home page?')) {
     window.location.href = './index.html';
   }
+});
+
+/* ---------- Player Career Statistics Modal (Test / ODI / T20I) ---------- */
+let activeStatsPlayer = null;
+let activeStatsFmt = 'test';
+
+function renderStatsFormat(player, fmt) {
+  const body = document.getElementById('st-format-body');
+  const fmtData = player?.stats?.[fmt];
+  if (!fmtData) {
+    body.innerHTML = `<div class="empty-state" style="padding:24px;"><p class="card-subtitle">Did not play ${fmt.toUpperCase()} international cricket.</p></div>`;
+    return;
+  }
+  const b = fmtData.batting;
+  const bw = fmtData.bowling;
+  const val = (v) => (v === null || v === undefined || v === '' ? '—' : v);
+
+  body.innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      ${
+        b
+          ? `
+        <div>
+          <strong style="font-size:0.86rem;color:var(--gold-300);">Batting</strong>
+          <div class="table-wrap" style="margin-top:6px;">
+            <table class="data-table">
+              <thead><tr><th>Mat</th><th>Inn</th><th>Runs</th><th>HS</th><th>Avg</th><th>SR</th><th>100s</th><th>50s</th></tr></thead>
+              <tbody><tr>
+                <td class="mono">${val(b.matches)}</td><td class="mono">${val(b.innings)}</td>
+                <td class="mono" style="color:var(--gold-300);font-weight:700;">${val(b.runs)}</td>
+                <td class="mono">${val(b.highestScore)}</td><td class="mono">${val(b.average)}</td>
+                <td class="mono">${val(b.strikeRate)}</td><td class="mono">${val(b.hundreds)}</td><td class="mono">${val(b.fifties)}</td>
+              </tr></tbody>
+            </table>
+          </div>
+        </div>`
+          : ''
+      }
+      ${
+        bw
+          ? `
+        <div>
+          <strong style="font-size:0.86rem;color:var(--blue-400);">Bowling</strong>
+          <div class="table-wrap" style="margin-top:6px;">
+            <table class="data-table">
+              <thead><tr><th>Wkts</th><th>Avg</th><th>Econ</th><th>SR</th><th>Best</th><th>5W</th></tr></thead>
+              <tbody><tr>
+                <td class="mono" style="color:#6ee7b7;font-weight:700;">${val(bw.wickets)}</td>
+                <td class="mono">${val(bw.average)}</td><td class="mono">${val(bw.economy)}</td>
+                <td class="mono">${val(bw.strikeRate)}</td><td class="mono">${val(bw.bestBowling)}</td>
+                <td class="mono">${val(bw.fiveWickets)}</td>
+              </tr></tbody>
+            </table>
+          </div>
+        </div>`
+          : ''
+      }
+    </div>
+  `;
+}
+
+document.getElementById('btn-player-stats')?.addEventListener('click', () => {
+  const pid = room?.currentAuction?.playerId;
+  const player = pid ? room?.players?.[pid] : null;
+  if (!player) return;
+  activeStatsPlayer = player;
+  activeStatsFmt = 'test';
+
+  document.getElementById('st-avatar').src = getPlayerPhoto(player);
+  document.getElementById('st-name').textContent = player.name;
+  document.getElementById('st-meta').textContent = `${player.countryFlag || ''} ${player.country || player.nationality} · ${player.role}`;
+  document.getElementById('st-bat-style').textContent = player.battingStyle || '—';
+  document.getElementById('st-bowl-style').textContent = player.bowlingStyle || '—';
+  document.getElementById('st-career').textContent = player.careerYears || '—';
+  document.getElementById('st-status').textContent = player.careerStatus || '—';
+  document.getElementById('st-retrieved').textContent = `Stats retrieved: ${player.statsRetrievedAt || '—'}`;
+  const link = document.getElementById('st-source-link');
+  link.href = player.statsSourceUrl || '#';
+  link.classList.toggle('hidden', !player.statsSourceUrl);
+
+  document.querySelectorAll('#stats-format-tabs .tab-btn').forEach((b) => {
+    b.classList.toggle('active', b.dataset.fmt === 'test');
+  });
+  renderStatsFormat(player, 'test');
+  document.getElementById('stats-modal').classList.remove('hidden');
+});
+
+document.querySelectorAll('#stats-format-tabs .tab-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#stats-format-tabs .tab-btn').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeStatsFmt = btn.dataset.fmt;
+    if (activeStatsPlayer) renderStatsFormat(activeStatsPlayer, activeStatsFmt);
+  });
+});
+
+document.getElementById('st-close-btn')?.addEventListener('click', () => {
+  document.getElementById('stats-modal').classList.add('hidden');
+});
+document.getElementById('stats-modal')?.addEventListener('click', (e) => {
+  if (e.target.id === 'stats-modal') e.target.classList.add('hidden');
 });

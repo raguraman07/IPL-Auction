@@ -69,8 +69,10 @@
             <div class="stage-facts">
               <div class="fact-box"><div class="label">Country</div><div id="ar-country" class="value">—</div></div>
               <div class="fact-box"><div class="label">Category</div><div id="ar-cat-text" class="value">—</div></div>
-              <div class="fact-box"><div class="label">Age</div><div id="ar-age" class="value mono">—</div></div>
               <div class="fact-box"><div class="label">Base Price</div><div id="ar-base" class="value mono" style="color:var(--gold-300);">—</div></div>
+              <div class="fact-box" style="display:flex;align-items:center;justify-content:center;">
+                <button id="btn-player-stats" class="btn btn-sm btn-primary" style="width:100%;" type="button">Statistics</button>
+              </div>
             </div>
           </div>
         </section>
@@ -149,6 +151,42 @@
       </section>
     </div>
   </main>
+
+  <!-- Player Career Statistics Modal (Test / ODI / T20I) -->
+  <div id="stats-modal" class="modal-backdrop hidden">
+    <div class="modal-box modal-box-wide">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <img id="st-avatar" src="./assets/avatars/default.svg" alt="Player Avatar" style="width:52px;height:52px;border-radius:12px;object-fit:cover;border:1px solid var(--border-gold);" />
+          <div>
+            <div id="st-name" class="card-title" style="font-size:1.35rem;">Player Statistics</div>
+            <div id="st-meta" class="card-subtitle">—</div>
+          </div>
+        </div>
+        <button id="st-close-btn" class="btn btn-sm btn-ghost" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <div class="stats-grid" style="margin-bottom:14px;">
+        <div class="stat-card"><span class="stat-label">Batting Style</span><span id="st-bat-style" style="font-weight:600;font-size:0.9rem;">—</span></div>
+        <div class="stat-card"><span class="stat-label">Bowling Style</span><span id="st-bowl-style" style="font-weight:600;font-size:0.9rem;">—</span></div>
+        <div class="stat-card"><span class="stat-label">Career</span><span id="st-career" style="font-weight:600;font-size:0.9rem;">—</span></div>
+        <div class="stat-card"><span class="stat-label">Status</span><span id="st-status" style="font-weight:600;font-size:0.9rem;">—</span></div>
+      </div>
+
+      <div class="tabs" id="stats-format-tabs">
+        <button class="tab-btn active" data-fmt="test" type="button">Test</button>
+        <button class="tab-btn" data-fmt="odi" type="button">ODI</button>
+        <button class="tab-btn" data-fmt="t20i" type="button">T20I</button>
+      </div>
+
+      <div id="st-format-body"></div>
+
+      <div id="st-source-row" class="card-subtitle" style="margin-top:14px;font-size:0.78rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <span id="st-retrieved">Retrieved: —</span>
+        <a id="st-source-link" href="#" target="_blank" rel="noopener noreferrer" style="color:var(--blue-400);text-decoration:underline;">Source Profile ↗</a>
+      </div>
+    </div>
+  </div>
 
   <script type="module" src="./js/pages/arena.js"></script>
 </body>

@@ -1,782 +1,2960 @@
 [
   {
     "playerId": "plr_001",
-    "name": "Aarav Menon",
+    "name": "Virat Kohli",
     "country": "India",
     "nationality": "India",
-    "age": 29,
+    "countryFlag": "🇮🇳",
     "role": "Batter",
     "category": "Marquee",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm medium",
+    "careerYears": "2008–present",
+    "careerStatus": "Active",
     "basePrice": 20000000,
     "isOverseas": false,
     "photoUrl": "./assets/avatars/batter.svg",
-    "status": "AVAILABLE"
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Virat_Kohli",
+    "stats": {
+      "test": {
+        "batting": {
+          "matches": 123,
+          "innings": 210,
+          "runs": 9230,
+          "highestScore": "254*",
+          "average": 46.85,
+          "strikeRate": 55.57,
+          "hundreds": 30,
+          "fifties": 31
+        },
+        "bowling": {
+          "wickets": 0,
+          "average": null,
+          "economy": 2.84,
+          "strikeRate": null,
+          "bestBowling": "—",
+          "fiveWickets": 0
+        }
+      },
+      "odi": {
+        "batting": {
+          "matches": 295,
+          "innings": 283,
+          "runs": 13906,
+          "highestScore": "183",
+          "average": 58.18,
+          "strikeRate": 93.54,
+          "hundreds": 50,
+          "fifties": 72
+        },
+        "bowling": {
+          "wickets": 5,
+          "average": 136.2,
+          "economy": 6.22,
+          "strikeRate": 131.4,
+          "bestBowling": "1/13",
+          "fiveWickets": 0
+        }
+      },
+      "t20i": {
+        "batting": {
+          "matches": 125,
+          "innings": 117,
+          "runs": 4188,
+          "highestScore": "122*",
+          "average": 48.69,
+          "strikeRate": 137.04,
+          "hundreds": 1,
+          "fifties": 38
+        },
+        "bowling": {
+          "wickets": 4,
+          "average": 51,
+          "economy": 8.05,
+          "strikeRate": 38,
+          "bestBowling": "1/13",
+          "fiveWickets": 0
+        }
+      }
+    }
   },
   {
     "playerId": "plr_002",
-    "name": "Vikramaditya Rao",
+    "name": "Rohit Sharma",
     "country": "India",
     "nationality": "India",
-    "age": 31,
-    "role": "All-rounder",
+    "countryFlag": "🇮🇳",
+    "role": "Batter",
     "category": "Marquee",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm off break",
+    "careerYears": "2007–present",
+    "careerStatus": "Active",
     "basePrice": 20000000,
     "isOverseas": false,
-    "photoUrl": "./assets/avatars/allrounder.svg",
-    "status": "AVAILABLE"
+    "photoUrl": "./assets/avatars/batter.svg",
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Rohit_Sharma",
+    "stats": {
+      "test": {
+        "batting": {
+          "matches": 67,
+          "innings": 116,
+          "runs": 4301,
+          "highestScore": "212",
+          "average": 40.57,
+          "strikeRate": 57.05,
+          "hundreds": 12,
+          "fifties": 18
+        },
+        "bowling": {
+          "wickets": 2,
+          "average": 112,
+          "economy": 3.55,
+          "strikeRate": 189,
+          "bestBowling": "1/26",
+          "fiveWickets": 0
+        }
+      },
+      "odi": {
+        "batting": {
+          "matches": 265,
+          "innings": 257,
+          "runs": 10866,
+          "highestScore": "264",
+          "average": 49.16,
+          "strikeRate": 92.43,
+          "hundreds": 31,
+          "fifties": 57
+        },
+        "bowling": {
+          "wickets": 9,
+          "average": 64.33,
+          "economy": 5.21,
+          "strikeRate": 74,
+          "bestBowling": "2/27",
+          "fiveWickets": 0
+        }
+      },
+      "t20i": {
+        "batting": {
+          "matches": 159,
+          "innings": 151,
+          "runs": 4231,
+          "highestScore": "121*",
+          "average": 32.05,
+          "strikeRate": 140.89,
+          "hundreds": 5,
+          "fifties": 32
+        },
+        "bowling": {
+          "wickets": 1,
+          "average": 113,
+          "economy": 9.97,
+          "strikeRate": 68,
+          "bestBowling": "1/22",
+          "fiveWickets": 0
+        }
+      }
+    }
   },
   {
     "playerId": "plr_003",
-    "name": "Liam Caldwell",
-    "country": "Australia",
-    "nationality": "Australia",
-    "age": 28,
-    "role": "All-rounder",
+    "name": "Jasprit Bumrah",
+    "country": "India",
+    "nationality": "India",
+    "countryFlag": "🇮🇳",
+    "role": "Bowler",
     "category": "Marquee",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm fast",
+    "careerYears": "2016–present",
+    "careerStatus": "Active",
     "basePrice": 20000000,
-    "isOverseas": true,
-    "photoUrl": "./assets/avatars/allrounder.svg",
-    "status": "AVAILABLE"
+    "isOverseas": false,
+    "photoUrl": "./assets/avatars/bowler.svg",
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Jasprit_Bumrah",
+    "stats": {
+      "test": {
+        "batting": {
+          "matches": 45,
+          "innings": 67,
+          "runs": 332,
+          "highestScore": "34*",
+          "average": 7.06,
+          "strikeRate": 44.32,
+          "hundreds": 0,
+          "fifties": 0
+        },
+        "bowling": {
+          "wickets": 205,
+          "average": 19.4,
+          "economy": 2.76,
+          "strikeRate": 42,
+          "bestBowling": "6/27",
+          "fiveWickets": 13
+        }
+      },
+      "odi": {
+        "batting": {
+          "matches": 89,
+          "innings": 26,
+          "runs": 91,
+          "highestScore": "16*",
+          "average": 7.58,
+          "strikeRate": 69.46,
+          "hundreds": 0,
+          "fifties": 0
+        },
+        "bowling": {
+          "wickets": 149,
+          "average": 23.55,
+          "economy": 4.59,
+          "strikeRate": 30.7,
+          "bestBowling": "6/19",
+          "fiveWickets": 2
+        }
+      },
+      "t20i": {
+        "batting": {
+          "matches": 70,
+          "innings": 9,
+          "runs": 8,
+          "highestScore": "7",
+          "average": 2.66,
+          "strikeRate": 61.53,
+          "hundreds": 0,
+          "fifties": 0
+        },
+        "bowling": {
+          "wickets": 89,
+          "average": 17.74,
+          "economy": 6.27,
+          "strikeRate": 16.9,
+          "bestBowling": "3/7",
+          "fiveWickets": 0
+        }
+      }
+    }
   },
   {
     "playerId": "plr_004",
-    "name": "Rohan Deshmukh",
-    "country": "India",
-    "nationality": "India",
-    "age": 27,
-    "role": "Wicketkeeper",
+    "name": "Pat Cummins",
+    "country": "Australia",
+    "nationality": "Australia",
+    "countryFlag": "🇦🇺",
+    "role": "Bowler",
     "category": "Marquee",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm fast",
+    "careerYears": "2011–present",
+    "careerStatus": "Active",
     "basePrice": 20000000,
-    "isOverseas": false,
-    "photoUrl": "./assets/avatars/wicketkeeper.svg",
-    "status": "AVAILABLE"
+    "isOverseas": true,
+    "photoUrl": "./assets/avatars/bowler.svg",
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Pat_Cummins",
+    "stats": {
+      "test": {
+        "batting": {
+          "matches": 67,
+          "innings": 96,
+          "runs": 1463,
+          "highestScore": "64*",
+          "average": 16.81,
+          "strikeRate": 46.81,
+          "hundreds": 0,
+          "fifties": 3
+        },
+        "bowling": {
+          "wickets": 294,
+          "average": 22.42,
+          "economy": 2.86,
+          "strikeRate": 46.9,
+          "bestBowling": "6/23",
+          "fiveWickets": 13
+        }
+      },
+      "odi": {
+        "batting": {
+          "matches": 88,
+          "innings": 55,
+          "runs": 513,
+          "highestScore": "37",
+          "average": 14.25,
+          "strikeRate": 81.94,
+          "hundreds": 0,
+          "fifties": 0
+        },
+        "bowling": {
+          "wickets": 141,
+          "average": 28.78,
+          "economy": 5.27,
+          "strikeRate": 32.7,
+          "bestBowling": "5/70",
+          "fiveWickets": 1
+        }
+      },
+      "t20i": {
+        "batting": {
+          "matches": 57,
+          "innings": 26,
+          "runs": 158,
+          "highestScore": "28",
+          "average": 11.28,
+          "strikeRate": 120.61,
+          "hundreds": 0,
+          "fifties": 0
+        },
+        "bowling": {
+          "wickets": 66,
+          "average": 22.57,
+          "economy": 7.36,
+          "strikeRate": 18.3,
+          "bestBowling": "3/15",
+          "fiveWickets": 0
+        }
+      }
+    }
   },
   {
     "playerId": "plr_005",
-    "name": "Daniel Mercer",
+    "name": "Ben Stokes",
     "country": "England",
     "nationality": "England",
-    "age": 30,
-    "role": "Batter",
+    "countryFlag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+    "role": "All-rounder",
     "category": "Marquee",
+    "battingStyle": "Left-hand bat",
+    "bowlingStyle": "Right-arm fast-medium",
+    "careerYears": "2011–present",
+    "careerStatus": "Active",
     "basePrice": 20000000,
     "isOverseas": true,
-    "photoUrl": "./assets/avatars/batter.svg",
-    "status": "AVAILABLE"
+    "photoUrl": "./assets/avatars/allrounder.svg",
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Ben_Stokes",
+    "stats": {
+      "test": {
+        "batting": {
+          "matches": 110,
+          "innings": 199,
+          "runs": 6719,
+          "highestScore": "258",
+          "average": 35.73,
+          "strikeRate": 59.35,
+          "hundreds": 13,
+          "fifties": 35
+        },
+        "bowling": {
+          "wickets": 213,
+          "average": 31.83,
+          "economy": 3.31,
+          "strikeRate": 57.6,
+          "bestBowling": "6/22",
+          "fiveWickets": 4
+        }
+      },
+      "odi": {
+        "batting": {
+          "matches": 114,
+          "innings": 99,
+          "runs": 3463,
+          "highestScore": "182",
+          "average": 41.22,
+          "strikeRate": 95.68,
+          "hundreds": 5,
+          "fifties": 24
+        },
+        "bowling": {
+          "wickets": 74,
+          "average": 42.39,
+          "economy": 6.05,
+          "strikeRate": 42,
+          "bestBowling": "5/61",
+          "fiveWickets": 1
+        }
+      },
+      "t20i": {
+        "batting": {
+          "matches": 43,
+          "innings": 36,
+          "runs": 585,
+          "highestScore": "52*",
+          "average": 21.66,
+          "strikeRate": 128,
+          "hundreds": 0,
+          "fifties": 1
+        },
+        "bowling": {
+          "wickets": 26,
+          "average": 33.15,
+          "economy": 8.39,
+          "strikeRate": 23.6,
+          "bestBowling": "3/26",
+          "fiveWickets": 0
+        }
+      }
+    }
   },
   {
     "playerId": "plr_006",
-    "name": "Karanveer Gill",
-    "country": "India",
-    "nationality": "India",
-    "age": 26,
+    "name": "Rashid Khan",
+    "country": "Afghanistan",
+    "nationality": "Afghanistan",
+    "countryFlag": "🇦🇫",
     "role": "Bowler",
     "category": "Marquee",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm leg break",
+    "careerYears": "2015–present",
+    "careerStatus": "Active",
     "basePrice": 20000000,
-    "isOverseas": false,
+    "isOverseas": true,
     "photoUrl": "./assets/avatars/bowler.svg",
-    "status": "AVAILABLE"
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Rashid_Khan_(cricketer)",
+    "stats": {
+      "test": {
+        "batting": {
+          "matches": 6,
+          "innings": 11,
+          "runs": 152,
+          "highestScore": "51",
+          "average": 15.2,
+          "strikeRate": 62.55,
+          "hundreds": 0,
+          "fifties": 1
+        },
+        "bowling": {
+          "wickets": 45,
+          "average": 20.44,
+          "economy": 2.98,
+          "strikeRate": 41,
+          "bestBowling": "7/66",
+          "fiveWickets": 5
+        }
+      },
+      "odi": {
+        "batting": {
+          "matches": 108,
+          "innings": 72,
+          "runs": 1344,
+          "highestScore": "60*",
+          "average": 19.76,
+          "strikeRate": 105.74,
+          "hundreds": 0,
+          "fifties": 5
+        },
+        "bowling": {
+          "wickets": 195,
+          "average": 19.93,
+          "economy": 4.21,
+          "strikeRate": 28.3,
+          "bestBowling": "7/18",
+          "fiveWickets": 5
+        }
+      },
+      "t20i": {
+        "batting": {
+          "matches": 96,
+          "innings": 57,
+          "runs": 476,
+          "highestScore": "48*",
+          "average": 14.42,
+          "strikeRate": 129.7,
+          "hundreds": 0,
+          "fifties": 0
+        },
+        "bowling": {
+          "wickets": 161,
+          "average": 13.8,
+          "economy": 6.08,
+          "strikeRate": 13.6,
+          "bestBowling": "5/3",
+          "fiveWickets": 2
+        }
+      }
+    }
   },
   {
     "playerId": "plr_007",
-    "name": "Thando Mokoena",
-    "country": "South Africa",
-    "nationality": "South Africa",
-    "age": 29,
-    "role": "Bowler",
+    "name": "Kane Williamson",
+    "country": "New Zealand",
+    "nationality": "New Zealand",
+    "countryFlag": "🇳🇿",
+    "role": "Batter",
     "category": "Marquee",
-    "basePrice": 20000000,
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm off break",
+    "careerYears": "2010–present",
+    "careerStatus": "Active",
+    "basePrice": 15000000,
     "isOverseas": true,
-    "photoUrl": "./assets/avatars/bowler.svg",
-    "status": "AVAILABLE"
+    "photoUrl": "./assets/avatars/batter.svg",
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Kane_Williamson",
+    "stats": {
+      "test": {
+        "batting": {
+          "matches": 105,
+          "innings": 186,
+          "runs": 9276,
+          "highestScore": "251",
+          "average": 54.88,
+          "strikeRate": 51.69,
+          "hundreds": 33,
+          "fifties": 37
+        },
+        "bowling": {
+          "wickets": 30,
+          "average": 40.2,
+          "economy": 3.31,
+          "strikeRate": 72.7,
+          "bestBowling": "4/44",
+          "fiveWickets": 0
+        }
+      },
+      "odi": {
+        "batting": {
+          "matches": 165,
+          "innings": 157,
+          "runs": 6810,
+          "highestScore": "148",
+          "average": 48.64,
+          "strikeRate": 81.2,
+          "hundreds": 13,
+          "fifties": 45
+        },
+        "bowling": {
+          "wickets": 37,
+          "average": 35.4,
+          "economy": 5.38,
+          "strikeRate": 39.4,
+          "bestBowling": "4/22",
+          "fiveWickets": 0
+        }
+      },
+      "t20i": {
+        "batting": {
+          "matches": 93,
+          "innings": 90,
+          "runs": 2575,
+          "highestScore": "95",
+          "average": 33.44,
+          "strikeRate": 123.08,
+          "hundreds": 0,
+          "fifties": 18
+        },
+        "bowling": {
+          "wickets": 6,
+          "average": 27.33,
+          "economy": 8.2,
+          "strikeRate": 20,
+          "bestBowling": "2/16",
+          "fiveWickets": 0
+        }
+      }
+    }
   },
   {
     "playerId": "plr_008",
-    "name": "Siddharth Nair",
+    "name": "Sachin Tendulkar",
     "country": "India",
     "nationality": "India",
-    "age": 28,
+    "countryFlag": "🇮🇳",
     "role": "Batter",
     "category": "Marquee",
-    "basePrice": 15000000,
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm leg break",
+    "careerYears": "1989–2013",
+    "careerStatus": "Retired",
+    "basePrice": 20000000,
     "isOverseas": false,
     "photoUrl": "./assets/avatars/batter.svg",
-    "status": "AVAILABLE"
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Sachin_Tendulkar",
+    "stats": {
+      "test": {
+        "batting": {
+          "matches": 200,
+          "innings": 329,
+          "runs": 15921,
+          "highestScore": "248*",
+          "average": 53.78,
+          "strikeRate": 54.04,
+          "hundreds": 51,
+          "fifties": 68
+        },
+        "bowling": {
+          "wickets": 46,
+          "average": 54.17,
+          "economy": 3.52,
+          "strikeRate": 92.1,
+          "bestBowling": "3/10",
+          "fiveWickets": 0
+        }
+      },
+      "odi": {
+        "batting": {
+          "matches": 463,
+          "innings": 452,
+          "runs": 18426,
+          "highestScore": "200*",
+          "average": 44.83,
+          "strikeRate": 86.23,
+          "hundreds": 49,
+          "fifties": 96
+        },
+        "bowling": {
+          "wickets": 154,
+          "average": 44.48,
+          "economy": 5.1,
+          "strikeRate": 52.2,
+          "bestBowling": "5/32",
+          "fiveWickets": 2
+        }
+      },
+      "t20i": {
+        "batting": {
+          "matches": 1,
+          "innings": 1,
+          "runs": 10,
+          "highestScore": "10",
+          "average": 10,
+          "strikeRate": 83.33,
+          "hundreds": 0,
+          "fifties": 0
+        },
+        "bowling": {
+          "wickets": 1,
+          "average": 12,
+          "economy": 4.8,
+          "strikeRate": 15,
+          "bestBowling": "1/12",
+          "fiveWickets": 0
+        }
+      }
+    }
   },
   {
     "playerId": "plr_009",
-    "name": "Noah Gallagher",
-    "country": "New Zealand",
-    "nationality": "New Zealand",
-    "age": 31,
-    "role": "All-rounder",
-    "category": "Marquee",
+    "name": "Steve Smith",
+    "country": "Australia",
+    "nationality": "Australia",
+    "countryFlag": "🇦🇺",
+    "role": "Batter",
+    "category": "Batters",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm leg break",
+    "careerYears": "2010–present",
+    "careerStatus": "Active",
     "basePrice": 15000000,
     "isOverseas": true,
-    "photoUrl": "./assets/avatars/allrounder.svg",
-    "status": "AVAILABLE"
+    "photoUrl": "./assets/avatars/batter.svg",
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Steve_Smith_(cricketer)",
+    "stats": {
+      "test": {
+        "batting": {
+          "matches": 114,
+          "innings": 204,
+          "runs": 10140,
+          "highestScore": "239",
+          "average": 56.33,
+          "strikeRate": 53.7,
+          "hundreds": 35,
+          "fifties": 41
+        },
+        "bowling": {
+          "wickets": 19,
+          "average": 55.68,
+          "economy": 3.74,
+          "strikeRate": 89.2,
+          "bestBowling": "3/18",
+          "fiveWickets": 0
+        }
+      },
+      "odi": {
+        "batting": {
+          "matches": 165,
+          "innings": 149,
+          "runs": 5662,
+          "highestScore": "164",
+          "average": 43.22,
+          "strikeRate": 87.21,
+          "hundreds": 12,
+          "fifties": 34
+        },
+        "bowling": {
+          "wickets": 28,
+          "average": 34.67,
+          "economy": 5.42,
+          "strikeRate": 38.3,
+          "bestBowling": "3/16",
+          "fiveWickets": 0
+        }
+      },
+      "t20i": {
+        "batting": {
+          "matches": 67,
+          "innings": 55,
+          "runs": 1094,
+          "highestScore": "90",
+          "average": 24.86,
+          "strikeRate": 125.45,
+          "hundreds": 0,
+          "fifties": 5
+        },
+        "bowling": {
+          "wickets": 17,
+          "average": 22.17,
+          "economy": 7.69,
+          "strikeRate": 17.2,
+          "bestBowling": "3/20",
+          "fiveWickets": 0
+        }
+      }
+    }
   },
   {
     "playerId": "plr_010",
-    "name": "Zain Qureshi",
-    "country": "Afghanistan",
-    "nationality": "Afghanistan",
-    "age": 25,
-    "role": "Bowler",
-    "category": "Marquee",
+    "name": "Joe Root",
+    "country": "England",
+    "nationality": "England",
+    "countryFlag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+    "role": "Batter",
+    "category": "Batters",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm off break",
+    "careerYears": "2012–present",
+    "careerStatus": "Active",
     "basePrice": 15000000,
     "isOverseas": true,
-    "photoUrl": "./assets/avatars/bowler.svg",
-    "status": "AVAILABLE"
+    "photoUrl": "./assets/avatars/batter.svg",
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Joe_Root",
+    "stats": {
+      "test": {
+        "batting": {
+          "matches": 152,
+          "innings": 278,
+          "runs": 12972,
+          "highestScore": "262",
+          "average": 50.87,
+          "strikeRate": 57.2,
+          "hundreds": 36,
+          "fifties": 65
+        },
+        "bowling": {
+          "wickets": 71,
+          "average": 45.28,
+          "economy": 3.31,
+          "strikeRate": 82,
+          "bestBowling": "5/8",
+          "fiveWickets": 1
+        }
+      },
+      "odi": {
+        "batting": {
+          "matches": 171,
+          "innings": 160,
+          "runs": 6522,
+          "highestScore": "133*",
+          "average": 47.6,
+          "strikeRate": 86.78,
+          "hundreds": 16,
+          "fifties": 39
+        },
+        "bowling": {
+          "wickets": 27,
+          "average": 58.62,
+          "economy": 5.83,
+          "strikeRate": 60.2,
+          "bestBowling": "3/52",
+          "fiveWickets": 0
+        }
+      },
+      "t20i": {
+        "batting": {
+          "matches": 32,
+          "innings": 30,
+          "runs": 893,
+          "highestScore": "90*",
+          "average": 35.72,
+          "strikeRate": 126.3,
+          "hundreds": 0,
+          "fifties": 5
+        },
+        "bowling": {
+          "wickets": 6,
+          "average": 23.16,
+          "economy": 7.52,
+          "strikeRate": 18.5,
+          "bestBowling": "2/9",
+          "fiveWickets": 0
+        }
+      }
+    }
   },
   {
     "playerId": "plr_011",
-    "name": "Pranav Kulkarni",
-    "country": "India",
-    "nationality": "India",
-    "age": 24,
+    "name": "Babar Azam",
+    "country": "Pakistan",
+    "nationality": "Pakistan",
+    "countryFlag": "🇵🇰",
     "role": "Batter",
     "category": "Batters",
-    "basePrice": 10000000,
-    "isOverseas": false,
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm off break",
+    "careerYears": "2015–present",
+    "careerStatus": "Active",
+    "basePrice": 15000000,
+    "isOverseas": true,
     "photoUrl": "./assets/avatars/batter.svg",
-    "status": "AVAILABLE"
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Babar_Azam",
+    "stats": {
+      "test": {
+        "batting": {
+          "matches": 57,
+          "innings": 104,
+          "runs": 4160,
+          "highestScore": "196",
+          "average": 43.33,
+          "strikeRate": 54.42,
+          "hundreds": 9,
+          "fifties": 29
+        },
+        "bowling": {
+          "wickets": 0,
+          "average": null,
+          "economy": 2,
+          "strikeRate": null,
+          "bestBowling": "—",
+          "fiveWickets": 0
+        }
+      },
+      "odi": {
+        "batting": {
+          "matches": 123,
+          "innings": 120,
+          "runs": 5957,
+          "highestScore": "158",
+          "average": 56.73,
+          "strikeRate": 88.74,
+          "hundreds": 19,
+          "fifties": 34
+        },
+        "bowling": {
+          "wickets": 0,
+          "average": null,
+          "economy": null,
+          "strikeRate": null,
+          "bestBowling": "—",
+          "fiveWickets": 0
+        }
+      },
+      "t20i": {
+        "batting": {
+          "matches": 128,
+          "innings": 121,
+          "runs": 4223,
+          "highestScore": "122",
+          "average": 39.83,
+          "strikeRate": 129.22,
+          "hundreds": 3,
+          "fifties": 36
+        },
+        "bowling": {
+          "wickets": 0,
+          "average": null,
+          "economy": null,
+          "strikeRate": null,
+          "bestBowling": "—",
+          "fiveWickets": 0
+        }
+      }
+    }
   },
   {
     "playerId": "plr_012",
-    "name": "Ishaan Malhotra",
+    "name": "Shubman Gill",
     "country": "India",
     "nationality": "India",
-    "age": 26,
+    "countryFlag": "🇮🇳",
     "role": "Batter",
     "category": "Batters",
-    "basePrice": 10000000,
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm off break",
+    "careerYears": "2019–present",
+    "careerStatus": "Active",
+    "basePrice": 15000000,
     "isOverseas": false,
     "photoUrl": "./assets/avatars/batter.svg",
-    "status": "AVAILABLE"
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Shubman_Gill",
+    "stats": {
+      "test": {
+        "batting": {
+          "matches": 32,
+          "innings": 59,
+          "runs": 1893,
+          "highestScore": "128",
+          "average": 35.05,
+          "strikeRate": 59.56,
+          "hundreds": 5,
+          "fifties": 7
+        },
+        "bowling": {
+          "wickets": 0,
+          "average": null,
+          "economy": 1,
+          "strikeRate": null,
+          "bestBowling": "—",
+          "fiveWickets": 0
+        }
+      },
+      "odi": {
+        "batting": {
+          "matches": 47,
+          "innings": 47,
+          "runs": 2328,
+          "highestScore": "208",
+          "average": 58.2,
+          "strikeRate": 101.74,
+          "hundreds": 6,
+          "fifties": 13
+        },
+        "bowling": {
+          "wickets": 0,
+          "average": null,
+          "economy": 5.5,
+          "strikeRate": null,
+          "bestBowling": "—",
+          "fiveWickets": 0
+        }
+      },
+      "t20i": {
+        "batting": {
+          "matches": 21,
+          "innings": 21,
+          "runs": 578,
+          "highestScore": "126*",
+          "average": 30.42,
+          "strikeRate": 139.27,
+          "hundreds": 1,
+          "fifties": 3
+        },
+        "bowling": {
+          "wickets": 0,
+          "average": null,
+          "economy": null,
+          "strikeRate": null,
+          "bestBowling": "—",
+          "fiveWickets": 0
+        }
+      }
+    }
   },
   {
     "playerId": "plr_013",
-    "name": "Devraj Chawla",
-    "country": "India",
-    "nationality": "India",
-    "age": 23,
+    "name": "David Warner",
+    "country": "Australia",
+    "nationality": "Australia",
+    "countryFlag": "🇦🇺",
     "role": "Batter",
     "category": "Batters",
-    "basePrice": 7500000,
-    "isOverseas": false,
+    "battingStyle": "Left-hand bat",
+    "bowlingStyle": "Right-arm leg break",
+    "careerYears": "2009–2024",
+    "careerStatus": "Retired",
+    "basePrice": 15000000,
+    "isOverseas": true,
     "photoUrl": "./assets/avatars/batter.svg",
-    "status": "AVAILABLE"
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/David_Warner_(cricketer)",
+    "stats": {
+      "test": {
+        "batting": {
+          "matches": 112,
+          "innings": 205,
+          "runs": 8786,
+          "highestScore": "335*",
+          "average": 44.59,
+          "strikeRate": 70.19,
+          "hundreds": 26,
+          "fifties": 37
+        },
+        "bowling": {
+          "wickets": 4,
+          "average": 72.5,
+          "economy": 3.84,
+          "strikeRate": 113,
+          "bestBowling": "2/45",
+          "fiveWickets": 0
+        }
+      },
+      "odi": {
+        "batting": {
+          "matches": 161,
+          "innings": 159,
+          "runs": 6932,
+          "highestScore": "179",
+          "average": 45.3,
+          "strikeRate": 97.26,
+          "hundreds": 22,
+          "fifties": 33
+        },
+        "bowling": {
+          "wickets": 0,
+          "average": null,
+          "economy": 6.75,
+          "strikeRate": null,
+          "bestBowling": "—",
+          "fiveWickets": 0
+        }
+      },
+      "t20i": {
+        "batting": {
+          "matches": 110,
+          "innings": 110,
+          "runs": 3277,
+          "highestScore": "100*",
+          "average": 33.43,
+          "strikeRate": 142.47,
+          "hundreds": 1,
+          "fifties": 28
+        },
+        "bowling": {
+          "wickets": 0,
+          "average": null,
+          "economy": null,
+          "strikeRate": null,
+          "bestBowling": "—",
+          "fiveWickets": 0
+        }
+      }
+    }
   },
   {
     "playerId": "plr_014",
-    "name": "Harshvardhan Joshi",
-    "country": "India",
-    "nationality": "India",
-    "age": 25,
+    "name": "Faf du Plessis",
+    "country": "South Africa",
+    "nationality": "South Africa",
+    "countryFlag": "🇿🇦",
     "role": "Batter",
     "category": "Batters",
-    "basePrice": 7500000,
-    "isOverseas": false,
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm leg break",
+    "careerYears": "2011–2021",
+    "careerStatus": "Retired",
+    "basePrice": 10000000,
+    "isOverseas": true,
     "photoUrl": "./assets/avatars/batter.svg",
-    "status": "AVAILABLE"
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Faf_du_Plessis",
+    "stats": {
+      "test": {
+        "batting": {
+          "matches": 69,
+          "innings": 118,
+          "runs": 4163,
+          "highestScore": "199",
+          "average": 40.02,
+          "strikeRate": 46.96,
+          "hundreds": 10,
+          "fifties": 21
+        },
+        "bowling": {
+          "wickets": 0,
+          "average": null,
+          "economy": 4.76,
+          "strikeRate": null,
+          "bestBowling": "—",
+          "fiveWickets": 0
+        }
+      },
+      "odi": {
+        "batting": {
+          "matches": 143,
+          "innings": 136,
+          "runs": 5507,
+          "highestScore": "185",
+          "average": 47.47,
+          "strikeRate": 88.6,
+          "hundreds": 12,
+          "fifties": 35
+        },
+        "bowling": {
+          "wickets": 2,
+          "average": 94.5,
+          "economy": 5.84,
+          "strikeRate": 97,
+          "bestBowling": "1/8",
+          "fiveWickets": 0
+        }
+      },
+      "t20i": {
+        "batting": {
+          "matches": 50,
+          "innings": 50,
+          "runs": 1528,
+          "highestScore": "119",
+          "average": 35.53,
+          "strikeRate": 134.38,
+          "hundreds": 1,
+          "fifties": 10
+        },
+        "bowling": {
+          "wickets": 0,
+          "average": null,
+          "economy": 11.25,
+          "strikeRate": null,
+          "bestBowling": "—",
+          "fiveWickets": 0
+        }
+      }
+    }
   },
   {
     "playerId": "plr_015",
-    "name": "Ryan Prescott",
-    "country": "Australia",
-    "nationality": "Australia",
-    "age": 27,
-    "role": "Batter",
-    "category": "Batters",
-    "basePrice": 10000000,
-    "isOverseas": true,
-    "photoUrl": "./assets/avatars/batter.svg",
-    "status": "AVAILABLE"
+    "name": "Hardik Pandya",
+    "country": "India",
+    "nationality": "India",
+    "countryFlag": "🇮🇳",
+    "role": "All-rounder",
+    "category": "All-rounders",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm fast-medium",
+    "careerYears": "2016–present",
+    "careerStatus": "Active",
+    "basePrice": 20000000,
+    "isOverseas": false,
+    "photoUrl": "./assets/avatars/allrounder.svg",
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Hardik_Pandya",
+    "stats": {
+      "test": {
+        "batting": {
+          "matches": 11,
+          "innings": 18,
+          "runs": 532,
+          "highestScore": "108",
+          "average": 31.29,
+          "strikeRate": 73.88,
+          "hundreds": 1,
+          "fifties": 4
+        },
+        "bowling": {
+          "wickets": 17,
+          "average": 31.05,
+          "economy": 3.38,
+          "strikeRate": 55.1,
+          "bestBowling": "5/28",
+          "fiveWickets": 1
+        }
+      },
+      "odi": {
+        "batting": {
+          "matches": 86,
+          "innings": 61,
+          "runs": 1769,
+          "highestScore": "92*",
+          "average": 34.01,
+          "strikeRate": 110.35,
+          "hundreds": 0,
+          "fifties": 11
+        },
+        "bowling": {
+          "wickets": 84,
+          "average": 35.23,
+          "economy": 5.56,
+          "strikeRate": 38,
+          "bestBowling": "4/24",
+          "fiveWickets": 0
+        }
+      },
+      "t20i": {
+        "batting": {
+          "matches": 109,
+          "innings": 85,
+          "runs": 1700,
+          "highestScore": "71*",
+          "average": 27.86,
+          "strikeRate": 141.78,
+          "hundreds": 0,
+          "fifties": 4
+        },
+        "bowling": {
+          "wickets": 89,
+          "average": 26.21,
+          "economy": 8.15,
+          "strikeRate": 19.2,
+          "bestBowling": "4/16",
+          "fiveWickets": 0
+        }
+      }
+    }
   },
   {
     "playerId": "plr_016",
-    "name": "Toby Whitaker",
-    "country": "England",
-    "nationality": "England",
-    "age": 26,
-    "role": "Batter",
-    "category": "Batters",
-    "basePrice": 7500000,
-    "isOverseas": true,
-    "photoUrl": "./assets/avatars/batter.svg",
-    "status": "AVAILABLE"
+    "name": "Ravindra Jadeja",
+    "country": "India",
+    "nationality": "India",
+    "countryFlag": "🇮🇳",
+    "role": "All-rounder",
+    "category": "All-rounders",
+    "battingStyle": "Left-hand bat",
+    "bowlingStyle": "Slow left-arm orthodox",
+    "careerYears": "2009–present",
+    "careerStatus": "Active",
+    "basePrice": 20000000,
+    "isOverseas": false,
+    "photoUrl": "./assets/avatars/allrounder.svg",
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Ravindra_Jadeja",
+    "stats": {
+      "test": {
+        "batting": {
+          "matches": 80,
+          "innings": 118,
+          "runs": 3370,
+          "highestScore": "175*",
+          "average": 34.74,
+          "strikeRate": 54.45,
+          "hundreds": 4,
+          "fifties": 22
+        },
+        "bowling": {
+          "wickets": 323,
+          "average": 24.14,
+          "economy": 2.52,
+          "strikeRate": 57.4,
+          "bestBowling": "7/42",
+          "fiveWickets": 15
+        }
+      },
+      "odi": {
+        "batting": {
+          "matches": 197,
+          "innings": 132,
+          "runs": 2756,
+          "highestScore": "87",
+          "average": 32.42,
+          "strikeRate": 85.06,
+          "hundreds": 0,
+          "fifties": 13
+        },
+        "bowling": {
+          "wickets": 220,
+          "average": 36.07,
+          "economy": 4.88,
+          "strikeRate": 44.3,
+          "bestBowling": "5/36",
+          "fiveWickets": 2
+        }
+      },
+      "t20i": {
+        "batting": {
+          "matches": 74,
+          "innings": 41,
+          "runs": 515,
+          "highestScore": "46*",
+          "average": 21.45,
+          "strikeRate": 127.16,
+          "hundreds": 0,
+          "fifties": 0
+        },
+        "bowling": {
+          "wickets": 54,
+          "average": 29.85,
+          "economy": 7.13,
+          "strikeRate": 25,
+          "bestBowling": "3/15",
+          "fiveWickets": 0
+        }
+      }
+    }
   },
   {
     "playerId": "plr_017",
-    "name": "Nikhil Banerjee",
-    "country": "India",
-    "nationality": "India",
-    "age": 22,
-    "role": "Batter",
-    "category": "Batters",
-    "basePrice": 5000000,
-    "isOverseas": false,
-    "photoUrl": "./assets/avatars/batter.svg",
-    "status": "AVAILABLE"
+    "name": "Shakib Al Hasan",
+    "country": "Bangladesh",
+    "nationality": "Bangladesh",
+    "countryFlag": "🇧🇩",
+    "role": "All-rounder",
+    "category": "All-rounders",
+    "battingStyle": "Left-hand bat",
+    "bowlingStyle": "Slow left-arm orthodox",
+    "careerYears": "2006–present",
+    "careerStatus": "Active",
+    "basePrice": 15000000,
+    "isOverseas": true,
+    "photoUrl": "./assets/avatars/allrounder.svg",
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Shakib_Al_Hasan",
+    "stats": {
+      "test": {
+        "batting": {
+          "matches": 71,
+          "innings": 130,
+          "runs": 4609,
+          "highestScore": "217",
+          "average": 37.77,
+          "strikeRate": 61.99,
+          "hundreds": 5,
+          "fifties": 31
+        },
+        "bowling": {
+          "wickets": 246,
+          "average": 31.72,
+          "economy": 3.01,
+          "strikeRate": 63.1,
+          "bestBowling": "7/36",
+          "fiveWickets": 19
+        }
+      },
+      "odi": {
+        "batting": {
+          "matches": 247,
+          "innings": 234,
+          "runs": 7570,
+          "highestScore": "134*",
+          "average": 37.29,
+          "strikeRate": 82.75,
+          "hundreds": 9,
+          "fifties": 56
+        },
+        "bowling": {
+          "wickets": 317,
+          "average": 29.52,
+          "economy": 4.46,
+          "strikeRate": 39.6,
+          "bestBowling": "5/29",
+          "fiveWickets": 4
+        }
+      },
+      "t20i": {
+        "batting": {
+          "matches": 129,
+          "innings": 127,
+          "runs": 2551,
+          "highestScore": "84",
+          "average": 23.19,
+          "strikeRate": 121.18,
+          "hundreds": 0,
+          "fifties": 13
+        },
+        "bowling": {
+          "wickets": 149,
+          "average": 20.91,
+          "economy": 6.81,
+          "strikeRate": 18.4,
+          "bestBowling": "5/20",
+          "fiveWickets": 2
+        }
+      }
+    }
   },
   {
     "playerId": "plr_018",
-    "name": "Aditya Verma",
-    "country": "India",
-    "nationality": "India",
-    "age": 28,
-    "role": "Batter",
-    "category": "Batters",
-    "basePrice": 5000000,
-    "isOverseas": false,
-    "photoUrl": "./assets/avatars/batter.svg",
-    "status": "AVAILABLE"
+    "name": "Glenn Maxwell",
+    "country": "Australia",
+    "nationality": "Australia",
+    "countryFlag": "🇦🇺",
+    "role": "All-rounder",
+    "category": "All-rounders",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm off break",
+    "careerYears": "2012–present",
+    "careerStatus": "Active",
+    "basePrice": 15000000,
+    "isOverseas": true,
+    "photoUrl": "./assets/avatars/allrounder.svg",
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Glenn_Maxwell",
+    "stats": {
+      "test": {
+        "batting": {
+          "matches": 7,
+          "innings": 14,
+          "runs": 339,
+          "highestScore": "104",
+          "average": 26.07,
+          "strikeRate": 61.74,
+          "hundreds": 1,
+          "fifties": 0
+        },
+        "bowling": {
+          "wickets": 8,
+          "average": 42.62,
+          "economy": 3.74,
+          "strikeRate": 68.2,
+          "bestBowling": "4/127",
+          "fiveWickets": 0
+        }
+      },
+      "odi": {
+        "batting": {
+          "matches": 144,
+          "innings": 131,
+          "runs": 3934,
+          "highestScore": "201*",
+          "average": 34.2,
+          "strikeRate": 126.86,
+          "hundreds": 4,
+          "fifties": 23
+        },
+        "bowling": {
+          "wickets": 74,
+          "average": 48.01,
+          "economy": 5.55,
+          "strikeRate": 51.8,
+          "bestBowling": "4/40",
+          "fiveWickets": 0
+        }
+      },
+      "t20i": {
+        "batting": {
+          "matches": 116,
+          "innings": 106,
+          "runs": 2664,
+          "highestScore": "145*",
+          "average": 29.27,
+          "strikeRate": 155.33,
+          "hundreds": 5,
+          "fifties": 11
+        },
+        "bowling": {
+          "wickets": 43,
+          "average": 30.2,
+          "economy": 7.64,
+          "strikeRate": 23.7,
+          "bestBowling": "3/40",
+          "fiveWickets": 0
+        }
+      }
+    }
   },
   {
     "playerId": "plr_019",
-    "name": "Kabelo Dlamini",
-    "country": "South Africa",
-    "nationality": "South Africa",
-    "age": 25,
-    "role": "Batter",
-    "category": "Batters",
-    "basePrice": 7500000,
+    "name": "Andre Russell",
+    "country": "West Indies",
+    "nationality": "West Indies",
+    "countryFlag": "🌴",
+    "role": "All-rounder",
+    "category": "All-rounders",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm fast",
+    "careerYears": "2010–present",
+    "careerStatus": "Active",
+    "basePrice": 15000000,
     "isOverseas": true,
-    "photoUrl": "./assets/avatars/batter.svg",
-    "status": "AVAILABLE"
+    "photoUrl": "./assets/avatars/allrounder.svg",
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Andre_Russell",
+    "stats": {
+      "test": {
+        "batting": {
+          "matches": 1,
+          "innings": 2,
+          "runs": 2,
+          "highestScore": "2",
+          "average": 1,
+          "strikeRate": 15.38,
+          "hundreds": 0,
+          "fifties": 0
+        },
+        "bowling": {
+          "wickets": 1,
+          "average": 104,
+          "economy": 4,
+          "strikeRate": 156,
+          "bestBowling": "1/73",
+          "fiveWickets": 0
+        }
+      },
+      "odi": {
+        "batting": {
+          "matches": 56,
+          "innings": 47,
+          "runs": 1034,
+          "highestScore": "92*",
+          "average": 27.21,
+          "strikeRate": 130.22,
+          "hundreds": 0,
+          "fifties": 4
+        },
+        "bowling": {
+          "wickets": 70,
+          "average": 31.84,
+          "economy": 5.83,
+          "strikeRate": 32.7,
+          "bestBowling": "4/35",
+          "fiveWickets": 0
+        }
+      },
+      "t20i": {
+        "batting": {
+          "matches": 84,
+          "innings": 73,
+          "runs": 1078,
+          "highestScore": "71",
+          "average": 22,
+          "strikeRate": 163.08,
+          "hundreds": 0,
+          "fifties": 3
+        },
+        "bowling": {
+          "wickets": 61,
+          "average": 30.59,
+          "economy": 9.3,
+          "strikeRate": 19.7,
+          "bestBowling": "3/19",
+          "fiveWickets": 0
+        }
+      }
+    }
   },
   {
     "playerId": "plr_020",
-    "name": "Yuvraj Shetty",
-    "country": "India",
-    "nationality": "India",
-    "age": 21,
-    "role": "Batter",
-    "category": "Batters",
-    "basePrice": 3000000,
-    "isOverseas": false,
-    "photoUrl": "./assets/avatars/batter.svg",
-    "status": "AVAILABLE"
+    "name": "Jacques Kallis",
+    "country": "South Africa",
+    "nationality": "South Africa",
+    "countryFlag": "🇿🇦",
+    "role": "All-rounder",
+    "category": "All-rounders",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm fast-medium",
+    "careerYears": "1995–2014",
+    "careerStatus": "Retired",
+    "basePrice": 20000000,
+    "isOverseas": true,
+    "photoUrl": "./assets/avatars/allrounder.svg",
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Jacques_Kallis",
+    "stats": {
+      "test": {
+        "batting": {
+          "matches": 166,
+          "innings": 280,
+          "runs": 13289,
+          "highestScore": "224",
+          "average": 55.37,
+          "strikeRate": 45.97,
+          "hundreds": 45,
+          "fifties": 58
+        },
+        "bowling": {
+          "wickets": 292,
+          "average": 32.65,
+          "economy": 2.82,
+          "strikeRate": 69.2,
+          "bestBowling": "6/54",
+          "fiveWickets": 5
+        }
+      },
+      "odi": {
+        "batting": {
+          "matches": 328,
+          "innings": 314,
+          "runs": 11579,
+          "highestScore": "139",
+          "average": 44.36,
+          "strikeRate": 72.89,
+          "hundreds": 17,
+          "fifties": 86
+        },
+        "bowling": {
+          "wickets": 273,
+          "average": 31.79,
+          "economy": 4.84,
+          "strikeRate": 39.3,
+          "bestBowling": "5/30",
+          "fiveWickets": 2
+        }
+      },
+      "t20i": {
+        "batting": {
+          "matches": 25,
+          "innings": 23,
+          "runs": 666,
+          "highestScore": "73",
+          "average": 35.05,
+          "strikeRate": 119.35,
+          "hundreds": 0,
+          "fifties": 5
+        },
+        "bowling": {
+          "wickets": 12,
+          "average": 27.75,
+          "economy": 7.23,
+          "strikeRate": 23,
+          "bestBowling": "4/15",
+          "fiveWickets": 0
+        }
+      }
+    }
   },
   {
     "playerId": "plr_021",
-    "name": "Kunal Rathore",
+    "name": "MS Dhoni",
     "country": "India",
     "nationality": "India",
-    "age": 27,
-    "role": "All-rounder",
-    "category": "All-rounders",
-    "basePrice": 10000000,
+    "countryFlag": "🇮🇳",
+    "role": "Wicketkeeper",
+    "category": "Wicketkeepers",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm medium",
+    "careerYears": "2004–2019",
+    "careerStatus": "Retired",
+    "basePrice": 20000000,
     "isOverseas": false,
-    "photoUrl": "./assets/avatars/allrounder.svg",
-    "status": "AVAILABLE"
+    "photoUrl": "./assets/avatars/wicketkeeper.svg",
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/MS_Dhoni",
+    "stats": {
+      "test": {
+        "batting": {
+          "matches": 90,
+          "innings": 144,
+          "runs": 4876,
+          "highestScore": "224",
+          "average": 38.09,
+          "strikeRate": 59.11,
+          "hundreds": 6,
+          "fifties": 33
+        },
+        "bowling": {
+          "wickets": 0,
+          "average": null,
+          "economy": 3.5,
+          "strikeRate": null,
+          "bestBowling": "—",
+          "fiveWickets": 0
+        }
+      },
+      "odi": {
+        "batting": {
+          "matches": 350,
+          "innings": 297,
+          "runs": 10773,
+          "highestScore": "183*",
+          "average": 50.57,
+          "strikeRate": 87.56,
+          "hundreds": 10,
+          "fifties": 73
+        },
+        "bowling": {
+          "wickets": 1,
+          "average": 31,
+          "economy": 5.16,
+          "strikeRate": 36,
+          "bestBowling": "1/14",
+          "fiveWickets": 0
+        }
+      },
+      "t20i": {
+        "batting": {
+          "matches": 98,
+          "innings": 85,
+          "runs": 1617,
+          "highestScore": "56",
+          "average": 37.6,
+          "strikeRate": 126.13,
+          "hundreds": 0,
+          "fifties": 2
+        },
+        "bowling": {
+          "wickets": 0,
+          "average": null,
+          "economy": null,
+          "strikeRate": null,
+          "bestBowling": "—",
+          "fiveWickets": 0
+        }
+      }
+    }
   },
   {
     "playerId": "plr_022",
-    "name": "Tejas Bhatia",
-    "country": "India",
-    "nationality": "India",
-    "age": 25,
-    "role": "All-rounder",
-    "category": "All-rounders",
-    "basePrice": 7500000,
-    "isOverseas": false,
-    "photoUrl": "./assets/avatars/allrounder.svg",
-    "status": "AVAILABLE"
+    "name": "Jos Buttler",
+    "country": "England",
+    "nationality": "England",
+    "countryFlag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+    "role": "Wicketkeeper",
+    "category": "Wicketkeepers",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "—",
+    "careerYears": "2011–present",
+    "careerStatus": "Active",
+    "basePrice": 20000000,
+    "isOverseas": true,
+    "photoUrl": "./assets/avatars/wicketkeeper.svg",
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Jos_Buttler",
+    "stats": {
+      "test": {
+        "batting": {
+          "matches": 57,
+          "innings": 100,
+          "runs": 2907,
+          "highestScore": "152",
+          "average": 31.94,
+          "strikeRate": 54.44,
+          "hundreds": 2,
+          "fifties": 18
+        },
+        "bowling": null
+      },
+      "odi": {
+        "batting": {
+          "matches": 181,
+          "innings": 154,
+          "runs": 5022,
+          "highestScore": "162*",
+          "average": 39.54,
+          "strikeRate": 117.11,
+          "hundreds": 11,
+          "fifties": 26
+        },
+        "bowling": null
+      },
+      "t20i": {
+        "batting": {
+          "matches": 129,
+          "innings": 118,
+          "runs": 3389,
+          "highestScore": "101*",
+          "average": 35.67,
+          "strikeRate": 146.51,
+          "hundreds": 1,
+          "fifties": 25
+        },
+        "bowling": null
+      }
+    }
   },
   {
     "playerId": "plr_023",
-    "name": "Samarth Iyer",
+    "name": "Rishabh Pant",
     "country": "India",
     "nationality": "India",
-    "age": 24,
-    "role": "All-rounder",
-    "category": "All-rounders",
-    "basePrice": 7500000,
+    "countryFlag": "🇮🇳",
+    "role": "Wicketkeeper",
+    "category": "Wicketkeepers",
+    "battingStyle": "Left-hand bat",
+    "bowlingStyle": "—",
+    "careerYears": "2017–present",
+    "careerStatus": "Active",
+    "basePrice": 20000000,
     "isOverseas": false,
-    "photoUrl": "./assets/avatars/allrounder.svg",
-    "status": "AVAILABLE"
+    "photoUrl": "./assets/avatars/wicketkeeper.svg",
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Rishabh_Pant",
+    "stats": {
+      "test": {
+        "batting": {
+          "matches": 43,
+          "innings": 75,
+          "runs": 2948,
+          "highestScore": "159*",
+          "average": 42.11,
+          "strikeRate": 73.62,
+          "hundreds": 6,
+          "fifties": 15
+        },
+        "bowling": null
+      },
+      "odi": {
+        "batting": {
+          "matches": 31,
+          "innings": 27,
+          "runs": 871,
+          "highestScore": "125*",
+          "average": 33.5,
+          "strikeRate": 106.21,
+          "hundreds": 1,
+          "fifties": 5
+        },
+        "bowling": null
+      },
+      "t20i": {
+        "batting": {
+          "matches": 76,
+          "innings": 66,
+          "runs": 1209,
+          "highestScore": "65*",
+          "average": 23.25,
+          "strikeRate": 127.26,
+          "hundreds": 0,
+          "fifties": 3
+        },
+        "bowling": null
+      }
+    }
   },
   {
     "playerId": "plr_024",
-    "name": "Owen Callahan",
-    "country": "Australia",
-    "nationality": "Australia",
-    "age": 29,
-    "role": "All-rounder",
-    "category": "All-rounders",
-    "basePrice": 10000000,
+    "name": "Quinton de Kock",
+    "country": "South Africa",
+    "nationality": "South Africa",
+    "countryFlag": "🇿🇦",
+    "role": "Wicketkeeper",
+    "category": "Wicketkeepers",
+    "battingStyle": "Left-hand bat",
+    "bowlingStyle": "—",
+    "careerYears": "2012–present",
+    "careerStatus": "Active",
+    "basePrice": 15000000,
     "isOverseas": true,
-    "photoUrl": "./assets/avatars/allrounder.svg",
-    "status": "AVAILABLE"
+    "photoUrl": "./assets/avatars/wicketkeeper.svg",
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Quinton_de_Kock",
+    "stats": {
+      "test": {
+        "batting": {
+          "matches": 54,
+          "innings": 91,
+          "runs": 3300,
+          "highestScore": "141*",
+          "average": 38.82,
+          "strikeRate": 70.93,
+          "hundreds": 6,
+          "fifties": 22
+        },
+        "bowling": null
+      },
+      "odi": {
+        "batting": {
+          "matches": 155,
+          "innings": 155,
+          "runs": 6770,
+          "highestScore": "178",
+          "average": 45.74,
+          "strikeRate": 96.64,
+          "hundreds": 21,
+          "fifties": 30
+        },
+        "bowling": null
+      },
+      "t20i": {
+        "batting": {
+          "matches": 92,
+          "innings": 91,
+          "runs": 2584,
+          "highestScore": "100",
+          "average": 31.51,
+          "strikeRate": 138.32,
+          "hundreds": 1,
+          "fifties": 16
+        },
+        "bowling": null
+      }
+    }
   },
   {
     "playerId": "plr_025",
-    "name": "Marcus Reid",
-    "country": "West Indies",
-    "nationality": "West Indies",
-    "age": 28,
-    "role": "All-rounder",
-    "category": "All-rounders",
-    "basePrice": 10000000,
+    "name": "Kumar Sangakkara",
+    "country": "Sri Lanka",
+    "nationality": "Sri Lanka",
+    "countryFlag": "🇱🇰",
+    "role": "Wicketkeeper",
+    "category": "Wicketkeepers",
+    "battingStyle": "Left-hand bat",
+    "bowlingStyle": "Right-arm off break",
+    "careerYears": "2000–2015",
+    "careerStatus": "Retired",
+    "basePrice": 20000000,
     "isOverseas": true,
-    "photoUrl": "./assets/avatars/allrounder.svg",
-    "status": "AVAILABLE"
+    "photoUrl": "./assets/avatars/wicketkeeper.svg",
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Kumar_Sangakkara",
+    "stats": {
+      "test": {
+        "batting": {
+          "matches": 134,
+          "innings": 233,
+          "runs": 12400,
+          "highestScore": "319",
+          "average": 57.4,
+          "strikeRate": 54.19,
+          "hundreds": 38,
+          "fifties": 52
+        },
+        "bowling": {
+          "wickets": 0,
+          "average": null,
+          "economy": 2.57,
+          "strikeRate": null,
+          "bestBowling": "—",
+          "fiveWickets": 0
+        }
+      },
+      "odi": {
+        "batting": {
+          "matches": 404,
+          "innings": 380,
+          "runs": 14234,
+          "highestScore": "169",
+          "average": 41.98,
+          "strikeRate": 78.86,
+          "hundreds": 25,
+          "fifties": 93
+        },
+        "bowling": {
+          "wickets": 0,
+          "average": null,
+          "economy": null,
+          "strikeRate": null,
+          "bestBowling": "—",
+          "fiveWickets": 0
+        }
+      },
+      "t20i": {
+        "batting": {
+          "matches": 56,
+          "innings": 53,
+          "runs": 1382,
+          "highestScore": "78",
+          "average": 31.4,
+          "strikeRate": 119.55,
+          "hundreds": 0,
+          "fifties": 8
+        },
+        "bowling": {
+          "wickets": 0,
+          "average": null,
+          "economy": null,
+          "strikeRate": null,
+          "bestBowling": "—",
+          "fiveWickets": 0
+        }
+      }
+    }
   },
   {
     "playerId": "plr_026",
-    "name": "Kabir Sengupta",
-    "country": "India",
-    "nationality": "India",
-    "age": 26,
-    "role": "All-rounder",
-    "category": "All-rounders",
-    "basePrice": 5000000,
-    "isOverseas": false,
-    "photoUrl": "./assets/avatars/allrounder.svg",
-    "status": "AVAILABLE"
+    "name": "Nicholas Pooran",
+    "country": "West Indies",
+    "nationality": "West Indies",
+    "countryFlag": "🌴",
+    "role": "Wicketkeeper",
+    "category": "Wicketkeepers",
+    "battingStyle": "Left-hand bat",
+    "bowlingStyle": "Right-arm off break",
+    "careerYears": "2016–present",
+    "careerStatus": "Active",
+    "basePrice": 15000000,
+    "isOverseas": true,
+    "photoUrl": "./assets/avatars/wicketkeeper.svg",
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Nicholas_Pooran",
+    "stats": {
+      "test": null,
+      "odi": {
+        "batting": {
+          "matches": 61,
+          "innings": 58,
+          "runs": 1983,
+          "highestScore": "118",
+          "average": 39.66,
+          "strikeRate": 99.15,
+          "hundreds": 3,
+          "fifties": 11
+        },
+        "bowling": {
+          "wickets": 6,
+          "average": 29,
+          "economy": 5.14,
+          "strikeRate": 33.8,
+          "bestBowling": "4/48",
+          "fiveWickets": 0
+        }
+      },
+      "t20i": {
+        "batting": {
+          "matches": 106,
+          "innings": 97,
+          "runs": 2275,
+          "highestScore": "98",
+          "average": 26.14,
+          "strikeRate": 136.39,
+          "hundreds": 0,
+          "fifties": 13
+        },
+        "bowling": {
+          "wickets": 0,
+          "average": null,
+          "economy": null,
+          "strikeRate": null,
+          "bestBowling": "—",
+          "fiveWickets": 0
+        }
+      }
+    }
   },
   {
     "playerId": "plr_027",
-    "name": "Anirudh Pillai",
-    "country": "India",
-    "nationality": "India",
-    "age": 29,
-    "role": "All-rounder",
-    "category": "All-rounders",
-    "basePrice": 5000000,
-    "isOverseas": false,
-    "photoUrl": "./assets/avatars/allrounder.svg",
-    "status": "AVAILABLE"
+    "name": "Mitchell Starc",
+    "country": "Australia",
+    "nationality": "Australia",
+    "countryFlag": "🇦🇺",
+    "role": "Bowler",
+    "category": "Fast Bowlers",
+    "battingStyle": "Left-hand bat",
+    "bowlingStyle": "Left-arm fast",
+    "careerYears": "2010–present",
+    "careerStatus": "Active",
+    "basePrice": 20000000,
+    "isOverseas": true,
+    "photoUrl": "./assets/avatars/bowler.svg",
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Mitchell_Starc",
+    "stats": {
+      "test": {
+        "batting": {
+          "matches": 94,
+          "innings": 141,
+          "runs": 2216,
+          "highestScore": "99",
+          "average": 20.51,
+          "strikeRate": 61.5,
+          "hundreds": 0,
+          "fifties": 11
+        },
+        "bowling": {
+          "wickets": 379,
+          "average": 27.6,
+          "economy": 3.41,
+          "strikeRate": 48.5,
+          "bestBowling": "6/48",
+          "fiveWickets": 15
+        }
+      },
+      "odi": {
+        "batting": {
+          "matches": 127,
+          "innings": 75,
+          "runs": 583,
+          "highestScore": "52*",
+          "average": 12.14,
+          "strikeRate": 83.28,
+          "hundreds": 0,
+          "fifties": 1
+        },
+        "bowling": {
+          "wickets": 244,
+          "average": 23.4,
+          "economy": 5.26,
+          "strikeRate": 26.6,
+          "bestBowling": "6/28",
+          "fiveWickets": 9
+        }
+      },
+      "t20i": {
+        "batting": {
+          "matches": 65,
+          "innings": 21,
+          "runs": 98,
+          "highestScore": "14",
+          "average": 8.9,
+          "strikeRate": 91.58,
+          "hundreds": 0,
+          "fifties": 0
+        },
+        "bowling": {
+          "wickets": 79,
+          "average": 23.81,
+          "economy": 7.74,
+          "strikeRate": 18.4,
+          "bestBowling": "4/20",
+          "fiveWickets": 0
+        }
+      }
+    }
   },
   {
     "playerId": "plr_028",
-    "name": "Finley Brooks",
-    "country": "New Zealand",
-    "nationality": "New Zealand",
-    "age": 27,
-    "role": "All-rounder",
-    "category": "All-rounders",
-    "basePrice": 7500000,
+    "name": "Kagiso Rabada",
+    "country": "South Africa",
+    "nationality": "South Africa",
+    "countryFlag": "🇿🇦",
+    "role": "Bowler",
+    "category": "Fast Bowlers",
+    "battingStyle": "Left-hand bat",
+    "bowlingStyle": "Right-arm fast",
+    "careerYears": "2014–present",
+    "careerStatus": "Active",
+    "basePrice": 20000000,
     "isOverseas": true,
-    "photoUrl": "./assets/avatars/allrounder.svg",
-    "status": "AVAILABLE"
+    "photoUrl": "./assets/avatars/bowler.svg",
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Kagiso_Rabada",
+    "stats": {
+      "test": {
+        "batting": {
+          "matches": 68,
+          "innings": 108,
+          "runs": 1007,
+          "highestScore": "47",
+          "average": 11.7,
+          "strikeRate": 50.83,
+          "hundreds": 0,
+          "fifties": 0
+        },
+        "bowling": {
+          "wickets": 321,
+          "average": 21.84,
+          "economy": 3.31,
+          "strikeRate": 39.5,
+          "bestBowling": "7/112",
+          "fiveWickets": 16
+        }
+      },
+      "odi": {
+        "batting": {
+          "matches": 103,
+          "innings": 55,
+          "runs": 396,
+          "highestScore": "31*",
+          "average": 13.65,
+          "strikeRate": 76.74,
+          "hundreds": 0,
+          "fifties": 0
+        },
+        "bowling": {
+          "wickets": 162,
+          "average": 27.62,
+          "economy": 5.03,
+          "strikeRate": 32.9,
+          "bestBowling": "6/16",
+          "fiveWickets": 2
+        }
+      },
+      "t20i": {
+        "batting": {
+          "matches": 65,
+          "innings": 24,
+          "runs": 149,
+          "highestScore": "22",
+          "average": 14.9,
+          "strikeRate": 107.19,
+          "hundreds": 0,
+          "fifties": 0
+        },
+        "bowling": {
+          "wickets": 71,
+          "average": 27.08,
+          "economy": 8.37,
+          "strikeRate": 19.4,
+          "bestBowling": "3/20",
+          "fiveWickets": 0
+        }
+      }
+    }
   },
   {
     "playerId": "plr_029",
-    "name": "Ritik Chauhan",
-    "country": "India",
-    "nationality": "India",
-    "age": 23,
-    "role": "All-rounder",
-    "category": "All-rounders",
-    "basePrice": 3000000,
-    "isOverseas": false,
-    "photoUrl": "./assets/avatars/allrounder.svg",
-    "status": "AVAILABLE"
+    "name": "Trent Boult",
+    "country": "New Zealand",
+    "nationality": "New Zealand",
+    "countryFlag": "🇳🇿",
+    "role": "Bowler",
+    "category": "Fast Bowlers",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Left-arm fast-medium",
+    "careerYears": "2011–present",
+    "careerStatus": "Active",
+    "basePrice": 15000000,
+    "isOverseas": true,
+    "photoUrl": "./assets/avatars/bowler.svg",
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Trent_Boult",
+    "stats": {
+      "test": {
+        "batting": {
+          "matches": 78,
+          "innings": 94,
+          "runs": 759,
+          "highestScore": "52*",
+          "average": 14.59,
+          "strikeRate": 64.92,
+          "hundreds": 0,
+          "fifties": 1
+        },
+        "bowling": {
+          "wickets": 317,
+          "average": 27.49,
+          "economy": 2.95,
+          "strikeRate": 55.8,
+          "bestBowling": "6/30",
+          "fiveWickets": 10
+        }
+      },
+      "odi": {
+        "batting": {
+          "matches": 114,
+          "innings": 52,
+          "runs": 217,
+          "highestScore": "21*",
+          "average": 8.68,
+          "strikeRate": 72.81,
+          "hundreds": 0,
+          "fifties": 0
+        },
+        "bowling": {
+          "wickets": 211,
+          "average": 24.38,
+          "economy": 4.93,
+          "strikeRate": 29.6,
+          "bestBowling": "7/34",
+          "fiveWickets": 6
+        }
+      },
+      "t20i": {
+        "batting": {
+          "matches": 61,
+          "innings": 15,
+          "runs": 58,
+          "highestScore": "16",
+          "average": 7.25,
+          "strikeRate": 92.06,
+          "hundreds": 0,
+          "fifties": 0
+        },
+        "bowling": {
+          "wickets": 83,
+          "average": 21.43,
+          "economy": 7.68,
+          "strikeRate": 16.7,
+          "bestBowling": "4/13",
+          "fiveWickets": 0
+        }
+      }
+    }
   },
   {
     "playerId": "plr_030",
-    "name": "Dario Ferreira",
-    "country": "West Indies",
-    "nationality": "West Indies",
-    "age": 26,
-    "role": "All-rounder",
-    "category": "All-rounders",
-    "basePrice": 5000000,
+    "name": "Shaheen Afridi",
+    "country": "Pakistan",
+    "nationality": "Pakistan",
+    "countryFlag": "🇵🇰",
+    "role": "Bowler",
+    "category": "Fast Bowlers",
+    "battingStyle": "Left-hand bat",
+    "bowlingStyle": "Left-arm fast",
+    "careerYears": "2018–present",
+    "careerStatus": "Active",
+    "basePrice": 15000000,
     "isOverseas": true,
-    "photoUrl": "./assets/avatars/allrounder.svg",
-    "status": "AVAILABLE"
+    "photoUrl": "./assets/avatars/bowler.svg",
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Shaheen_Afridi",
+    "stats": {
+      "test": {
+        "batting": {
+          "matches": 31,
+          "innings": 46,
+          "runs": 212,
+          "highestScore": "29*",
+          "average": 7.85,
+          "strikeRate": 51.08,
+          "hundreds": 0,
+          "fifties": 0
+        },
+        "bowling": {
+          "wickets": 116,
+          "average": 27.62,
+          "economy": 3.17,
+          "strikeRate": 52.1,
+          "bestBowling": "6/51",
+          "fiveWickets": 4
+        }
+      },
+      "odi": {
+        "batting": {
+          "matches": 59,
+          "innings": 34,
+          "runs": 240,
+          "highestScore": "23*",
+          "average": 12.63,
+          "strikeRate": 93.75,
+          "hundreds": 0,
+          "fifties": 0
+        },
+        "bowling": {
+          "wickets": 119,
+          "average": 23.42,
+          "economy": 5.47,
+          "strikeRate": 25.6,
+          "bestBowling": "6/35",
+          "fiveWickets": 3
+        }
+      },
+      "t20i": {
+        "batting": {
+          "matches": 73,
+          "innings": 31,
+          "runs": 206,
+          "highestScore": "22*",
+          "average": 10.84,
+          "strikeRate": 127.16,
+          "hundreds": 0,
+          "fifties": 0
+        },
+        "bowling": {
+          "wickets": 100,
+          "average": 20.69,
+          "economy": 7.75,
+          "strikeRate": 16,
+          "bestBowling": "4/22",
+          "fiveWickets": 0
+        }
+      }
+    }
   },
   {
     "playerId": "plr_031",
-    "name": "Manav Kapoor",
+    "name": "Mohammed Shami",
     "country": "India",
     "nationality": "India",
-    "age": 26,
-    "role": "Wicketkeeper",
-    "category": "Wicketkeepers",
-    "basePrice": 10000000,
+    "countryFlag": "🇮🇳",
+    "role": "Bowler",
+    "category": "Fast Bowlers",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm fast",
+    "careerYears": "2013–present",
+    "careerStatus": "Active",
+    "basePrice": 15000000,
     "isOverseas": false,
-    "photoUrl": "./assets/avatars/wicketkeeper.svg",
-    "status": "AVAILABLE"
+    "photoUrl": "./assets/avatars/bowler.svg",
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Mohammed_Shami",
+    "stats": {
+      "test": {
+        "batting": {
+          "matches": 64,
+          "innings": 89,
+          "runs": 750,
+          "highestScore": "56*",
+          "average": 12.09,
+          "strikeRate": 63.34,
+          "hundreds": 0,
+          "fifties": 2
+        },
+        "bowling": {
+          "wickets": 229,
+          "average": 27.71,
+          "economy": 3.3,
+          "strikeRate": 50.2,
+          "bestBowling": "6/56",
+          "fiveWickets": 6
+        }
+      },
+      "odi": {
+        "batting": {
+          "matches": 101,
+          "innings": 48,
+          "runs": 220,
+          "highestScore": "25",
+          "average": 7.58,
+          "strikeRate": 84.29,
+          "hundreds": 0,
+          "fifties": 0
+        },
+        "bowling": {
+          "wickets": 195,
+          "average": 23.68,
+          "economy": 5.55,
+          "strikeRate": 25.5,
+          "bestBowling": "7/57",
+          "fiveWickets": 5
+        }
+      },
+      "t20i": {
+        "batting": {
+          "matches": 23,
+          "innings": 3,
+          "runs": 0,
+          "highestScore": "0*",
+          "average": 0,
+          "strikeRate": 0,
+          "hundreds": 0,
+          "fifties": 0
+        },
+        "bowling": {
+          "wickets": 24,
+          "average": 29.62,
+          "economy": 8.94,
+          "strikeRate": 19.8,
+          "bestBowling": "3/15",
+          "fiveWickets": 0
+        }
+      }
+    }
   },
   {
     "playerId": "plr_032",
-    "name": "Varun Krishnan",
-    "country": "India",
-    "nationality": "India",
-    "age": 24,
-    "role": "Wicketkeeper",
-    "category": "Wicketkeepers",
-    "basePrice": 7500000,
-    "isOverseas": false,
-    "photoUrl": "./assets/avatars/wicketkeeper.svg",
-    "status": "AVAILABLE"
+    "name": "Lasith Malinga",
+    "country": "Sri Lanka",
+    "nationality": "Sri Lanka",
+    "countryFlag": "🇱🇰",
+    "role": "Bowler",
+    "category": "Fast Bowlers",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm fast",
+    "careerYears": "2004–2020",
+    "careerStatus": "Retired",
+    "basePrice": 15000000,
+    "isOverseas": true,
+    "photoUrl": "./assets/avatars/bowler.svg",
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Lasith_Malinga",
+    "stats": {
+      "test": {
+        "batting": {
+          "matches": 30,
+          "innings": 37,
+          "runs": 275,
+          "highestScore": "64",
+          "average": 11.45,
+          "strikeRate": 72.17,
+          "hundreds": 0,
+          "fifties": 1
+        },
+        "bowling": {
+          "wickets": 101,
+          "average": 33.15,
+          "economy": 3.84,
+          "strikeRate": 51.7,
+          "bestBowling": "5/50",
+          "fiveWickets": 3
+        }
+      },
+      "odi": {
+        "batting": {
+          "matches": 226,
+          "innings": 119,
+          "runs": 567,
+          "highestScore": "56",
+          "average": 6.83,
+          "strikeRate": 74.5,
+          "hundreds": 0,
+          "fifties": 1
+        },
+        "bowling": {
+          "wickets": 338,
+          "average": 28.87,
+          "economy": 5.35,
+          "strikeRate": 32.3,
+          "bestBowling": "6/38",
+          "fiveWickets": 8
+        }
+      },
+      "t20i": {
+        "batting": {
+          "matches": 84,
+          "innings": 33,
+          "runs": 136,
+          "highestScore": "27",
+          "average": 6.47,
+          "strikeRate": 100,
+          "hundreds": 0,
+          "fifties": 0
+        },
+        "bowling": {
+          "wickets": 107,
+          "average": 20.79,
+          "economy": 7.42,
+          "strikeRate": 16.8,
+          "bestBowling": "5/6",
+          "fiveWickets": 2
+        }
+      }
+    }
   },
   {
     "playerId": "plr_033",
-    "name": "Oliver Finch",
-    "country": "England",
-    "nationality": "England",
-    "age": 28,
-    "role": "Wicketkeeper",
-    "category": "Wicketkeepers",
-    "basePrice": 10000000,
-    "isOverseas": true,
-    "photoUrl": "./assets/avatars/wicketkeeper.svg",
-    "status": "AVAILABLE"
+    "name": "Ravichandran Ashwin",
+    "country": "India",
+    "nationality": "India",
+    "countryFlag": "🇮🇳",
+    "role": "Bowler",
+    "category": "Spin Bowlers",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm off break",
+    "careerYears": "2010–2024",
+    "careerStatus": "Retired",
+    "basePrice": 15000000,
+    "isOverseas": false,
+    "photoUrl": "./assets/avatars/bowler.svg",
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Ravichandran_Ashwin",
+    "stats": {
+      "test": {
+        "batting": {
+          "matches": 106,
+          "innings": 151,
+          "runs": 3503,
+          "highestScore": "124",
+          "average": 25.75,
+          "strikeRate": 54.48,
+          "hundreds": 6,
+          "fifties": 14
+        },
+        "bowling": {
+          "wickets": 537,
+          "average": 24,
+          "economy": 2.84,
+          "strikeRate": 50.7,
+          "bestBowling": "7/59",
+          "fiveWickets": 37
+        }
+      },
+      "odi": {
+        "batting": {
+          "matches": 116,
+          "innings": 63,
+          "runs": 707,
+          "highestScore": "65",
+          "average": 16.44,
+          "strikeRate": 86.96,
+          "hundreds": 0,
+          "fifties": 1
+        },
+        "bowling": {
+          "wickets": 156,
+          "average": 33.2,
+          "economy": 4.93,
+          "strikeRate": 40.3,
+          "bestBowling": "4/25",
+          "fiveWickets": 0
+        }
+      },
+      "t20i": {
+        "batting": {
+          "matches": 65,
+          "innings": 19,
+          "runs": 184,
+          "highestScore": "31*",
+          "average": 26.28,
+          "strikeRate": 115,
+          "hundreds": 0,
+          "fifties": 0
+        },
+        "bowling": {
+          "wickets": 72,
+          "average": 23.22,
+          "economy": 6.9,
+          "strikeRate": 20.1,
+          "bestBowling": "4/8",
+          "fiveWickets": 0
+        }
+      }
+    }
   },
   {
     "playerId": "plr_034",
-    "name": "Sujay Gokhale",
+    "name": "Kuldeep Yadav",
     "country": "India",
     "nationality": "India",
-    "age": 25,
-    "role": "Wicketkeeper",
-    "category": "Wicketkeepers",
-    "basePrice": 5000000,
+    "countryFlag": "🇮🇳",
+    "role": "Bowler",
+    "category": "Spin Bowlers",
+    "battingStyle": "Left-hand bat",
+    "bowlingStyle": "Left-arm wrist-spin",
+    "careerYears": "2017–present",
+    "careerStatus": "Active",
+    "basePrice": 15000000,
     "isOverseas": false,
-    "photoUrl": "./assets/avatars/wicketkeeper.svg",
-    "status": "AVAILABLE"
+    "photoUrl": "./assets/avatars/bowler.svg",
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Kuldeep_Yadav",
+    "stats": {
+      "test": {
+        "batting": {
+          "matches": 13,
+          "innings": 21,
+          "runs": 199,
+          "highestScore": "40",
+          "average": 13.26,
+          "strikeRate": 40.86,
+          "hundreds": 0,
+          "fifties": 0
+        },
+        "bowling": {
+          "wickets": 56,
+          "average": 22.16,
+          "economy": 3.55,
+          "strikeRate": 37.3,
+          "bestBowling": "5/40",
+          "fiveWickets": 4
+        }
+      },
+      "odi": {
+        "batting": {
+          "matches": 106,
+          "innings": 40,
+          "runs": 207,
+          "highestScore": "19",
+          "average": 10.35,
+          "strikeRate": 62.53,
+          "hundreds": 0,
+          "fifties": 0
+        },
+        "bowling": {
+          "wickets": 172,
+          "average": 26,
+          "economy": 4.99,
+          "strikeRate": 31.2,
+          "bestBowling": "6/25",
+          "fiveWickets": 2
+        }
+      },
+      "t20i": {
+        "batting": {
+          "matches": 40,
+          "innings": 8,
+          "runs": 46,
+          "highestScore": "23*",
+          "average": 11.5,
+          "strikeRate": 95.83,
+          "hundreds": 0,
+          "fifties": 0
+        },
+        "bowling": {
+          "wickets": 69,
+          "average": 14.07,
+          "economy": 6.77,
+          "strikeRate": 12.4,
+          "bestBowling": "5/17",
+          "fiveWickets": 2
+        }
+      }
+    }
   },
   {
     "playerId": "plr_035",
-    "name": "Nathaniel Cole",
-    "country": "South Africa",
-    "nationality": "South Africa",
-    "age": 27,
-    "role": "Wicketkeeper",
-    "category": "Wicketkeepers",
-    "basePrice": 7500000,
+    "name": "Adam Zampa",
+    "country": "Australia",
+    "nationality": "Australia",
+    "countryFlag": "🇦🇺",
+    "role": "Bowler",
+    "category": "Spin Bowlers",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm leg break",
+    "careerYears": "2016–present",
+    "careerStatus": "Active",
+    "basePrice": 10000000,
     "isOverseas": true,
-    "photoUrl": "./assets/avatars/wicketkeeper.svg",
-    "status": "AVAILABLE"
+    "photoUrl": "./assets/avatars/bowler.svg",
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Adam_Zampa",
+    "stats": {
+      "test": null,
+      "odi": {
+        "batting": {
+          "matches": 106,
+          "innings": 51,
+          "runs": 314,
+          "highestScore": "36",
+          "average": 9.23,
+          "strikeRate": 73.19,
+          "hundreds": 0,
+          "fifties": 0
+        },
+        "bowling": {
+          "wickets": 181,
+          "average": 28.08,
+          "economy": 5.51,
+          "strikeRate": 30.5,
+          "bestBowling": "5/35",
+          "fiveWickets": 1
+        }
+      },
+      "t20i": {
+        "batting": {
+          "matches": 95,
+          "innings": 25,
+          "runs": 69,
+          "highestScore": "13*",
+          "average": 4.92,
+          "strikeRate": 71.87,
+          "hundreds": 0,
+          "fifties": 0
+        },
+        "bowling": {
+          "wickets": 117,
+          "average": 20.92,
+          "economy": 7.21,
+          "strikeRate": 17.4,
+          "bestBowling": "5/19",
+          "fiveWickets": 1
+        }
+      }
+    }
   },
   {
     "playerId": "plr_036",
-    "name": "Dhruv Tiwari",
+    "name": "Yuzvendra Chahal",
     "country": "India",
     "nationality": "India",
-    "age": 22,
-    "role": "Wicketkeeper",
-    "category": "Wicketkeepers",
-    "basePrice": 3000000,
+    "countryFlag": "🇮🇳",
+    "role": "Bowler",
+    "category": "Spin Bowlers",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm leg break",
+    "careerYears": "2016–present",
+    "careerStatus": "Active",
+    "basePrice": 10000000,
     "isOverseas": false,
-    "photoUrl": "./assets/avatars/wicketkeeper.svg",
-    "status": "AVAILABLE"
+    "photoUrl": "./assets/avatars/bowler.svg",
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Yuzvendra_Chahal",
+    "stats": {
+      "test": null,
+      "odi": {
+        "batting": {
+          "matches": 72,
+          "innings": 14,
+          "runs": 77,
+          "highestScore": "18*",
+          "average": 8.55,
+          "strikeRate": 57.03,
+          "hundreds": 0,
+          "fifties": 0
+        },
+        "bowling": {
+          "wickets": 121,
+          "average": 27.13,
+          "economy": 5.26,
+          "strikeRate": 30.9,
+          "bestBowling": "6/42",
+          "fiveWickets": 2
+        }
+      },
+      "t20i": {
+        "batting": {
+          "matches": 80,
+          "innings": 6,
+          "runs": 6,
+          "highestScore": "3*",
+          "average": 2,
+          "strikeRate": 42.85,
+          "hundreds": 0,
+          "fifties": 0
+        },
+        "bowling": {
+          "wickets": 96,
+          "average": 25.09,
+          "economy": 8.19,
+          "strikeRate": 18.3,
+          "bestBowling": "6/25",
+          "fiveWickets": 1
+        }
+      }
+    }
   },
   {
     "playerId": "plr_037",
-    "name": "Aryan Saxena",
-    "country": "India",
-    "nationality": "India",
-    "age": 29,
-    "role": "Wicketkeeper",
-    "category": "Wicketkeepers",
-    "basePrice": 5000000,
-    "isOverseas": false,
-    "photoUrl": "./assets/avatars/wicketkeeper.svg",
-    "status": "AVAILABLE"
+    "name": "Muttiah Muralitharan",
+    "country": "Sri Lanka",
+    "nationality": "Sri Lanka",
+    "countryFlag": "🇱🇰",
+    "role": "Bowler",
+    "category": "Spin Bowlers",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm off break",
+    "careerYears": "1992–2011",
+    "careerStatus": "Retired",
+    "basePrice": 20000000,
+    "isOverseas": true,
+    "photoUrl": "./assets/avatars/bowler.svg",
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Muttiah_Muralitharan",
+    "stats": {
+      "test": {
+        "batting": {
+          "matches": 133,
+          "innings": 164,
+          "runs": 1261,
+          "highestScore": "67",
+          "average": 11.67,
+          "strikeRate": 68.79,
+          "hundreds": 0,
+          "fifties": 1
+        },
+        "bowling": {
+          "wickets": 800,
+          "average": 22.72,
+          "economy": 2.47,
+          "strikeRate": 55,
+          "bestBowling": "9/51",
+          "fiveWickets": 67
+        }
+      },
+      "odi": {
+        "batting": {
+          "matches": 350,
+          "innings": 162,
+          "runs": 674,
+          "highestScore": "33*",
+          "average": 6.8,
+          "strikeRate": 77.56,
+          "hundreds": 0,
+          "fifties": 0
+        },
+        "bowling": {
+          "wickets": 534,
+          "average": 23.08,
+          "economy": 3.93,
+          "strikeRate": 35.2,
+          "bestBowling": "7/30",
+          "fiveWickets": 10
+        }
+      },
+      "t20i": {
+        "batting": {
+          "matches": 12,
+          "innings": 4,
+          "runs": 1,
+          "highestScore": "1",
+          "average": 0.33,
+          "strikeRate": 100,
+          "hundreds": 0,
+          "fifties": 0
+        },
+        "bowling": {
+          "wickets": 13,
+          "average": 22.84,
+          "economy": 6.29,
+          "strikeRate": 21.7,
+          "bestBowling": "3/29",
+          "fiveWickets": 0
+        }
+      }
+    }
   },
   {
     "playerId": "plr_038",
-    "name": "Lachlan Kerr",
-    "country": "Australia",
-    "nationality": "Australia",
-    "age": 26,
-    "role": "Wicketkeeper",
-    "category": "Wicketkeepers",
-    "basePrice": 7500000,
-    "isOverseas": true,
-    "photoUrl": "./assets/avatars/wicketkeeper.svg",
-    "status": "AVAILABLE"
-  },
-  {
-    "playerId": "plr_039",
-    "name": "Tarun Subramanian",
-    "country": "India",
-    "nationality": "India",
-    "age": 23,
-    "role": "Wicketkeeper",
-    "category": "Wicketkeepers",
-    "basePrice": 3000000,
-    "isOverseas": false,
-    "photoUrl": "./assets/avatars/wicketkeeper.svg",
-    "status": "AVAILABLE"
-  },
-  {
-    "playerId": "plr_040",
-    "name": "Devon Clarke",
-    "country": "West Indies",
-    "nationality": "West Indies",
-    "age": 25,
-    "role": "Wicketkeeper",
-    "category": "Wicketkeepers",
-    "basePrice": 5000000,
-    "isOverseas": true,
-    "photoUrl": "./assets/avatars/wicketkeeper.svg",
-    "status": "AVAILABLE"
-  },
-  {
-    "playerId": "plr_041",
-    "name": "Arnav Thakur",
-    "country": "India",
-    "nationality": "India",
-    "age": 25,
+    "name": "Adil Rashid",
+    "country": "England",
+    "nationality": "England",
+    "countryFlag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
     "role": "Bowler",
-    "category": "Fast Bowlers",
-    "basePrice": 10000000,
-    "isOverseas": false,
-    "photoUrl": "./assets/avatars/bowler.svg",
-    "status": "AVAILABLE"
-  },
-  {
-    "playerId": "plr_042",
-    "name": "Sandeep Biswas",
-    "country": "India",
-    "nationality": "India",
-    "age": 27,
-    "role": "Bowler",
-    "category": "Fast Bowlers",
-    "basePrice": 7500000,
-    "isOverseas": false,
-    "photoUrl": "./assets/avatars/bowler.svg",
-    "status": "AVAILABLE"
-  },
-  {
-    "playerId": "plr_043",
-    "name": "Connor McBride",
-    "country": "Australia",
-    "nationality": "Australia",
-    "age": 26,
-    "role": "Bowler",
-    "category": "Fast Bowlers",
+    "category": "Spin Bowlers",
+    "battingStyle": "Right-hand bat",
+    "bowlingStyle": "Right-arm leg break",
+    "careerYears": "2009–present",
+    "careerStatus": "Active",
     "basePrice": 10000000,
     "isOverseas": true,
     "photoUrl": "./assets/avatars/bowler.svg",
-    "status": "AVAILABLE"
-  },
-  {
-    "playerId": "plr_044",
-    "name": "Raghavendra Singh",
-    "country": "India",
-    "nationality": "India",
-    "age": 24,
-    "role": "Bowler",
-    "category": "Fast Bowlers",
-    "basePrice": 7500000,
-    "isOverseas": false,
-    "photoUrl": "./assets/avatars/bowler.svg",
-    "status": "AVAILABLE"
-  },
-  {
-    "playerId": "plr_045",
-    "name": "Pieter Botha",
-    "country": "South Africa",
-    "nationality": "South Africa",
-    "age": 28,
-    "role": "Bowler",
-    "category": "Fast Bowlers",
-    "basePrice": 10000000,
-    "isOverseas": true,
-    "photoUrl": "./assets/avatars/bowler.svg",
-    "status": "AVAILABLE"
-  },
-  {
-    "playerId": "plr_046",
-    "name": "Gaurav Pathak",
-    "country": "India",
-    "nationality": "India",
-    "age": 23,
-    "role": "Bowler",
-    "category": "Fast Bowlers",
-    "basePrice": 5000000,
-    "isOverseas": false,
-    "photoUrl": "./assets/avatars/bowler.svg",
-    "status": "AVAILABLE"
-  },
-  {
-    "playerId": "plr_047",
-    "name": "Callum Fraser",
-    "country": "New Zealand",
-    "nationality": "New Zealand",
-    "age": 27,
-    "role": "Bowler",
-    "category": "Fast Bowlers",
-    "basePrice": 7500000,
-    "isOverseas": true,
-    "photoUrl": "./assets/avatars/bowler.svg",
-    "status": "AVAILABLE"
-  },
-  {
-    "playerId": "plr_048",
-    "name": "Harish Gowda",
-    "country": "India",
-    "nationality": "India",
-    "age": 26,
-    "role": "Bowler",
-    "category": "Fast Bowlers",
-    "basePrice": 5000000,
-    "isOverseas": false,
-    "photoUrl": "./assets/avatars/bowler.svg",
-    "status": "AVAILABLE"
-  },
-  {
-    "playerId": "plr_049",
-    "name": "Nitesh Rawat",
-    "country": "India",
-    "nationality": "India",
-    "age": 22,
-    "role": "Bowler",
-    "category": "Fast Bowlers",
-    "basePrice": 3000000,
-    "isOverseas": false,
-    "photoUrl": "./assets/avatars/bowler.svg",
-    "status": "AVAILABLE"
-  },
-  {
-    "playerId": "plr_050",
-    "name": "Jalen Thomas",
-    "country": "West Indies",
-    "nationality": "West Indies",
-    "age": 24,
-    "role": "Bowler",
-    "category": "Fast Bowlers",
-    "basePrice": 5000000,
-    "isOverseas": true,
-    "photoUrl": "./assets/avatars/bowler.svg",
-    "status": "AVAILABLE"
-  },
-  {
-    "playerId": "plr_051",
-    "name": "Rishab Venkat",
-    "country": "India",
-    "nationality": "India",
-    "age": 26,
-    "role": "Bowler",
-    "category": "Spin Bowlers",
-    "basePrice": 10000000,
-    "isOverseas": false,
-    "photoUrl": "./assets/avatars/bowler.svg",
-    "status": "AVAILABLE"
-  },
-  {
-    "playerId": "plr_052",
-    "name": "Chetan Murthy",
-    "country": "India",
-    "nationality": "India",
-    "age": 28,
-    "role": "Bowler",
-    "category": "Spin Bowlers",
-    "basePrice": 7500000,
-    "isOverseas": false,
-    "photoUrl": "./assets/avatars/bowler.svg",
-    "status": "AVAILABLE"
-  },
-  {
-    "playerId": "plr_053",
-    "name": "Farhan Siddiqui",
-    "country": "Afghanistan",
-    "nationality": "Afghanistan",
-    "age": 22,
-    "role": "Bowler",
-    "category": "Spin Bowlers",
-    "basePrice": 10000000,
-    "isOverseas": true,
-    "photoUrl": "./assets/avatars/bowler.svg",
-    "status": "AVAILABLE"
-  },
-  {
-    "playerId": "plr_054",
-    "name": "Tanmay Srivastava",
-    "country": "India",
-    "nationality": "India",
-    "age": 24,
-    "role": "Bowler",
-    "category": "Spin Bowlers",
-    "basePrice": 5000000,
-    "isOverseas": false,
-    "photoUrl": "./assets/avatars/bowler.svg",
-    "status": "AVAILABLE"
-  },
-  {
-    "playerId": "plr_055",
-    "name": "Akshay Mishra",
-    "country": "India",
-    "nationality": "India",
-    "age": 25,
-    "role": "Bowler",
-    "category": "Spin Bowlers",
-    "basePrice": 5000000,
-    "isOverseas": false,
-    "photoUrl": "./assets/avatars/bowler.svg",
-    "status": "AVAILABLE"
-  },
-  {
-    "playerId": "plr_056",
-    "name": "Kiran Rajendran",
-    "country": "Sri Lanka",
-    "nationality": "Sri Lanka",
-    "age": 23,
-    "role": "Bowler",
-    "category": "Spin Bowlers",
-    "basePrice": 7500000,
-    "isOverseas": true,
-    "photoUrl": "./assets/avatars/bowler.svg",
-    "status": "AVAILABLE"
-  },
-  {
-    "playerId": "plr_057",
-    "name": "Pankaj Tripathi",
-    "country": "India",
-    "nationality": "India",
-    "age": 27,
-    "role": "Bowler",
-    "category": "Spin Bowlers",
-    "basePrice": 5000000,
-    "isOverseas": false,
-    "photoUrl": "./assets/avatars/bowler.svg",
-    "status": "AVAILABLE"
-  },
-  {
-    "playerId": "plr_058",
-    "name": "Soren Abbott",
-    "country": "Australia",
-    "nationality": "Australia",
-    "age": 29,
-    "role": "Bowler",
-    "category": "Spin Bowlers",
-    "basePrice": 7500000,
-    "isOverseas": true,
-    "photoUrl": "./assets/avatars/bowler.svg",
-    "status": "AVAILABLE"
-  },
-  {
-    "playerId": "plr_059",
-    "name": "Lakshay Bansal",
-    "country": "India",
-    "nationality": "India",
-    "age": 21,
-    "role": "Bowler",
-    "category": "Spin Bowlers",
-    "basePrice": 3000000,
-    "isOverseas": false,
-    "photoUrl": "./assets/avatars/bowler.svg",
-    "status": "AVAILABLE"
-  },
-  {
-    "playerId": "plr_060",
-    "name": "Rohan Fernando",
-    "country": "Sri Lanka",
-    "nationality": "Sri Lanka",
-    "age": 24,
-    "role": "Bowler",
-    "category": "Spin Bowlers",
-    "basePrice": 5000000,
-    "isOverseas": true,
-    "photoUrl": "./assets/avatars/bowler.svg",
-    "status": "AVAILABLE"
+    "status": "AVAILABLE",
+    "statsRetrievedAt": "2026-12-20",
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Adil_Rashid",
+    "stats": {
+      "test": {
+        "batting": {
+          "matches": 19,
+          "innings": 31,
+          "runs": 540,
+          "highestScore": "61",
+          "average": 19.28,
+          "strikeRate": 60.47,
+          "hundreds": 0,
+          "fifties": 2
+        },
+        "bowling": {
+          "wickets": 60,
+          "average": 39.83,
+          "economy": 3.55,
+          "strikeRate": 67.2,
+          "bestBowling": "5/49",
+          "fiveWickets": 1
+        }
+      },
+      "odi": {
+        "batting": {
+          "matches": 143,
+          "innings": 73,
+          "runs": 916,
+          "highestScore": "69",
+          "average": 17.96,
+          "strikeRate": 98.17,
+          "hundreds": 0,
+          "fifties": 1
+        },
+        "bowling": {
+          "wickets": 205,
+          "average": 32.16,
+          "economy": 5.63,
+          "strikeRate": 34.2,
+          "bestBowling": "5/27",
+          "fiveWickets": 2
+        }
+      },
+      "t20i": {
+        "batting": {
+          "matches": 119,
+          "innings": 34,
+          "runs": 152,
+          "highestScore": "22",
+          "average": 9.5,
+          "strikeRate": 109.35,
+          "hundreds": 0,
+          "fifties": 0
+        },
+        "bowling": {
+          "wickets": 126,
+          "average": 24.47,
+          "economy": 7.45,
+          "strikeRate": 19.7,
+          "bestBowling": "4/2",
+          "fiveWickets": 0
+        }
+      }
+    }
   }
 ]
