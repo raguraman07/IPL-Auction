@@ -14,27 +14,6 @@
   <link rel="stylesheet" href="./css/components.css" />
   <link rel="stylesheet" href="./css/pages.css" />
   <link rel="stylesheet" href="./css/mobile.css" />
-  <style>
-    .five-steps-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 0 auto; }
-    .creator-team-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
-    .creator-team-card {
-      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
-      padding: 12px 8px; border-radius: 12px; background: var(--bg-input);
-      border: 1px solid var(--border-subtle); cursor: pointer; transition: all 0.14s ease;
-    }
-    .creator-team-card img { width: 44px; height: 44px; object-fit: contain; }
-    .creator-team-card:hover:not(:disabled) { border-color: var(--team-color, var(--gold-400)); }
-    .creator-team-card.selected { border: 2px solid var(--gold-400); background: rgba(245,185,66,0.12); }
-    .creator-team-card:disabled { opacity: 0.4; cursor: not-allowed; }
-    .cat-order-list { display: flex; flex-direction: column; gap: 6px; }
-    .cat-order-row {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 7px 10px; border-radius: 8px; background: var(--bg-input); border: 1px solid var(--border-subtle);
-      font-size: 0.86rem;
-    }
-    @media (max-width: 980px) { .five-steps-grid { grid-template-columns: repeat(2, 1fr); } .creator-team-grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (max-width: 560px) { .five-steps-grid { grid-template-columns: 1fr; } .creator-team-grid { grid-template-columns: repeat(2, 1fr); } }
-  </style>
 </head>
 <body>
   <header id="app-topbar"></header>
@@ -64,7 +43,7 @@
 
   <!-- Create Room Modal (2-10 Team Selector + Settings) -->
   <div id="create-modal" class="modal-backdrop hidden">
-    <div class="modal-box" style="max-width:780px;">
+    <div class="modal-box modal-box-wide">
       <div class="card-header">
         <div>
           <div class="card-title">Create Auction Room</div>
@@ -76,7 +55,7 @@
       <form id="create-room-form" style="display:flex;flex-direction:column;gap:16px;">
         <div id="cr-error" class="form-error hidden" role="alert"></div>
 
-        <div class="form-grid" style="grid-template-columns:1fr 1fr 140px;">
+        <div class="creator-fields-grid">
           <div class="field">
             <label for="cr-name">Your display name</label>
             <input id="cr-name" class="input" type="text" maxlength="32" required placeholder="Enter your name" />
