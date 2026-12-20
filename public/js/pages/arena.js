@@ -1,0 +1,449 @@
+import { configured } from '../firebase-init.js';
+import { getParticipantId, getDisplayName, getRoomIdFromUrl } from '../session.js';
+import {
+  subscribeConnection,
+  subscribeServerTimeOffset,
+  subscribeRoom,
+  subscribeBidHistory,
+  attachPresence,
+  tryClaimCoordinatorLease,
+  autoFinalizeCurrentPlayer,
+  autoPickNextRandomPlayer,
+  placeBid,
+  sendChatMessage,
+  finishAuction,
+  getNextBidAmount,
+} from '../room-service.js';
+import {
+  renderTopbar,
+  updateNetworkPill,
+  renderConfigBanner,
+  teamChipHtml,
+  renderCountdownRing,
+  renderResultOverlay,
+} from '../components.js';
+import { escapeHtml, formatINR, formatTime, getPlayerPhoto, isOverseas, showToast, friendlyError } from '../utils.js';
+import { isMuted, toggleMuted, playBidSound, playTickSound, playSoldSound, playUnsoldSound } from '../sound.js';
+
+const roomId = getRoomIdFromUrl();
+const participantId = getParticipantId();
+const savedName = getDisplayName();
+
+let room = null;
+let serverOffset = 0;
+let bidUnsub = null;
+let subscribedPlayerId = null;
+let lastResultShownId = null;
+let lastRevealedPlayerId = null;
+let lastBidAmount = null;
+let lastTickSec = null;
+let timerInterval = null;
+let leaseInterval = null;
+let bidSubmitting = false;
+let finalizeInFlight = false;
+let advanceInFlight = false;
+
+const loadingEl = document.getElementById('arena-loading');
+const appEl = document.getElementById('arena-app');
+const bidBtn = document.getElementById('ar-bid-btn');
+const bidHint = document.getElementById('ar-bid-hint');
+const photoEl = document.getElementById('ar-photo');
+const muteBtn = document.getElementById('btn-mute-toggle');
+
+photoEl.addEventListener('error', () => { photoEl.src = './assets/placeholders/player-placeholder.svg'; });
+
+function syncMuteLabel() {
+  muteBtn.textContent = isMuted() ? '🔇 Muted' : '🔊 Sound';
+}
+syncMuteLabel();
+muteBtn.addEventListener('click', () => {
+  toggleMuted();
+  syncMuteLabel();
+});
+
+if (!configured) {
+  renderConfigBanner();
+  loadingEl.innerHTML = `<h3>Connection not set up</h3><p class="card-subtitle">Please check your database configuration.</p>`;
+} else if (!roomId) {
+  window.location.href = './index.html';
+}
+
+renderTopbar('arena', { roomId, displayName: savedName });
+subscribeConnection((online) => updateNetworkPill(online, configured));
+subscribeServerTimeOffset((offset) => { serverOffset = offset; });
+
+window.addEventListener('beforeunload', (e) => {
+  if (room?.meta?.status === 'LIVE') { e.preventDefault(); e.returnValue = ''; }
+});
+
+document.querySelectorAll('.tab-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    const target = btn.dataset.tab;
+    ['activity', 'bids', 'chat', 'myteam'].forEach((t) => {
+      document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== target);
+    });
+  });
+});
+
+if (configured && roomId) {
+  attachPresence(roomId, participantId);
+  // Periodically maintain/recover coordinator lease for smooth automatic failover
+  leaseInterval = setInterval(() => {
+    if (room?.meta?.status === 'LIVE') {
+      tryClaimCoordinatorLease(roomId, participantId, serverOffset).catch(() => {});
+    }
+  }, 4000);
+
+  subscribeRoom(roomId, (data) => {
+    if (!data) {
+      loadingEl.classList.remove('hidden');
+      appEl.classList.add('hidden');
+      loadingEl.innerHTML = `<h3>Room not found</h3><p class="card-subtitle" style="margin-bottom:14px;">This room does not exist.</p><a href="./index.html" class="btn btn-gold">Home</a>`;
+      return;
+    }
+    if (data.meta?.status === 'WAITING') { window.location.href = `./lobby.html?room=${encodeURIComponent(roomId)}`; return; }
+    if (data.meta?.status === 'COMPLETED') { window.location.href = `./results.html?room=${encodeURIComponent(roomId)}`; return; }
+
+    room = data;
+    loadingEl.classList.add('hidden');
+    appEl.classList.remove('hidden');
+    renderArena(data);
+  });
+}
+
+function getMyTeam() {
+  const me = room?.participants?.[participantId];
+  if (me?.teamId && room?.teams?.[me.teamId]) return room.teams[me.teamId];
+  return Object.values(room?.teams || {}).find((t) => t.ownerId === participantId) || null;
+}
+
+function setStatusBadge(status) {
+  const el = document.getElementById('arena-status-badge');
+  if (!el) return;
+  if (status === 'SOLD') { el.className = 'badge badge-sold'; el.innerHTML = 'SOLD'; }
+  else if (status === 'UNSOLD') { el.className = 'badge badge-unsold'; el.innerHTML = 'UNSOLD'; }
+  else if (status === 'NEXT') { el.className = 'badge badge-blue'; el.innerHTML = 'NEXT PLAYER'; }
+  else { el.className = 'badge badge-live'; el.innerHTML = '<span class="dot"></span>LIVE'; }
+}
+
+function renderArena(data) {
+  const meta = data.meta || {};
+  const settings = data.settings || {};
+  const current = data.currentAuction || null;
+  const players = Object.values(data.players || {});
+  const myTeam = getMyTeam();
+  const isOwner = meta.ownerId === participantId;
+
+  renderTopbar('arena', {
+    roomId,
+    displayName: data.participants?.[participantId]?.displayName || savedName,
+    badgeText: myTeam ? myTeam.shortName : 'Viewer',
+  });
+  document.getElementById('btn-end-early').classList.toggle('hidden', !isOwner);
+
+  const sold = players.filter((p) => p.status === 'SOLD').length;
+  const unsold = players.filter((p) => p.status === 'UNSOLD').length;
+  document.getElementById('arena-room-name').textContent = meta.roomName || 'IPL Auction Arena';
+  document.getElementById('ar-category-badge').textContent = current?.category || 'Auction';
+  document.getElementById('ar-round-badge').textContent = `#${current?.roundNumber || 0}`;
+  document.getElementById('ar-sold').textContent = sold;
+  document.getElementById('ar-unsold').textContent = unsold;
+  document.getElementById('ar-rem').textContent = Math.max(0, players.length - (sold + unsold));
+
+  if (current?.lastResult?.historyId && current.lastResult.historyId !== lastResultShownId) {
+    lastResultShownId = current.lastResult.historyId;
+    renderResultOverlay(current.lastResult);
+    if (current.lastResult.outcome === 'SOLD') playSoldSound();
+    else playUnsoldSound();
+  }
+
+  const emptyEl = document.getElementById('ar-stage-empty');
+  const contentEl = document.getElementById('ar-player-content');
+
+  if (!current || !current.playerId || current.status === 'IDLE' || current.status === 'PICKING') {
+    setStatusBadge('NEXT');
+    emptyEl.classList.remove('hidden');
+    contentEl.classList.add('hidden');
+  } else {
+    setStatusBadge(current.status === 'RESULT' ? (current.lastResult?.outcome || 'SOLD') : 'LIVE');
+    emptyEl.classList.add('hidden');
+    contentEl.classList.remove('hidden');
+
+    if (lastRevealedPlayerId !== current.playerId) {
+      lastRevealedPlayerId = current.playerId;
+      lastBidAmount = null;
+      const box = document.getElementById('ar-player-reveal-box');
+      box.classList.remove('player-reveal');
+      void box.offsetWidth;
+      box.classList.add('player-reveal');
+    }
+
+    photoEl.src = getPlayerPhoto(current);
+    document.getElementById('ar-role-badge').textContent = current.role;
+    document.getElementById('ar-type-badge').textContent = current.isOverseas ? 'Overseas' : 'Indian';
+    document.getElementById('ar-name').textContent = current.playerName;
+    document.getElementById('ar-country').textContent = current.nationality || '—';
+    document.getElementById('ar-cat-text').textContent = current.category || '—';
+    document.getElementById('ar-age').textContent = current.age ? `${current.age} yrs` : '—';
+    document.getElementById('ar-base').textContent = formatINR(current.basePrice);
+
+    const bidEl = document.getElementById('ar-bid');
+    document.getElementById('ar-bid-label').textContent = current.hasBids ? 'Current Highest Bid' : 'Starting Bid';
+    bidEl.textContent = formatINR(current.currentBid);
+    if (lastBidAmount !== null && lastBidAmount !== current.currentBid && current.hasBids) {
+      bidEl.classList.remove('bid-flash');
+      void bidEl.offsetWidth;
+      bidEl.classList.add('bid-flash');
+      playBidSound();
+    }
+    lastBidAmount = current.currentBid;
+
+    const leaderLogo = document.getElementById('ar-leader-logo');
+    const leaderText = document.getElementById('ar-leader');
+    if (current.hasBids) {
+      leaderLogo.src = current.highestBidderTeamLogo || room.teams?.[current.highestBidTeamId]?.logoUrl || './assets/placeholders/team-placeholder.svg';
+      leaderLogo.classList.remove('hidden');
+      leaderText.textContent = `${current.highestBidTeamShortName} · ${current.highestBidderName || room.teams?.[current.highestBidTeamId]?.ownerName || ''}`;
+    } else {
+      leaderLogo.classList.add('hidden');
+      leaderText.textContent = 'No bids yet';
+    }
+
+    if (subscribedPlayerId !== current.playerId) {
+      if (bidUnsub) bidUnsub();
+      subscribedPlayerId = current.playerId;
+      bidUnsub = subscribeBidHistory(roomId, current.playerId, (bids) => {
+        const feed = document.getElementById('ar-bid-feed');
+        if (!bids.length) {
+          feed.innerHTML = `<div class="empty-state" style="padding:18px;"><p class="card-subtitle">No bids yet for this player.</p></div>`;
+          return;
+        }
+        feed.innerHTML = bids
+          .map(
+            (b, i) => `
+            <div class="bid-item ${i === 0 ? 'top' : ''}">
+              <div style="display:flex;align-items:center;gap:8px;">
+                ${teamChipHtml(b)}
+                <span class="card-subtitle" style="font-size:0.78rem;">${escapeHtml(b.bidderName || '')}</span>
+                <span class="mono" style="font-size:0.7rem;color:var(--text-dim);">${formatTime(b.timestamp)}</span>
+              </div>
+              <strong class="mono" style="color:${i === 0 ? 'var(--gold-400)' : '#fff'};">${formatINR(b.amount)}</strong>
+            </div>
+          `
+          )
+          .join('');
+      });
+    }
+  }
+
+  document.getElementById('ar-next-bid').textContent =
+    current && current.status === 'LIVE' ? formatINR(getNextBidAmount(current, settings)) : '—';
+  document.getElementById('ar-my-purse').textContent = myTeam ? formatINR(myTeam.remainingPurse) : '—';
+
+  updateBidButtonState(myTeam, current, settings);
+  renderTeamsRightPanel(data.teams, settings, myTeam?.teamId || '');
+  renderActivityFeed(data.activityLogs || {});
+  renderChatMessages(data.chatMessages || {});
+  renderMySquad(myTeam, settings);
+  startAutoLoop();
+}
+
+function renderTeamsRightPanel(teamsObj, settings, myTeamId) {
+  const teams = Object.values(teamsObj || {}).sort((a, b) => Number(b.remainingPurse || 0) - Number(a.remainingPurse || 0));
+  const maxSquad = Number(settings.maximumSquad || settings.maxSquadSize || 25);
+  document.getElementById('ar-teams-count').textContent = `${teams.length} Teams`;
+  document.getElementById('ar-team-mini-list').innerHTML = teams
+    .map((t) => {
+      const count = t.players ? Object.keys(t.players).length : 0;
+      const isMine = t.teamId === myTeamId;
+      return `
+        <div class="team-mini-card ${isMine ? 'mine' : ''}" style="--team-color:${escapeHtml(t.color || '#f5b942')}">
+          <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+            <img src="${escapeHtml(t.logoUrl)}" alt="${escapeHtml(t.shortName)}" loading="lazy" onerror="this.src='./assets/placeholders/team-placeholder.svg'" />
+            <div style="min-width:0;">
+              <div style="font-weight:700;font-size:0.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(t.shortName)}${isMine ? ' (You)' : ''}</div>
+              <div class="card-subtitle" style="font-size:0.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(t.ownerName || 'Open')} · ${count}/${maxSquad}</div>
+            </div>
+          </div>
+          <div class="mono" style="font-weight:700;font-size:0.9rem;color:var(--gold-400);white-space:nowrap;">${formatINR(t.remainingPurse)}</div>
+        </div>
+      `;
+    })
+    .join('');
+}
+
+function renderActivityFeed(logsObj) {
+  const logs = Object.values(logsObj || {}).sort((a, b) => Number(b.timestamp || 0) - Number(a.timestamp || 0)).slice(0, 35);
+  document.getElementById('ar-activity-feed').innerHTML = logs.length
+    ? logs.map((l) => `<div class="activity-row"><span>${escapeHtml(l.message)}</span><span class="mono" style="font-size:0.72rem;color:var(--text-dim);white-space:nowrap;">${formatTime(l.timestamp)}</span></div>`).join('')
+    : `<div class="card-subtitle" style="padding:14px;text-align:center;">Waiting for auction events...</div>`;
+}
+
+function renderChatMessages(msgsObj) {
+  const box = document.getElementById('ar-chat-messages');
+  const msgs = Object.values(msgsObj || {}).sort((a, b) => Number(a.timestamp || 0) - Number(b.timestamp || 0)).slice(-40);
+  box.innerHTML = msgs.length
+    ? msgs.map((m) => `<div class="chat-msg"><strong style="color:var(--gold-300);">${escapeHtml(m.displayName)}${m.teamShort ? ` (${escapeHtml(m.teamShort)})` : ''}:</strong> ${escapeHtml(m.text)}</div>`).join('')
+    : `<div class="card-subtitle" style="padding:14px;text-align:center;">Say hello to your friends!</div>`;
+  box.scrollTop = box.scrollHeight;
+}
+
+function renderMySquad(myTeam, settings) {
+  const el = document.getElementById('myteam-content');
+  if (!myTeam) { el.innerHTML = `<div class="empty-state"><p class="card-subtitle">No team assigned.</p></div>`; return; }
+  const squad = myTeam.players ? Object.values(myTeam.players) : [];
+  const os = squad.filter((p) => p.isOverseas || isOverseas(p)).length;
+  const maxSquad = Number(settings.maximumSquad || settings.maxSquadSize || 25);
+  const maxOs = Number(settings.overseasLimit || settings.maxOverseas || 8);
+
+  const roles = {};
+  squad.forEach((p) => { roles[p.role] = (roles[p.role] || 0) + 1; });
+
+  el.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+      <div>
+        <strong>${escapeHtml(myTeam.name)}</strong>
+        <span class="card-subtitle" style="margin-left:8px;">${squad.length}/${maxSquad} players · ${os}/${maxOs} overseas · Bat ${roles.Batter || 0} / Bowl ${roles.Bowler || 0} / AR ${roles['All-rounder'] || 0} / WK ${roles.Wicketkeeper || 0}</span>
+      </div>
+      <span class="mono" style="color:var(--gold-400);font-weight:700;">Spent: ${formatINR(myTeam.totalSpent || 0)} · Left: ${formatINR(myTeam.remainingPurse)}</span>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Player</th><th>Role</th><th>Country</th><th>Price</th></tr></thead>
+        <tbody>
+          ${
+            squad.length
+              ? squad
+                  .sort((a, b) => Number(b.soldPrice || 0) - Number(a.soldPrice || 0))
+                  .map((p) => `<tr><td><div class="squad-player-cell"><img class="squad-player-avatar" src="${escapeHtml(getPlayerPhoto(p))}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.src='./assets/placeholders/player-placeholder.svg'" /><strong>${escapeHtml(p.name)}</strong></div></td><td>${escapeHtml(p.role)}</td><td>${escapeHtml(p.nationality)}${p.isOverseas ? ' <span class="badge badge-blue">OS</span>' : ''}</td><td class="mono" style="color:var(--gold-300);font-weight:700;">${formatINR(p.soldPrice)}</td></tr>`)
+                  .join('')
+              : `<tr><td colspan="4" class="card-subtitle" style="text-align:center;padding:18px;">No players bought yet.</td></tr>`
+          }
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function updateBidButtonState(myTeam, current, settings) {
+  if (!myTeam) { bidBtn.disabled = true; bidBtn.textContent = 'Watching Live'; bidHint.textContent = ''; return; }
+  if (!current || !current.playerId || current.status !== 'LIVE') {
+    bidBtn.disabled = true;
+    bidBtn.textContent = current?.status === 'RESULT' ? 'Next player soon...' : 'Waiting...';
+    bidHint.textContent = '';
+    return;
+  }
+
+  const nextBid = getNextBidAmount(current, settings);
+  const squad = myTeam.players ? Object.values(myTeam.players) : [];
+  const osCount = squad.filter((p) => p.isOverseas || isOverseas(p)).length;
+  const expired = current.countdownDeadline && Date.now() + serverOffset >= Number(current.countdownDeadline);
+
+  if (bidSubmitting) { bidBtn.disabled = true; bidBtn.textContent = 'Placing Bid...'; return; }
+  bidBtn.textContent = `Place Bid · ${formatINR(nextBid)}`;
+
+  if (expired) { bidBtn.disabled = true; bidHint.textContent = 'Time is up! Finalizing...'; }
+  else if (current.highestBidTeamId === myTeam.teamId) { bidBtn.disabled = true; bidHint.textContent = 'You hold the highest bid!'; }
+  else if (squad.length >= Number(settings.maximumSquad || settings.maxSquadSize || 25)) { bidBtn.disabled = true; bidHint.textContent = 'Your squad is full.'; }
+  else if (current.isOverseas && osCount >= Number(settings.overseasLimit || settings.maxOverseas || 8)) { bidBtn.disabled = true; bidHint.textContent = 'Overseas limit reached.'; }
+  else if (nextBid > Number(myTeam.remainingPurse || 0)) { bidBtn.disabled = true; bidHint.textContent = 'Not enough purse remaining.'; }
+  else { bidBtn.disabled = false; bidHint.textContent = `Purse left after bid: ${formatINR(Number(myTeam.remainingPurse) - nextBid)}`; }
+}
+
+function startAutoLoop() {
+  if (timerInterval) return;
+  timerInterval = setInterval(async () => {
+    const current = room?.currentAuction;
+    if (!room || room.meta?.status !== 'LIVE' || !current) return;
+    const serverNow = Date.now() + serverOffset;
+    const totalSec = Number(current.timerSeconds || room?.settings?.auctionDuration || 20);
+    const leaseExpired = !room.meta?.coordinatorLeaseUntil || serverNow > Number(room.meta.coordinatorLeaseUntil);
+    const shouldCoordinate = room.meta?.coordinatorId === participantId || leaseExpired;
+
+    if (current.status === 'LIVE' && current.playerId) {
+      const remSec = Math.max(0, (Number(current.countdownDeadline || 0) - serverNow) / 1000);
+      renderCountdownRing(document.getElementById('ar-timer-ring'), remSec, totalSec);
+
+      const ceilSec = Math.ceil(remSec);
+      if (ceilSec <= 5 && ceilSec > 0 && ceilSec !== lastTickSec) {
+        lastTickSec = ceilSec;
+        playTickSound();
+      }
+
+      if (remSec <= 0 && !finalizeInFlight && shouldCoordinate) {
+        finalizeInFlight = true;
+        updateBidButtonState(getMyTeam(), current, room.settings || {});
+        try { await autoFinalizeCurrentPlayer(roomId, current.playerId, serverOffset); }
+        catch (err) { console.warn('[AutoFinalize]', err); }
+        finally { finalizeInFlight = false; }
+      }
+    } else if (current.status === 'RESULT') {
+      const remNext = Math.max(0, (Number(current.nextPlayerAt || 0) - serverNow) / 1000);
+      renderCountdownRing(document.getElementById('ar-timer-ring'), remNext, 4.5);
+
+      if (current.nextPlayerAt && serverNow >= Number(current.nextPlayerAt) && !advanceInFlight && shouldCoordinate) {
+        advanceInFlight = true;
+        try { await autoPickNextRandomPlayer(roomId, Number(current.roundNumber || 0), serverOffset); }
+        catch (err) { console.warn('[AutoNext]', err); }
+        finally { advanceInFlight = false; }
+      }
+    } else if (current.status === 'IDLE' && !advanceInFlight && shouldCoordinate) {
+      advanceInFlight = true;
+      try { await autoPickNextRandomPlayer(roomId, Number(current.roundNumber || 0), serverOffset); }
+      catch (err) { console.warn('[AutoStart]', err); }
+      finally { advanceInFlight = false; }
+    }
+  }, 180);
+}
+
+bidBtn.addEventListener('click', async () => {
+  const myTeam = getMyTeam();
+  const current = room?.currentAuction;
+  if (!myTeam || !current?.playerId || current.status !== 'LIVE' || bidSubmitting) return;
+  const nextBid = getNextBidAmount(current, room.settings);
+  bidSubmitting = true;
+  updateBidButtonState(myTeam, current, room.settings || {});
+  try {
+    await placeBid({
+      roomId,
+      participantId,
+      teamId: myTeam.teamId,
+      expectedPlayerId: current.playerId,
+      amount: nextBid,
+      serverOffsetMs: serverOffset,
+    });
+    showToast(`Bid placed: ${formatINR(nextBid)}!`, 'success');
+  } catch (err) {
+    showToast(friendlyError(err), 'error');
+  } finally {
+    bidSubmitting = false;
+    updateBidButtonState(getMyTeam(), room?.currentAuction, room?.settings || {});
+  }
+});
+
+document.getElementById('ar-chat-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const input = document.getElementById('ar-chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+  const myTeam = getMyTeam();
+  input.value = '';
+  try {
+    await sendChatMessage(roomId, participantId, room?.participants?.[participantId]?.displayName || savedName, myTeam?.shortName || '', text);
+  } catch (err) {
+    showToast(friendlyError(err), 'error');
+  }
+});
+
+document.getElementById('btn-end-early').addEventListener('click', async () => {
+  if (!confirm('Finish the auction now and show Final Results to everyone?')) return;
+  try { await finishAuction(roomId); } catch (err) { showToast(friendlyError(err), 'error'); }
+});
+
+document.getElementById('btn-leave-arena').addEventListener('click', () => {
+  if (confirm('Leave this live auction and return to the Home page?')) {
+    window.location.href = './index.html';
+  }
+});

@@ -1,0 +1,205 @@
+/**
+ * Generates local JSON datasets for IPL Auction Arena:
+ *  - public/data/teams.json   (10 IPL franchises with local SVG crests)
+ *  - public/data/players.json (150 realistic players across 4 roles)
+ *
+ * Usage: node scripts/generate-data.js
+ */
+
+const fs = require('fs');
+const path = require('path');
+
+function slugify(name) {
+  return String(name || '')
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+const teams = [
+  { teamId: 'csk', name: 'Chennai Super Kings',          shortName: 'CSK', color: '#f9cd05', logoUrl: './assets/teams/csk.png' },
+  { teamId: 'mi',  name: 'Mumbai Indians',               shortName: 'MI',  color: '#0066cc', logoUrl: './assets/teams/mi.png' },
+  { teamId: 'rcb', name: 'Royal Challengers Bengaluru',  shortName: 'RCB', color: '#dc2626', logoUrl: './assets/teams/rcb.png' },
+  { teamId: 'kkr', name: 'Kolkata Knight Riders',        shortName: 'KKR', color: '#7c3aed', logoUrl: './assets/teams/kkr.png' },
+  { teamId: 'rr',  name: 'Rajasthan Royals',             shortName: 'RR',  color: '#ec4899', logoUrl: './assets/teams/rr.png' },
+  { teamId: 'srh', name: 'Sunrisers Hyderabad',          shortName: 'SRH', color: '#f97316', logoUrl: './assets/teams/srh.png' },
+];
+
+const playersSource = [
+  // Batters (38)
+  ['Virat Kohli', 'India', 37, 'Batter', 20000000],
+  ['Rohit Sharma', 'India', 39, 'Batter', 20000000],
+  ['Suryakumar Yadav', 'India', 35, 'Batter', 20000000],
+  ['Shubman Gill', 'India', 27, 'Batter', 20000000],
+  ['Yashasvi Jaiswal', 'India', 24, 'Batter', 20000000],
+  ['Ruturaj Gaikwad', 'India', 29, 'Batter', 15000000],
+  ['Shreyas Iyer', 'India', 31, 'Batter', 20000000],
+  ['Rinku Singh', 'India', 28, 'Batter', 15000000],
+  ['Tilak Varma', 'India', 24, 'Batter', 15000000],
+  ['Sai Sudharsan', 'India', 25, 'Batter', 10000000],
+  ['Devdutt Padikkal', 'India', 26, 'Batter', 7500000],
+  ['Rajat Patidar', 'India', 33, 'Batter', 10000000],
+  ['Abhishek Sharma', 'India', 26, 'Batter', 15000000],
+  ['Prithvi Shaw', 'India', 27, 'Batter', 7500000],
+  ['Ajinkya Rahane', 'India', 38, 'Batter', 10000000],
+  ['Manish Pandey', 'India', 36, 'Batter', 5000000],
+  ['Rahul Tripathi', 'India', 35, 'Batter', 7500000],
+  ['Mayank Agarwal', 'India', 35, 'Batter', 10000000],
+  ['Nitish Rana', 'India', 32, 'Batter', 10000000],
+  ['Shikhar Dhawan', 'India', 40, 'Batter', 15000000],
+  ['Sarfaraz Khan', 'India', 29, 'Batter', 7500000],
+  ['Nehal Wadhera', 'India', 26, 'Batter', 5000000],
+  ['Ayush Badoni', 'India', 26, 'Batter', 5000000],
+  ['Angkrish Raghuvanshi', 'India', 21, 'Batter', 3000000],
+  ['Sameer Rizvi', 'India', 22, 'Batter', 3000000],
+  ['Abhinav Manohar', 'India', 31, 'Batter', 3000000],
+  ['Travis Head', 'Australia', 32, 'Batter', 20000000],
+  ['Steve Smith', 'Australia', 37, 'Batter', 15000000],
+  ['David Warner', 'Australia', 39, 'Batter', 15000000],
+  ['Jake Fraser-McGurk', 'Australia', 24, 'Batter', 10000000],
+  ['Harry Brook', 'England', 27, 'Batter', 15000000],
+  ['Kane Williamson', 'New Zealand', 36, 'Batter', 15000000],
+  ['Devon Conway', 'New Zealand', 35, 'Batter', 15000000],
+  ['Faf du Plessis', 'South Africa', 41, 'Batter', 15000000],
+  ['David Miller', 'South Africa', 37, 'Batter', 15000000],
+  ['Aiden Markram', 'South Africa', 31, 'Batter', 15000000],
+  ['Shimron Hetmyer', 'West Indies', 29, 'Batter', 10000000],
+  ['Rovman Powell', 'West Indies', 32, 'Batter', 10000000],
+
+  // Wicketkeepers (22)
+  ['MS Dhoni', 'India', 45, 'Wicketkeeper', 20000000],
+  ['Rishabh Pant', 'India', 29, 'Wicketkeeper', 20000000],
+  ['KL Rahul', 'India', 34, 'Wicketkeeper', 20000000],
+  ['Sanju Samson', 'India', 31, 'Wicketkeeper', 20000000],
+  ['Ishan Kishan', 'India', 28, 'Wicketkeeper', 15000000],
+  ['Jitesh Sharma', 'India', 32, 'Wicketkeeper', 7500000],
+  ['Dhruv Jurel', 'India', 25, 'Wicketkeeper', 10000000],
+  ['Dinesh Karthik', 'India', 41, 'Wicketkeeper', 10000000],
+  ['Wriddhiman Saha', 'India', 41, 'Wicketkeeper', 7500000],
+  ['Prabhsimran Singh', 'India', 26, 'Wicketkeeper', 5000000],
+  ['Anuj Rawat', 'India', 26, 'Wicketkeeper', 3000000],
+  ['KS Bharat', 'India', 32, 'Wicketkeeper', 5000000],
+  ['Abishek Porel', 'India', 24, 'Wicketkeeper', 3000000],
+  ['Narayan Jagadeesan', 'India', 30, 'Wicketkeeper', 3000000],
+  ['Jos Buttler', 'England', 35, 'Wicketkeeper', 20000000],
+  ['Phil Salt', 'England', 29, 'Wicketkeeper', 15000000],
+  ['Jonny Bairstow', 'England', 36, 'Wicketkeeper', 15000000],
+  ['Quinton de Kock', 'South Africa', 33, 'Wicketkeeper', 15000000],
+  ['Heinrich Klaasen', 'South Africa', 34, 'Wicketkeeper', 20000000],
+  ['Nicholas Pooran', 'West Indies', 30, 'Wicketkeeper', 20000000],
+  ['Rahmanullah Gurbaz', 'Afghanistan', 25, 'Wicketkeeper', 10000000],
+  ['Josh Inglis', 'Australia', 31, 'Wicketkeeper', 10000000],
+
+  // All-rounders (42)
+  ['Hardik Pandya', 'India', 32, 'All-rounder', 20000000],
+  ['Ravindra Jadeja', 'India', 37, 'All-rounder', 20000000],
+  ['Axar Patel', 'India', 32, 'All-rounder', 15000000],
+  ['Shivam Dube', 'India', 33, 'All-rounder', 15000000],
+  ['Nitish Kumar Reddy', 'India', 23, 'All-rounder', 10000000],
+  ['Washington Sundar', 'India', 27, 'All-rounder', 10000000],
+  ['Venkatesh Iyer', 'India', 31, 'All-rounder', 15000000],
+  ['Krunal Pandya', 'India', 35, 'All-rounder', 10000000],
+  ['Shardul Thakur', 'India', 34, 'All-rounder', 10000000],
+  ['Deepak Hooda', 'India', 31, 'All-rounder', 7500000],
+  ['Riyan Parag', 'India', 24, 'All-rounder', 10000000],
+  ['Rahul Tewatia', 'India', 33, 'All-rounder', 10000000],
+  ['Shahrukh Khan', 'India', 31, 'All-rounder', 7500000],
+  ['Vijay Shankar', 'India', 35, 'All-rounder', 5000000],
+  ['Shahbaz Ahmed', 'India', 31, 'All-rounder', 5000000],
+  ['Abdul Samad', 'India', 25, 'All-rounder', 5000000],
+  ['Ramandeep Singh', 'India', 29, 'All-rounder', 5000000],
+  ['Lalit Yadav', 'India', 29, 'All-rounder', 3000000],
+  ['Swapnil Singh', 'India', 35, 'All-rounder', 3000000],
+  ['Nishant Sindhu', 'India', 22, 'All-rounder', 3000000],
+  ['Rajvardhan Hangargekar', 'India', 24, 'All-rounder', 3000000],
+  ['Harpreet Brar', 'India', 31, 'All-rounder', 5000000],
+  ['Mahipal Lomror', 'India', 26, 'All-rounder', 5000000],
+  ['Arjun Tendulkar', 'India', 26, 'All-rounder', 3000000],
+  ['Shams Mulani', 'India', 29, 'All-rounder', 3000000],
+  ['Andre Russell', 'West Indies', 38, 'All-rounder', 20000000],
+  ['Sunil Narine', 'West Indies', 38, 'All-rounder', 20000000],
+  ['Jason Holder', 'West Indies', 34, 'All-rounder', 10000000],
+  ['Romario Shepherd', 'West Indies', 31, 'All-rounder', 7500000],
+  ['Glenn Maxwell', 'Australia', 37, 'All-rounder', 20000000],
+  ['Cameron Green', 'Australia', 27, 'All-rounder', 20000000],
+  ['Mitchell Marsh', 'Australia', 34, 'All-rounder', 15000000],
+  ['Marcus Stoinis', 'Australia', 36, 'All-rounder', 15000000],
+  ['Sam Curran', 'England', 28, 'All-rounder', 15000000],
+  ['Liam Livingstone', 'England', 33, 'All-rounder', 15000000],
+  ['Moeen Ali', 'England', 39, 'All-rounder', 10000000],
+  ['Will Jacks', 'England', 27, 'All-rounder', 10000000],
+  ['Rachin Ravindra', 'New Zealand', 26, 'All-rounder', 15000000],
+  ['Daryl Mitchell', 'New Zealand', 35, 'All-rounder', 15000000],
+  ['Glenn Phillips', 'New Zealand', 29, 'All-rounder', 10000000],
+  ['Marco Jansen', 'South Africa', 26, 'All-rounder', 10000000],
+  ['Azmatullah Omarzai', 'Afghanistan', 26, 'All-rounder', 7500000],
+
+  // Bowlers (48)
+  ['Jasprit Bumrah', 'India', 32, 'Bowler', 20000000],
+  ['Mohammed Shami', 'India', 36, 'Bowler', 20000000],
+  ['Mohammed Siraj', 'India', 32, 'Bowler', 15000000],
+  ['Arshdeep Singh', 'India', 27, 'Bowler', 15000000],
+  ['Kuldeep Yadav', 'India', 31, 'Bowler', 15000000],
+  ['Yuzvendra Chahal', 'India', 36, 'Bowler', 15000000],
+  ['Varun Chakravarthy', 'India', 35, 'Bowler', 15000000],
+  ['Ravi Bishnoi', 'India', 26, 'Bowler', 10000000],
+  ['Ravichandran Ashwin', 'India', 39, 'Bowler', 15000000],
+  ['Bhuvneshwar Kumar', 'India', 36, 'Bowler', 10000000],
+  ['T Natarajan', 'India', 35, 'Bowler', 10000000],
+  ['Harshit Rana', 'India', 24, 'Bowler', 7500000],
+  ['Mayank Yadav', 'India', 24, 'Bowler', 10000000],
+  ['Avesh Khan', 'India', 29, 'Bowler', 10000000],
+  ['Prasidh Krishna', 'India', 30, 'Bowler', 10000000],
+  ['Khaleel Ahmed', 'India', 28, 'Bowler', 7500000],
+  ['Deepak Chahar', 'India', 34, 'Bowler', 10000000],
+  ['Mukesh Kumar', 'India', 32, 'Bowler', 7500000],
+  ['Harshal Patel', 'India', 35, 'Bowler', 10000000],
+  ['Sandeep Sharma', 'India', 33, 'Bowler', 7500000],
+  ['Mohit Sharma', 'India', 38, 'Bowler', 5000000],
+  ['Umesh Yadav', 'India', 38, 'Bowler', 5000000],
+  ['Ishant Sharma', 'India', 38, 'Bowler', 5000000],
+  ['Umran Malik', 'India', 26, 'Bowler', 7500000],
+  ['Akash Deep', 'India', 29, 'Bowler', 7500000],
+  ['Yash Dayal', 'India', 28, 'Bowler', 7500000],
+  ['Vaibhav Arora', 'India', 28, 'Bowler', 5000000],
+  ['Tushar Deshpande', 'India', 31, 'Bowler', 5000000],
+  ['Simarjeet Singh', 'India', 28, 'Bowler', 3000000],
+  ['Sai Kishore', 'India', 29, 'Bowler', 5000000],
+  ['Suyash Sharma', 'India', 23, 'Bowler', 3000000],
+  ['Rahul Chahar', 'India', 27, 'Bowler', 7500000],
+  ['Karn Sharma', 'India', 38, 'Bowler', 3000000],
+  ['Piyush Chawla', 'India', 37, 'Bowler', 3000000],
+  ['Kartik Tyagi', 'India', 25, 'Bowler', 3000000],
+  ['Chetan Sakariya', 'India', 28, 'Bowler', 3000000],
+  ['Mitchell Starc', 'Australia', 36, 'Bowler', 20000000],
+  ['Pat Cummins', 'Australia', 33, 'Bowler', 20000000],
+  ['Josh Hazlewood', 'Australia', 35, 'Bowler', 15000000],
+  ['Adam Zampa', 'Australia', 34, 'Bowler', 10000000],
+  ['Rashid Khan', 'Afghanistan', 27, 'Bowler', 20000000],
+  ['Noor Ahmad', 'Afghanistan', 21, 'Bowler', 10000000],
+  ['Trent Boult', 'New Zealand', 37, 'Bowler', 20000000],
+  ['Lockie Ferguson', 'New Zealand', 35, 'Bowler', 10000000],
+  ['Kagiso Rabada', 'South Africa', 31, 'Bowler', 20000000],
+  ['Anrich Nortje', 'South Africa', 32, 'Bowler', 15000000],
+  ['Jofra Archer', 'England', 31, 'Bowler', 15000000],
+  ['Matheesha Pathirana', 'Sri Lanka', 23, 'Bowler', 15000000],
+];
+
+const players = playersSource.map(([name, nationality, age, role, basePrice], idx) => ({
+  playerId: `plr_${String(idx + 1).padStart(3, '0')}`,
+  name,
+  photoUrl: `./assets/players/player-images/${slugify(name)}.jpg`,
+  nationality,
+  age,
+  role,
+  basePrice,
+  isOverseas: nationality.toLowerCase() !== 'india',
+  status: 'AVAILABLE',
+}));
+
+const dataDir = path.resolve(__dirname, '..', 'public', 'data');
+fs.mkdirSync(dataDir, { recursive: true });
+fs.writeFileSync(path.join(dataDir, 'teams.json'), JSON.stringify(teams, null, 2), 'utf8');
+fs.writeFileSync(path.join(dataDir, 'players.json'), JSON.stringify(players, null, 2), 'utf8');
+console.log(`Generated ${teams.length} teams and ${players.length} players in public/data/`);

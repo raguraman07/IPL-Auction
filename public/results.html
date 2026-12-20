@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auction Results — IPL Auction Arena</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/pages.css" />
+</head>
+<body>
+  <header id="app-topbar"></header>
+  <div id="config-banner-slot"></div>
+
+  <main class="container page-main">
+    <div id="results-loading" class="card empty-state">
+      <h3>Loading results...</h3>
+    </div>
+
+    <div id="results-app" class="hidden animate-in">
+      <!-- Summary Header -->
+      <section class="card gold-edge" style="margin-bottom:18px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px;">
+          <div>
+            <span class="badge badge-gold" style="margin-bottom:6px;">Final Summary</span>
+            <h1 id="res-room-name" style="font-size:2rem;">Auction Results</h1>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button id="btn-share-results" class="btn" type="button">Share Results</button>
+            <button id="btn-export-csv" class="btn btn-gold" type="button">Download CSV</button>
+            <a href="./index.html" class="btn">New Room</a>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><span class="stat-label">Players Sold</span><span id="res-sold" class="stat-value green mono">0</span></div>
+          <div class="stat-card"><span class="stat-label">Unsold Players</span><span id="res-unsold" class="stat-value mono">0</span></div>
+          <div class="stat-card"><span class="stat-label">Total Spent</span><span id="res-spend" class="stat-value gold mono">₹0</span></div>
+          <div class="stat-card"><span class="stat-label">Biggest Buy</span><span id="res-top-buy" class="stat-value purple mono">—</span></div>
+        </div>
+      </section>
+
+      <!-- Squad Comparison Table -->
+      <section class="card" style="margin-bottom:18px;">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Squad Comparison</div>
+            <div class="card-subtitle">Side-by-side comparison of all participating teams</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Team</th><th>Owner</th><th>Squad</th><th>Bat</th><th>Bowl</th><th>AR</th><th>WK</th><th>OS</th><th>Spent</th><th>Purse Left</th></tr>
+            </thead>
+            <tbody id="res-compare-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- All Participating Team Squads -->
+      <section style="margin-bottom:18px;">
+        <h2 id="res-teams-heading" style="font-size:1.35rem;margin-bottom:12px;">Participating Team Squads</h2>
+        <div id="res-squads-grid" class="results-teams-grid"></div>
+      </section>
+
+      <!-- Unsold Players -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Unsold Players</div>
+            <div class="card-subtitle">Players that received no bids during the auction</div>
+          </div>
+          <span id="res-unsold-badge" class="badge badge-unsold">0</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Player</th><th>Role</th><th>Country</th><th>Age</th><th>Base Price</th></tr></thead>
+            <tbody id="res-unsold-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="./js/pages/results.js"></script>
+</body>
+</html>

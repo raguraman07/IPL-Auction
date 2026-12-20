@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auction Lobby — IPL Auction Arena</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/pages.css" />
+</head>
+<body>
+  <header id="app-topbar"></header>
+  <div id="config-banner-slot"></div>
+
+  <main class="container page-main">
+    <div id="lobby-loading" class="card empty-state">
+      <h3>Loading lobby...</h3>
+      <p class="card-subtitle">Please wait while we connect to your room.</p>
+    </div>
+
+    <div id="lobby-app" class="hidden animate-in">
+      <!-- Room Header -->
+      <section class="card" style="margin-bottom:18px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
+          <div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap;">
+              <h1 id="lobby-room-name" style="font-size:1.85rem;">Auction Room</h1>
+              <span id="lobby-count-badge" class="badge badge-gold mono">0 / 6 Joined</span>
+            </div>
+            <p class="card-subtitle">Host: <strong id="lobby-owner-name">—</strong> · Share the Room ID so all 6 friends can join and pick a team.</p>
+          </div>
+
+          <div class="room-id-banner">
+            <div>
+              <div class="stat-label" style="font-size:0.65rem;">Room ID</div>
+              <div id="lobby-room-id" class="room-id-code">------</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <button id="copy-id-btn" class="btn btn-sm btn-gold" type="button">Copy ID</button>
+              <button id="share-btn" class="btn btn-sm btn-ghost" type="button">Share</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="lobby-grid">
+        <!-- Left: Participants -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Players in This Room</div>
+              <div class="card-subtitle"><span id="lobby-ready-count">0 of 6</span> players are ready</div>
+            </div>
+            <a id="change-team-link" href="./teams.html" class="btn btn-sm btn-ghost">Change Team</a>
+          </div>
+
+          <div class="progress-track" style="margin-bottom:14px;">
+            <div id="lobby-ready-bar" class="progress-fill" style="width:0%;"></div>
+          </div>
+
+          <div id="participant-list" class="participant-list"></div>
+        </section>
+
+        <!-- Right: What happens next & Actions -->
+        <aside class="card" style="display:flex;flex-direction:column;gap:16px;">
+          <div>
+            <div class="card-title" style="margin-bottom:8px;">What happens next?</div>
+            <div id="lobby-next-notice" class="notice-banner">
+              Waiting for all 6 players to join, select a team, and mark themselves ready.
+            </div>
+          </div>
+
+          <button id="toggle-ready-btn" class="btn btn-success btn-lg" style="width:100%;" type="button">
+            I'm Ready
+          </button>
+
+          <div id="owner-controls" class="hidden" style="display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid var(--border-subtle);">
+            <button id="start-auction-btn" class="btn btn-gold btn-lg" style="width:100%;" type="button" disabled>
+              Start Auction (0/6 Ready)
+            </button>
+            <button id="close-room-btn" class="btn btn-danger btn-sm" type="button">Close Room</button>
+          </div>
+
+          <button id="leave-room-btn" class="btn btn-ghost btn-sm" type="button">Leave Room</button>
+        </aside>
+      </div>
+
+      <!-- Collapsible Settings (clean & out of the way) -->
+      <section class="card" style="margin-top:18px;">
+        <details class="clean-details">
+          <summary>
+            <span>Game Settings <span class="card-subtitle" style="font-weight:400;font-size:0.84rem;">(₹100 Cr purse · ₹25 L increment · 20s timer)</span></span>
+            <span class="badge badge-blue">View / Edit</span>
+          </summary>
+          <form id="lobby-settings-form" class="form-grid">
+            <div class="field">
+              <label for="ls-purse">Starting purse per team (INR)</label>
+              <input id="ls-purse" class="input mono" type="number" step="10000000" />
+            </div>
+            <div class="field">
+              <label for="ls-inc">Bid raise amount (INR)</label>
+              <input id="ls-inc" class="input mono" type="number" step="100000" />
+            </div>
+            <div class="field">
+              <label for="ls-timer">Countdown timer (seconds)</label>
+              <input id="ls-timer" class="input mono" type="number" min="5" max="120" />
+            </div>
+            <div class="field">
+              <label for="ls-min">Minimum squad size</label>
+              <input id="ls-min" class="input mono" type="number" min="1" max="25" />
+            </div>
+            <div class="field">
+              <label for="ls-max">Maximum squad size</label>
+              <input id="ls-max" class="input mono" type="number" min="1" max="30" />
+            </div>
+            <div class="field">
+              <label for="ls-os">Max overseas players</label>
+              <input id="ls-os" class="input mono" type="number" min="0" max="15" />
+            </div>
+            <div style="grid-column:1 / -1;display:flex;justify-content:flex-end;">
+              <button id="save-settings-btn" class="btn btn-primary hidden" type="submit">Save Settings</button>
+            </div>
+          </form>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="./js/pages/lobby.js"></script>
+</body>
+</html>

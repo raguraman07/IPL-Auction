@@ -1,0 +1,72 @@
+[
+  {
+    "teamId": "csk",
+    "name": "Chennai Super Kings",
+    "shortName": "CSK",
+    "color": "#f9cd05",
+    "logoUrl": "./assets/teams/csk.png"
+  },
+  {
+    "teamId": "mi",
+    "name": "Mumbai Indians",
+    "shortName": "MI",
+    "color": "#0066cc",
+    "logoUrl": "./assets/teams/mi.png"
+  },
+  {
+    "teamId": "rcb",
+    "name": "Royal Challengers Bengaluru",
+    "shortName": "RCB",
+    "color": "#dc2626",
+    "logoUrl": "./assets/teams/rcb.png"
+  },
+  {
+    "teamId": "kkr",
+    "name": "Kolkata Knight Riders",
+    "shortName": "KKR",
+    "color": "#7c3aed",
+    "logoUrl": "./assets/teams/kkr.png"
+  },
+  {
+    "teamId": "rr",
+    "name": "Rajasthan Royals",
+    "shortName": "RR",
+    "color": "#ec4899",
+    "logoUrl": "./assets/teams/rr.png"
+  },
+  {
+    "teamId": "srh",
+    "name": "Sunrisers Hyderabad",
+    "shortName": "SRH",
+    "color": "#f97316",
+    "logoUrl": "./assets/teams/srh.png"
+  },
+  {
+    "teamId": "dc",
+    "name": "Delhi Capitals",
+    "shortName": "DC",
+    "color": "#2563eb",
+    "logoUrl": "./assets/teams/dc.png"
+  },
+  {
+    "teamId": "pbks",
+    "name": "Punjab Kings",
+    "shortName": "PBKS",
+    "color": "#dc2626",
+    "logoUrl": "./assets/teams/pbks.png"
+  },
+  {
+    "teamId": "gt",
+    "name": "Gujarat Titans",
+    "shortName": "GT",
+    "color": "#0ea5e9",
+    "logoUrl": "./assets/teams/gt.png"
+  },
+  {
+    "teamId": "lsg",
+    "name": "Lucknow Super Giants",
+    "shortName": "LSG",
+    "color": "#06b6d4",
+    "logoUrl": "./assets/teams/lsg.png"
+  }
+]

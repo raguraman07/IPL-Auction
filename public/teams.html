@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Select Your Team — IPL Auction Arena</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/pages.css" />
+</head>
+<body>
+  <header id="app-topbar"></header>
+  <div id="config-banner-slot"></div>
+
+  <main class="container page-main">
+    <div id="teams-loading" class="card empty-state">
+      <h3>Loading teams...</h3>
+      <p class="card-subtitle">Connecting to your auction room.</p>
+    </div>
+
+    <div id="teams-app" class="hidden animate-in">
+      <section class="card" style="margin-bottom:20px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
+          <div>
+            <span class="badge badge-gold" style="margin-bottom:6px;">Step 2 of 3</span>
+            <h1 style="font-size:2rem;">Select Your IPL Team</h1>
+            <p class="card-subtitle">Choose one available team below. Each team can only be picked by one player.</p>
+          </div>
+          <div class="room-id-banner">
+            <div>
+              <div class="stat-label" style="font-size:0.65rem;">Room ID</div>
+              <div id="ts-room-id" class="room-id-code">------</div>
+            </div>
+            <button id="ts-copy-btn" class="btn btn-sm btn-gold" type="button">Copy</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="ts-error" class="form-error hidden" style="margin-bottom:14px;"></div>
+
+      <section id="team-select-grid" class="team-select-grid"></section>
+
+      <div class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
+        <div>
+          <strong id="ts-selected-label">No team selected yet</strong>
+          <div class="card-subtitle" id="ts-selected-hint">Tap any available IPL team above to continue.</div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button id="ts-leave-btn" class="btn btn-danger" type="button">Leave Room</button>
+          <a id="ts-continue-btn" href="./lobby.html" class="btn btn-gold btn-lg" style="pointer-events:none;opacity:0.45;">Continue to Lobby →</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="./js/pages/teams.js"></script>
+</body>
+</html>

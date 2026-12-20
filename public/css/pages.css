@@ -1,0 +1,432 @@
+/* ============================================================
+   IPL AUCTION ARENA — Page Layouts (Clean & Responsive)
+   ============================================================ */
+
+.page-main {
+  padding: 20px 0 44px;
+}
+
+/* ---------- Home Page ---------- */
+.home-hero {
+  max-width: 720px;
+  margin: 44px auto 36px;
+  text-align: center;
+}
+
+.home-logo {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 18px;
+}
+
+.home-title {
+  font-size: clamp(2.5rem, 5.5vw, 3.8rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  margin-bottom: 12px;
+}
+
+.home-title span {
+  color: var(--gold-400);
+}
+
+.home-tagline {
+  font-size: 1.12rem;
+  color: var(--text-secondary);
+  max-width: 520px;
+  margin: 0 auto 28px;
+}
+
+.home-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.step-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+}
+
+.step-number {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  background: rgba(245, 185, 66, 0.14);
+  color: var(--gold-300);
+  border: 1px solid rgba(245, 185, 66, 0.35);
+  margin-bottom: 12px;
+}
+
+.step-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 4px;
+}
+
+/* ---------- Room ID Box ---------- */
+.room-id-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-input);
+  border: 1px solid var(--border-gold);
+}
+
+.room-id-code {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: var(--gold-400);
+}
+
+/* ---------- Team Selection Grid (6 teams) ---------- */
+.team-select-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 22px 0;
+}
+
+.team-pick-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 24px 16px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 4px solid var(--team-color, var(--gold-400));
+  cursor: pointer;
+  transition: transform var(--t-fast), border-color var(--t-fast), background var(--t-fast);
+}
+
+.team-pick-card:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: var(--bg-surface-alt);
+  border-color: var(--team-color, var(--gold-400));
+}
+
+.team-pick-card.mine {
+  border-color: var(--gold-400);
+  background: rgba(245, 185, 66, 0.08);
+  box-shadow: var(--shadow-gold);
+}
+
+.team-pick-card.taken {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.team-pick-card img {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+}
+
+/* ---------- Lobby ---------- */
+.lobby-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 0.85fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.participant-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.participant-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-subtle);
+}
+
+.presence-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #64748b;
+}
+.presence-dot.online { background: var(--sold-green); }
+
+/* ---------- Live Auction Arena (Above-the-Fold Dashboard) ---------- */
+.arena-header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  margin-bottom: 16px;
+}
+
+.arena-main-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 16px;
+  align-items: stretch;
+  margin-bottom: 16px;
+}
+
+.player-stage-card {
+  display: grid;
+  grid-template-columns: 196px 1fr;
+  gap: 22px;
+  align-items: center;
+  padding: 20px;
+}
+
+.stage-photo-frame {
+  width: 196px;
+  height: 236px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  background: var(--bg-input);
+  flex-shrink: 0;
+}
+
+.stage-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.squad-player-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.squad-player-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
+  border: 1px solid var(--border-gold);
+  background: var(--bg-input);
+  flex-shrink: 0;
+}
+
+.stage-player-name {
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.08;
+  margin: 8px 0 10px;
+}
+
+.stage-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.fact-box {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+}
+
+.fact-box .label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.fact-box .value {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+/* Bidding Console Card */
+.bid-console-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px;
+}
+
+.bid-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.current-bid-amount {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 3.8vw, 3rem);
+  font-weight: 800;
+  color: var(--gold-400);
+  line-height: 1;
+}
+
+.bid-meta-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* 6-Team Overview Strip */
+.teams-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+
+.team-purse-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--team-color, var(--gold-400));
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.team-purse-card.mine {
+  border-color: var(--gold-400);
+  background: rgba(245, 185, 66, 0.06);
+}
+
+.team-logo-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.team-logo-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Feeds */
+.bid-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.bid-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+}
+.bid-item.top {
+  border-color: var(--border-gold);
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Results Grid */
+.results-teams-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+/* ---------- Responsive Breakpoints ---------- */
+@media (max-width: 1120px) {
+  .teams-overview-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .arena-main-grid,
+  .lobby-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .topbar {
+    height: auto;
+  }
+  .topbar-inner {
+    flex-wrap: wrap;
+    padding: 8px 0;
+  }
+  .nav-links {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+  }
+  .steps-grid,
+  .team-select-grid,
+  .results-teams-grid,
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+  .teams-overview-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .player-stage-card {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+  .stage-photo-frame {
+    width: 168px;
+    height: 200px;
+  }
+  .bid-top-row {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+  .home-hero {
+    margin: 24px auto 24px;
+  }
+}

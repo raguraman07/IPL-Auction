@@ -1,0 +1,372 @@
+{
+  "credits": [
+    {
+      "filename": "virat-kohli.jpg",
+      "playerName": "Virat Kohli",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Virat_Kohli_during_the_India_vs_Aus_4th_Test_match_at_Narendra_Modi_Stadium_on_09_March_2023.jpg",
+      "author": "Prime Minister's Office",
+      "license": "GODL-India",
+      "attribution": "Prime Minister's Office ( GODL-India )",
+      "sizeKB": 55.1
+    },
+    {
+      "filename": "rohit-sharma.jpg",
+      "playerName": "Rohit Sharma",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prime_Minister_Of_Bharat_Shri_Narendra_Damodardas_Modi_with_Shri_Rohit_Gurunath_Sharma_(Cropped).jpg",
+      "author": "Prime Minister's Office",
+      "license": "GODL-India",
+      "attribution": "Prime Minister's Office ( GODL-India )",
+      "sizeKB": 57
+    },
+    {
+      "filename": "suryakumar-yadav.jpg",
+      "playerName": "Suryakumar Yadav",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suryakumar_Yadav_in_PMO_New_Delhi.jpg",
+      "author": "Prime Minister's Office",
+      "license": "GODL-India",
+      "attribution": "Prime Minister's Office ( GODL-India )",
+      "sizeKB": 55
+    },
+    {
+      "filename": "shubman-gill.jpg",
+      "playerName": "Shubman Gill",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shubman_Gill_2023_(cropped).jpg",
+      "author": "Bollywood Hungama",
+      "license": "CC BY 3.0",
+      "attribution": "Bollywood Hungama",
+      "sizeKB": 23.3
+    },
+    {
+      "filename": "yashasvi-jaiswal.jpg",
+      "playerName": "Yashasvi Jaiswal",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yashasvi_Jaiswal_in_PMO_New_Delhi.jpg",
+      "author": "Prime Minister's Office",
+      "license": "GODL-India",
+      "attribution": "Prime Minister's Office ( GODL-India )",
+      "sizeKB": 55.8
+    },
+    {
+      "filename": "ruturaj-gaikwad.jpg",
+      "playerName": "Ruturaj Gaikwad",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ruturaj_Gaikwad.jpeg",
+      "author": "Prime Minister's Office",
+      "license": "GODL-India",
+      "attribution": "Prime Minister's Office ( GODL-India )",
+      "sizeKB": 149.1
+    },
+    {
+      "filename": "shreyas-iyer.jpg",
+      "playerName": "Shreyas Iyer",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shreyas_Iyer_snapped_at_the_airport_(Cropped).jpg",
+      "author": "https://www.bollywoodhungama.com",
+      "license": "CC BY 3.0",
+      "attribution": "Bollywood Hungama",
+      "sizeKB": 95.8
+    },
+    {
+      "filename": "ms-dhoni.jpg",
+      "playerName": "MS Dhoni",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:MS_Dhoni_(Prabhav_%2723_-_RiGI_2023).jpg",
+      "author": "RIGI",
+      "license": "CC BY 3.0",
+      "attribution": "RIGI",
+      "sizeKB": 64
+    },
+    {
+      "filename": "rishabh-pant.jpg",
+      "playerName": "Rishabh Pant",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rishabh_Pant.jpg",
+      "author": "Prime Minister's Office",
+      "license": "GODL-India",
+      "attribution": "Prime Minister's Office ( GODL-India )",
+      "sizeKB": 50.5
+    },
+    {
+      "filename": "kl-rahul.jpg",
+      "playerName": "KL Rahul",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:KL_Rahul_at_Femina_Miss_India_2018_Grand_Finale_(cropped).jpg",
+      "author": "Bollywood Hungama",
+      "license": "CC BY 3.0",
+      "attribution": "Bollywood Hungama",
+      "sizeKB": 16.7
+    },
+    {
+      "filename": "sanju-samson.jpg",
+      "playerName": "Sanju Samson",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sanju_Samson_in_PMO_New_Delhi.jpg",
+      "author": "Prime Minister's Office",
+      "license": "GODL-India",
+      "attribution": "Prime Minister's Office ( GODL-India )",
+      "sizeKB": 70.6
+    },
+    {
+      "filename": "ishan-kishan.jpg",
+      "playerName": "Ishan Kishan",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ishan_Kishan.jpg",
+      "author": "Tata Ipl 2022",
+      "license": "CC BY 3.0",
+      "attribution": "Tata Ipl 2022 (CC BY 3.0)",
+      "sizeKB": 30.9
+    },
+    {
+      "filename": "hardik-pandya.jpg",
+      "playerName": "Hardik Pandya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hardik_Pandya_in_PMO_New_Delhi.jpg",
+      "author": "Prime Minister's Office",
+      "license": "GODL-India",
+      "attribution": "Prime Minister's Office ( GODL-India )",
+      "sizeKB": 68.5
+    },
+    {
+      "filename": "ravindra-jadeja.jpg",
+      "playerName": "Ravindra Jadeja",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:PM_Shri_Narendra_Modi_with_Ravindra_Jadeja_(Cropped).jpg",
+      "author": "Prime Minister's Office",
+      "license": "GODL-India",
+      "attribution": "Prime Minister's Office ( GODL-India )",
+      "sizeKB": 102.8
+    },
+    {
+      "filename": "axar-patel.jpg",
+      "playerName": "Axar Patel",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Axar_Patel_in_PMO_New_Delhi.jpg",
+      "author": "Prime Minister's Office",
+      "license": "GODL-India",
+      "attribution": "Prime Minister's Office ( GODL-India )",
+      "sizeKB": 81.8
+    },
+    {
+      "filename": "jasprit-bumrah.jpg",
+      "playerName": "Jasprit Bumrah",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jasprit_Bumrah_in_PMO_New_Delhi.jpg",
+      "author": "Prime Minister's Office",
+      "license": "GODL-India",
+      "attribution": "Prime Minister's Office ( GODL-India )",
+      "sizeKB": 74.9
+    },
+    {
+      "filename": "mohammed-shami.jpg",
+      "playerName": "Mohammed Shami",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mohammed_Shami_Arjuna_Award_(cropped).jpg",
+      "author": "President's Secretariat",
+      "license": "GODL-India",
+      "attribution": "President's Secretariat (GODL-India)",
+      "sizeKB": 92.3
+    },
+    {
+      "filename": "mohammed-siraj.jpg",
+      "playerName": "Mohammed Siraj",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prime_Minister_Of_Bharat_Shri_Narendra_Damodardas_Modi_with_Mohammad_Siraj_(cropped).jpg",
+      "author": "Prime Minister's Office",
+      "license": "GODL-India",
+      "attribution": "Prime Minister's Office ( GODL-India )",
+      "sizeKB": 84.6
+    },
+    {
+      "filename": "arshdeep-singh.jpg",
+      "playerName": "Arshdeep Singh",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prime_Minister_Of_Bharat_Shri_Narendra_Damodardas_Modi_with_Arshdeep_Singh_Family_(Cropped).jpg",
+      "author": "Prime Minister's Office",
+      "license": "GODL-India",
+      "attribution": "Prime Minister's Office ( GODL-India )",
+      "sizeKB": 52.5
+    },
+    {
+      "filename": "kuldeep-yadav.jpg",
+      "playerName": "Kuldeep Yadav",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kuldeep_Yadav_in_PMO_New_Delhi.jpg",
+      "author": "Prime Minister's Office",
+      "license": "GODL-India",
+      "attribution": "Prime Minister's Office ( GODL-India )",
+      "sizeKB": 58.4
+    },
+    {
+      "filename": "yuzvendra-chahal.jpg",
+      "playerName": "Yuzvendra Chahal",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yuzvendra_Chahal_in_PMO_New_Delhi.jpg",
+      "author": "Prime Minister's Office",
+      "license": "GODL-India",
+      "attribution": "Prime Minister's Office ( GODL-India )",
+      "sizeKB": 57.9
+    },
+    {
+      "filename": "ravichandran-ashwin.jpg",
+      "playerName": "Ravichandran Ashwin",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Minister_of_State_for_Youth_Affairs_and_Sports_(Independent_Charge),_Shri_Sarbananda_Sonowal_conferring_the_Arjuna_Award_on_cricketer_Ravichandran_Ashwin,_in_New_Delhi_on_July_31,_2015_cropped.jpg",
+      "author": "Ministry of Youth Affairs and Sports",
+      "license": "GODL-India",
+      "attribution": "Ministry of Youth Affairs and Sports ( GODL-India )",
+      "sizeKB": 72.4
+    },
+    {
+      "filename": "bhuvneshwar-kumar.jpg",
+      "playerName": "Bhuvneshwar Kumar",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bhuvneshwar_kumar_With_Rashid_Zirak_(Bhuvneshwar_Kumar_cropped).jpg",
+      "author": "Akshayparmar.gu",
+      "license": "CC BY-SA 4.0",
+      "attribution": "Akshayparmar.gu (CC BY-SA 4.0)",
+      "sizeKB": 51.1
+    },
+    {
+      "filename": "travis-head.jpg",
+      "playerName": "Travis Head",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:RSA_vs_AUS_Day_3-Travis_Head-1.jpg",
+      "author": "EGilham",
+      "license": "CC BY 4.0",
+      "attribution": "EGilham (CC BY 4.0)",
+      "sizeKB": 61.1
+    },
+    {
+      "filename": "pat-cummins.jpg",
+      "playerName": "Pat Cummins",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:RSA_vs_AUS_Day_1-47_(cropped).jpg",
+      "author": "EGilham",
+      "license": "CC BY-SA 4.0",
+      "attribution": "EGilham (CC BY-SA 4.0)",
+      "sizeKB": 73.9
+    },
+    {
+      "filename": "mitchell-starc.jpg",
+      "playerName": "Mitchell Starc",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:RSA_vs_AUS_Day_1_-_Mitchel_Starch_-2.jpg",
+      "author": "EGilham",
+      "license": "CC BY-SA 4.0",
+      "attribution": "EGilham (CC BY-SA 4.0)",
+      "sizeKB": 93.7
+    },
+    {
+      "filename": "josh-hazlewood.jpg",
+      "playerName": "Josh Hazlewood",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:RSA_vs_AUS_Day_1_-_Josh_Hazlewood-1_(cropped).jpg",
+      "author": "EGilham",
+      "license": "CC BY-SA 4.0",
+      "attribution": "EGilham (CC BY-SA 4.0)",
+      "sizeKB": 81.2
+    },
+    {
+      "filename": "glenn-maxwell.jpg",
+      "playerName": "Glenn Maxwell",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Glen_Maxwell_2026_(cropped).jpg",
+      "author": "Storm machine",
+      "license": "CC0",
+      "attribution": "Storm machine (CC0)",
+      "sizeKB": 54.9
+    },
+    {
+      "filename": "jos-buttler.jpg",
+      "playerName": "Jos Buttler",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jos_Buttler_in_2023.jpg",
+      "author": "Number 10",
+      "license": "CC BY 2.0",
+      "attribution": "Number 10 (CC BY 2.0)",
+      "sizeKB": 72.5
+    },
+    {
+      "filename": "ben-stokes.jpg",
+      "playerName": "Ben Stokes",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:3_14_Captain_Ben_(cropped)_(cropped).jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "attribution": "Dave Morton (Public domain)",
+      "sizeKB": 68.1
+    },
+    {
+      "filename": "kane-williamson.jpg",
+      "playerName": "Kane Williamson",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kane_Williamson_in_2019.jpg",
+      "author": "Mark Lockett",
+      "license": "CC BY-SA 2.0",
+      "attribution": "Mark Lockett (CC BY-SA 2.0)",
+      "sizeKB": 80.9
+    },
+    {
+      "filename": "trent-boult.jpg",
+      "playerName": "Trent Boult",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2018.02.03.22.23.14-AUSvNZL_T20_AUS_innings,_SCG_(39533156665).jpg",
+      "author": "www.davidmolloyphotography.com from Sydney, Australia",
+      "license": "CC BY 2.0",
+      "attribution": "www.davidmolloyphotography.com from Sydney, Australia (CC BY 2.0)",
+      "sizeKB": 46
+    },
+    {
+      "filename": "kagiso-rabada.jpg",
+      "playerName": "Kagiso Rabada",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:RSA_vs_AUS_Day_2_-_Kagiso_Rabada.jpg",
+      "author": "EGilham",
+      "license": "CC BY-SA 4.0",
+      "attribution": "EGilham (CC BY-SA 4.0)",
+      "sizeKB": 75.1
+    },
+    {
+      "filename": "quinton-de-kock.jpg",
+      "playerName": "Quinton de Kock",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:QUINTON_DE_KOCK_(15681398316).jpg",
+      "author": "NAPARAZZI",
+      "license": "CC BY-SA 2.0",
+      "attribution": "NAPARAZZI (CC BY-SA 2.0)",
+      "sizeKB": 79.1
+    },
+    {
+      "filename": "rashid-khan.jpg",
+      "playerName": "Rashid Khan",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rashid_Khan.jpg",
+      "author": "Afghanistan Cricket Board",
+      "license": "CC BY 3.0",
+      "attribution": "Afghanistan Cricket Board (CC BY 3.0)",
+      "sizeKB": 34.4
+    },
+    {
+      "filename": "andre-russell.jpg",
+      "playerName": "Andre Russell",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Andre_Russell_(1).jpg",
+      "author": "Kolkata Knight Riders - Official",
+      "license": "CC BY 3.0",
+      "attribution": "Kolkata Knight Riders - Official (CC BY 3.0)",
+      "sizeKB": 68.2
+    },
+    {
+      "filename": "sunil-narine.jpg",
+      "playerName": "Sunil Narine",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sunil_Narine.jpg",
+      "author": "Kolkata Knight Riders - Official",
+      "license": "CC BY 3.0",
+      "attribution": "Kolkata Knight Riders - Official (CC BY 3.0)",
+      "sizeKB": 69.7
+    },
+    {
+      "filename": "faf-du-plessis.jpg",
+      "playerName": "Faf du Plessis",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Faf_du_Plessis_2019_Boxing_Day.jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "attribution": "Dave Morton (Public domain)",
+      "sizeKB": 114.7
+    }
+  ],
+  "skipped": [
+    {
+      "name": "Rinku Singh",
+      "reason": "No matching Wikipedia portrait found"
+    },
+    {
+      "name": "Steve Smith",
+      "reason": "No matching Wikipedia portrait found"
+    },
+    {
+      "name": "David Warner",
+      "reason": "No matching Wikipedia portrait found"
+    },
+    {
+      "name": "Nicholas Pooran",
+      "reason": "No matching Wikipedia portrait found"
+    },
+    {
+      "name": "Heinrich Klaasen",
+      "reason": "No matching Wikipedia portrait found"
+    },
+    {
+      "name": "David Miller",
+      "reason": "No matching Wikipedia portrait found"
+    }
+  ]
+}

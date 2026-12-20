@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Auction — IPL Auction Arena</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/pages.css" />
+  <style>
+    .arena-3col {
+      display: grid;
+      grid-template-columns: 1fr 1.12fr 0.92fr;
+      gap: 14px;
+      align-items: start;
+      margin-bottom: 16px;
+    }
+    .team-mini-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 410px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .team-mini-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 10px; background: var(--bg-input);
+      border: 1px solid var(--border-subtle); border-left: 3px solid var(--team-color, var(--gold-400));
+    }
+    .team-mini-card.mine { border-color: var(--gold-400); background: rgba(245,185,66,0.08); }
+    .team-mini-card img { width: 32px; height: 32px; object-fit: contain; flex-shrink: 0; }
+    .chat-box { display: flex; flex-direction: column; gap: 8px; }
+    .chat-messages { display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; padding-right: 4px; }
+    .chat-msg { padding: 7px 10px; border-radius: 8px; background: var(--bg-input); font-size: 0.85rem; }
+    .chat-form { display: flex; gap: 8px; }
+    .activity-list { display: flex; flex-direction: column; gap: 6px; max-height: 240px; overflow-y: auto; }
+    .activity-row { padding: 7px 10px; border-radius: 8px; background: var(--bg-input); border-left: 3px solid var(--blue-400); font-size: 0.85rem; display: flex; justify-content: space-between; gap: 10px; }
+    @media (max-width: 1120px) { .arena-3col { grid-template-columns: 1fr 1fr; } .arena-teams-col { grid-column: 1 / -1; } }
+    @media (max-width: 760px) { .arena-3col { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header id="app-topbar"></header>
+  <div id="config-banner-slot"></div>
+
+  <main class="container page-main">
+    <div id="arena-loading" class="card empty-state">
+      <h3>Joining live auction...</h3>
+      <p class="card-subtitle">Syncing players, teams, and bids.</p>
+    </div>
+
+    <div id="arena-app" class="hidden">
+      <!-- Status Bar -->
+      <div class="card arena-header-bar">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <h1 id="arena-room-name" style="font-size:1.3rem;">IPL Auction Arena</h1>
+          <span id="arena-status-badge" class="badge badge-live"><span class="dot"></span>LIVE</span>
+          <span id="ar-category-badge" class="badge badge-gold">Marquee</span>
+          <span id="ar-round-badge" class="badge badge-blue mono">#0</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;font-size:0.84rem;color:var(--text-secondary);flex-wrap:wrap;">
+          <span>Sold: <strong id="ar-sold" class="mono" style="color:#34d399;">0</strong></span>
+          <span>Unsold: <strong id="ar-unsold" class="mono">0</strong></span>
+          <span>Left: <strong id="ar-rem" class="mono" style="color:var(--gold-400);">150</strong></span>
+          <button id="btn-mute-toggle" class="btn btn-sm btn-ghost" type="button" title="Toggle sound">🔊 Sound</button>
+          <button id="btn-end-early" class="btn btn-sm btn-ghost hidden" type="button">Finish</button>
+          <button id="btn-leave-arena" class="btn btn-sm btn-danger" type="button">Leave</button>
+        </div>
+      </div>
+
+      <!-- 3-Column Professional Auction Dashboard -->
+      <div class="arena-3col">
+        <!-- LEFT: Player Information -->
+        <section class="card" id="ar-player-reveal-box" style="display:flex;flex-direction:column;gap:14px;">
+          <div id="ar-stage-empty" class="empty-state" style="padding:48px 16px;">
+            <span class="badge badge-blue" style="margin-bottom:10px;">NEXT PLAYER</span>
+            <h3>Picking next player...</h3>
+          </div>
+
+          <div id="ar-player-content" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div class="stage-photo-frame" style="width:128px;height:152px;">
+                <img id="ar-photo" src="./assets/placeholders/player-placeholder.svg" alt="Player Portrait" />
+              </div>
+              <div style="min-width:0;">
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+                  <span id="ar-role-badge" class="badge badge-gold">Batter</span>
+                  <span id="ar-type-badge" class="badge badge-blue">Indian</span>
+                </div>
+                <h2 id="ar-name" class="stage-player-name" style="font-size:1.75rem;margin:0;">—</h2>
+              </div>
+            </div>
+            <div class="stage-facts">
+              <div class="fact-box"><div class="label">Country</div><div id="ar-country" class="value">—</div></div>
+              <div class="fact-box"><div class="label">Category</div><div id="ar-cat-text" class="value">—</div></div>
+              <div class="fact-box"><div class="label">Age</div><div id="ar-age" class="value mono">—</div></div>
+              <div class="fact-box"><div class="label">Base Price</div><div id="ar-base" class="value mono" style="color:var(--gold-300);">—</div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CENTER: Live Bidding -->
+        <section class="card bid-console-card gold-edge">
+          <div class="bid-top-row">
+            <div>
+              <div id="ar-bid-label" class="stat-label">Current Highest Bid</div>
+              <div id="ar-bid" class="current-bid-amount mono">₹0</div>
+              <div style="margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <img id="ar-leader-logo" src="./assets/placeholders/team-placeholder.svg" alt="" class="hidden" style="width:26px;height:26px;object-fit:contain;" />
+                <span id="ar-leader" style="font-weight:600;font-size:0.9rem;">No bids yet</span>
+              </div>
+            </div>
+            <div id="ar-timer-ring"></div>
+          </div>
+
+          <div class="bid-meta-strip">
+            <div class="fact-box">
+              <div class="label">Next Valid Bid</div>
+              <div id="ar-next-bid" class="value mono" style="color:var(--gold-300);">—</div>
+            </div>
+            <div class="fact-box">
+              <div class="label">Your Purse Left</div>
+              <div id="ar-my-purse" class="value mono" style="color:#6ee7b7;">—</div>
+            </div>
+          </div>
+
+          <div>
+            <button id="ar-bid-btn" class="btn btn-gold btn-bid" type="button" disabled>Place Bid</button>
+            <div id="ar-bid-hint" class="card-subtitle" style="margin-top:6px;text-align:center;"></div>
+          </div>
+        </section>
+
+        <!-- RIGHT: Dynamic Participating Teams (2–10) -->
+        <aside class="card arena-teams-col">
+          <div class="card-header" style="margin-bottom:10px;">
+            <div class="card-title">Teams</div>
+            <span id="ar-teams-count" class="badge badge-blue mono">0 Teams</span>
+          </div>
+          <div id="ar-team-mini-list" class="team-mini-list"></div>
+        </aside>
+      </div>
+
+      <!-- BOTTOM: Live Activity, Room Chat & My Squad -->
+      <section class="card">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="activity">Live Activity</button>
+          <button class="tab-btn" data-tab="bids">Player Bids</button>
+          <button class="tab-btn" data-tab="chat">Room Chat</button>
+          <button class="tab-btn" data-tab="myteam">My Squad</button>
+        </div>
+
+        <div id="tab-activity">
+          <div id="ar-activity-feed" class="activity-list"></div>
+        </div>
+
+        <div id="tab-bids" class="hidden">
+          <div id="ar-bid-feed" class="bid-feed"></div>
+        </div>
+
+        <div id="tab-chat" class="hidden">
+          <div class="chat-box">
+            <div id="ar-chat-messages" class="chat-messages"></div>
+            <form id="ar-chat-form" class="chat-form">
+              <input id="ar-chat-input" class="input" type="text" maxlength="180" placeholder="Send a message to the room..." autocomplete="off" />
+              <button class="btn btn-primary" type="submit">Send</button>
+            </form>
+          </div>
+        </div>
+
+        <div id="tab-myteam" class="hidden">
+          <div id="myteam-content"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="./js/pages/arena.js"></script>
+</body>
+</html>
