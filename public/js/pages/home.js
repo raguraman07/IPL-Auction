@@ -243,3 +243,19 @@ document.getElementById('join-room-form').addEventListener('submit', async (e) =
     btn.textContent = 'Join Room';
   }
 });
+
+// Mobile hamburger navigation toggle
+const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+if (mobileMenuBtn && mobileNavDrawer) {
+  mobileMenuBtn.addEventListener('click', () => {
+    const isOpen = mobileNavDrawer.classList.toggle('open');
+    mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+  });
+  mobileNavDrawer.querySelectorAll('.mobile-nav-link').forEach((link) => {
+    link.addEventListener('click', () => {
+      mobileNavDrawer.classList.remove('open');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
