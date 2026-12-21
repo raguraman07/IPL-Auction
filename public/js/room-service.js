@@ -897,7 +897,7 @@ export async function placeBid({ roomId, participantId, teamId, expectedPlayerId
   const settings = normalizeSettings(settingsSnap.val() || {});
   const squad = team.players && typeof team.players === 'object' ? Object.values(team.players) : [];
   if (squad.length >= settings.maximumSquad) {
-    throw new Error(`Your squad is full (${settings.maximumSquad} players).`);
+    throw new Error(`Your squad is already full (${settings.maximumSquad}/${settings.maximumSquad}).`);
   }
 
   let rejection = null;
@@ -930,7 +930,7 @@ export async function placeBid({ roomId, participantId, teamId, expectedPlayerId
       return;
     }
     if (current.isOverseas && squad.filter((p) => p.isOverseas || isOverseas(p)).length >= settings.overseasLimit) {
-      rejection = `Overseas limit reached (${settings.overseasLimit}).`;
+      rejection = `Overseas player limit reached (${settings.overseasLimit}/${settings.overseasLimit}).`;
       return;
     }
 
@@ -947,7 +947,7 @@ export async function placeBid({ roomId, participantId, teamId, expectedPlayerId
       return;
     }
     if (bidAmount > Number(team.remainingPurse || 0)) {
-      rejection = `Not enough purse (${formatINR(team.remainingPurse)} left).`;
+      rejection = `Insufficient remaining purse (${formatINR(team.remainingPurse)} left).`;
       return;
     }
 
