@@ -16,6 +16,7 @@ import { db, configured, ROOMS_ROOT } from './firebase-init.js';
 import { formatINR, isOverseas } from './utils.js';
 
 const ROOM_EXPIRY_MS = 24 * 60 * 60 * 1000;
+const COMPLETED_ROOM_TTL_MS = 30 * 60 * 1000; // 30 minutes after auction completion
 const RESULT_DISPLAY_MS = 4500;
 const COORD_LEASE_MS = 10000; // 10s coordinator lease for failover recovery
 
@@ -537,6 +538,29 @@ export async function startAuction(roomId, serverOffsetMs = 0) {
   await logRoomActivity(roomId, 'AUCTION_STARTED', `Auction started! First player: [${activeCategory}] ${firstPick.name}.`);
 }
 
+export async function cleanupExpiredCompletedRooms(serverOffsetMs = 0) {
+  const database = ensureDb();
+  const now = Date.now() + Number(serverOffsetMs || 0);
+  try {
+    const snap = await get(ref(database, ROOMS_ROOT));
+    if (!snap.exists()) return 0;
+    const rooms = snap.val() || {};
+    let removed = 0;
+    for (const [id, r] of Object.entries(rooms)) {
+      const status = r?.meta?.status;
+      const expiresAt = Number(r?.meta?.expiresAt || 0);
+      if (status === 'COMPLETED' && expiresAt > 0 && now >= expiresAt) {
+        await remove(ref(database, roomPath(id)));
+        removed++;
+      }
+    }
+    return removed;
+  } catch (err) {
+    console.warn('[RoomCleanup]', err);
+    return 0;
+  }
+}
+
 export async function closeRoom(roomId) {
   const database = ensureDb();
   await update(ref(database, roomPath(roomId, 'meta')), {
@@ -597,6 +621,7 @@ export async function autoPickNextRandomPlayer(roomId, expectedRound, serverOffs
     await update(ref(database), {
       [roomPath(roomId, 'meta/status')]: 'COMPLETED',
       [roomPath(roomId, 'meta/completedAt')]: serverNow,
+      [roomPath(roomId, 'meta/expiresAt')]: serverNow + COMPLETED_ROOM_TTL_MS,
       [roomPath(roomId, 'currentAuction/status')]: 'COMPLETED',
       [roomPath(roomId, 'currentAuction/playerId')]: null,
     });
@@ -667,6 +692,7 @@ export async function autoPickNextRandomPlayer(roomId, expectedRound, serverOffs
     await update(ref(database), {
       [roomPath(roomId, 'meta/status')]: 'COMPLETED',
       [roomPath(roomId, 'meta/completedAt')]: serverNow,
+      [roomPath(roomId, 'meta/expiresAt')]: serverNow + COMPLETED_ROOM_TTL_MS,
       [roomPath(roomId, 'currentAuction/status')]: 'COMPLETED',
       [roomPath(roomId, 'currentAuction/playerId')]: null,
     });
