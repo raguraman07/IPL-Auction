@@ -440,11 +440,17 @@ export async function startAuction(roomId, serverOffsetMs = 0) {
   const required = Number(room.meta?.teamCount || room.settings?.teamCount || 6);
   const participants = Object.values(room.participants || {});
 
+  if (room.meta?.status === 'LIVE') {
+    return;
+  }
   if (participants.length !== required) {
     throw new Error(`Waiting for all ${required} players to join (${participants.length}/${required}).`);
   }
   if (participants.some((p) => !p.teamId)) {
     throw new Error('Every player must select a unique IPL team before starting.');
+  }
+  if (new Set(participants.map((p) => p.teamId)).size !== required) {
+    throw new Error('Duplicate team selection detected. Each participant must have a unique team.');
   }
   if (participants.some((p) => !p.ready)) {
     throw new Error('All players must mark themselves Ready before starting.');
@@ -462,7 +468,7 @@ export async function startAuction(roomId, serverOffsetMs = 0) {
 
   for (let i = 0; i < settings.categoryOrder.length; i++) {
     const cat = settings.categoryOrder[i];
-    const inCat = allPlayers.filter((p) => p.status === 'AVAILABLE' && p.category === cat && isPlayerEligibleForAnyTeam(p));
+    const inCat = allPlayers.filter((p) => p.status === 'AVAILABLE' && p.category === cat);
     if (inCat.length) {
       firstPick = inCat[Math.floor(Math.random() * inCat.length)];
       activeCategory = cat;
@@ -496,6 +502,17 @@ export async function startAuction(roomId, serverOffsetMs = 0) {
     countryFlag: firstPick.countryFlag || '',
     age: firstPick.age || '',
     role: firstPick.role,
+    primary_role: firstPick.primary_role || firstPick.role,
+    secondary_role: firstPick.secondary_role || '',
+    batting_position: firstPick.batting_position || '',
+    battingStyle: firstPick.battingStyle || '',
+    bowling_type: firstPick.bowling_type || 'None',
+    bowlingStyle: firstPick.bowlingStyle || '',
+    is_wicketkeeper: Boolean(firstPick.is_wicketkeeper || firstPick.role === 'Wicketkeeper'),
+    teams: Array.isArray(firstPick.teams) ? firstPick.teams : [],
+    matches: Number(firstPick.matches || 0),
+    runs: Number(firstPick.runs || 0),
+    wickets: Number(firstPick.wickets || 0),
     isOverseas: isOverseas(firstPick),
     basePrice,
     currentBid: basePrice,
@@ -605,7 +622,7 @@ export async function autoPickNextRandomPlayer(roomId, expectedRound, serverOffs
 
   for (let i = activeCategoryIndex; i < settings.categoryOrder.length; i++) {
     const cat = settings.categoryOrder[i];
-    const inCat = allPlayers.filter((p) => p.status === 'AVAILABLE' && p.category === cat && isPlayerEligibleForAnyTeam(p));
+    const inCat = allPlayers.filter((p) => p.status === 'AVAILABLE' && p.category === cat);
     if (inCat.length) {
       pick = inCat[Math.floor(Math.random() * inCat.length)];
       activeCategory = cat;

@@ -219,6 +219,7 @@ document.getElementById('toggle-ready-btn').addEventListener('click', async (e) 
   try {
     await toggleReady(roomId, participantId, !amReady);
   } catch (err) {
+    console.error('[StartAuction]', err);
     showToast(friendlyError(err), 'error');
   } finally {
     btn.disabled = false;
@@ -237,6 +238,7 @@ document.getElementById('start-auction-btn').addEventListener('click', async (e)
     await startAuction(roomId, serverOffset);
     window.location.href = `./arena.html?room=${encodeURIComponent(roomId)}`;
   } catch (err) {
+    console.error('[StartAuction]', err);
     showToast(friendlyError(err), 'error');
     btn.disabled = false;
     btn.textContent = 'Start Auction';
@@ -249,6 +251,7 @@ document.getElementById('close-room-btn').addEventListener('click', async () => 
     await closeRoom(roomId);
     window.location.href = './index.html';
   } catch (err) {
+    console.error('[StartAuction]', err);
     showToast(friendlyError(err), 'error');
   }
 });
