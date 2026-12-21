@@ -36,7 +36,7 @@ export const DEFAULT_ROOM_SETTINGS = {
   maximumSquad: 11,
   overseasLimit: 4,
   bidIncrement: 2500000,     // ₹25 L
-  auctionDuration: 10,       // seconds
+  auctionDuration: 12,       // seconds
   categoryOrder: [...DEFAULT_CATEGORY_ORDER],
   reAuctionUnsold: true,
 };
