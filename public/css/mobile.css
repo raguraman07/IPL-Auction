@@ -544,3 +544,69 @@ input, select, textarea {
   .nav-links { display: none !important; }
   .mobile-menu-btn { display: inline-flex; }
 }
+
+/* ============================================================
+   PRODUCTION POLISH — UNIFIED #FFF9F2 / #000000 / #9ED3DC SYSTEM
+   ============================================================ */
+html, body {
+  overflow-x: hidden;
+  background-color: #FFF9F2;
+  color: #000000;
+}
+
+.topbar {
+  background: rgba(255, 249, 242, 0.96) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.10) !important;
+}
+
+.hero-band {
+  background: linear-gradient(180deg, #FFF9F2 0%, #EDF7F9 100%);
+  padding: clamp(28px, 5vw, 56px) 0;
+}
+
+.hero-title {
+  font-size: clamp(2rem, 5vw, 3.3rem);
+  line-height: 1.08;
+  color: #000000;
+  letter-spacing: -0.01em;
+}
+
+.hero-title-gradient {
+  background: none !important;
+  -webkit-text-fill-color: #000000 !important;
+  color: #000000 !important;
+  border-bottom: 4px solid #9ED3DC;
+  display: inline-block;
+}
+
+.btn-glow-gold {
+  background: #000000 !important;
+  color: #FFF9F2 !important;
+  border: 2px solid #000000 !important;
+  box-shadow: none !important;
+}
+.btn-glow-gold:hover {
+  background: #9ED3DC !important;
+  color: #000000 !important;
+  border-color: #9ED3DC !important;
+}
+
+.btn-glow-purple {
+  background: #9ED3DC !important;
+  color: #000000 !important;
+  border: 2px solid #9ED3DC !important;
+  box-shadow: none !important;
+}
+.btn-glow-purple:hover {
+  background: #000000 !important;
+  color: #FFF9F2 !important;
+  border-color: #000000 !important;
+}
+
+.card {
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 14px;
+  box-shadow: 0 6px 20px -12px rgba(0, 0, 0, 0.10);
+}
