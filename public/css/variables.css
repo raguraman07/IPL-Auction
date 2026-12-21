@@ -5,11 +5,11 @@
 
 :root {
   /* Light cream & crisp surfaces */
-  --bg-page: #091413;
-  --bg-surface: #10211F;
-  --bg-surface-alt: #152B28;
-  --bg-surface-hover: #1B3633;
-  --bg-input: #0D1B1A;
+  --bg-page: #4B2E2B;
+  --bg-surface: #5A3834;
+  --bg-surface-alt: #68423D;
+  --bg-surface-hover: #754C46;
+  --bg-input: #3E2523;
 
   /* Crisp subtle borders */
   --border-subtle: rgba(244, 250, 251, 0.12);

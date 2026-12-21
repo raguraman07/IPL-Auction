@@ -550,7 +550,7 @@ input, select, textarea {
    ============================================================ */
 html, body {
   overflow-x: hidden;
-  background-color: #091413;
+  background-color: #4B2E2B;
   color: #F4FAFB;
 }
 
@@ -561,7 +561,7 @@ html, body {
 }
 
 .hero-band {
-  background: linear-gradient(180deg, #091413 0%, #10211F 100%);
+  background: linear-gradient(180deg, #4B2E2B 0%, #5A3834 100%);
   padding: clamp(28px, 5vw, 56px) 0;
 }
 
@@ -605,7 +605,7 @@ html, body {
 }
 
 .card {
-  background: #10211F;
+  background: #5A3834;
   border: 1px solid rgba(0, 0, 0, 0.12);
   border-radius: 14px;
   box-shadow: 0 6px 20px -12px rgba(0, 0, 0, 0.10);
