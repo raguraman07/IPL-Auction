@@ -4,34 +4,34 @@
    ============================================================ */
 
 :root {
-  /* Dark navy surfaces */
-  --bg-page: #0a1020;
-  --bg-surface: #111a2e;
-  --bg-surface-alt: #16213a;
-  --bg-surface-hover: #1b2946;
-  --bg-input: #0c1426;
+  /* Light cream & crisp surfaces */
+  --bg-page: #FFF9F2;
+  --bg-surface: #FFFFFF;
+  --bg-surface-alt: #F6EFE6;
+  --bg-surface-hover: #E8F4F6;
+  --bg-input: #FFFFFF;
 
   /* Crisp subtle borders */
-  --border-subtle: rgba(148, 163, 184, 0.14);
-  --border-default: rgba(148, 163, 184, 0.22);
-  --border-gold: rgba(245, 185, 66, 0.5);
-  --border-blue: rgba(56, 189, 248, 0.45);
+  --border-subtle: rgba(0, 0, 0, 0.10);
+  --border-default: rgba(0, 0, 0, 0.18);
+  --border-gold: rgba(158, 211, 220, 0.9);
+  --border-blue: #9ED3DC;
 
-  /* Accent colors */
-  --gold-300: #fde68a;
-  --gold-400: #f5b942;
-  --gold-500: #e0a324;
-  --blue-400: #38bdf8;
-  --blue-500: #0284c7;
-  --indigo-400: #818cf8;
-  --indigo-500: #6366f1;
+  /* Accent colors (#9ED3DC primary, #000000 secondary) */
+  --gold-300: #000000;
+  --gold-400: #9ED3DC;
+  --gold-500: #7EC3CF;
+  --blue-400: #9ED3DC;
+  --blue-500: #6FB7C4;
+  --indigo-400: #000000;
+  --indigo-500: #1F2937;
 
   /* Semantic */
-  --live-red: #ef4444;
-  --sold-green: #10b981;
-  --unsold-slate: #94a3b8;
-  --warn-amber: #f59e0b;
-  --danger: #f43f5e;
+  --live-red: #dc2626;
+  --sold-green: #059669;
+  --unsold-slate: #4B5563;
+  --warn-amber: #d97706;
+  --danger: #dc2626;
 
   /* Typography */
   --font-display: 'Rajdhani', system-ui, -apple-system, sans-serif;
@@ -39,14 +39,14 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Text */
-  --text-primary: #f1f5f9;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --text-dim: #64748b;
+  --text-primary: #000000;
+  --text-secondary: #1F2937;
+  --text-muted: #4B5563;
+  --text-dim: #6B7280;
 
   /* Shadows */
-  --shadow-card: 0 10px 28px -14px rgba(0, 0, 0, 0.55);
-  --shadow-gold: 0 0 0 1px rgba(245, 185, 66, 0.35), 0 10px 24px -10px rgba(245, 185, 66, 0.22);
+  --shadow-card: 0 8px 24px -12px rgba(0, 0, 0, 0.12);
+  --shadow-gold: 0 0 0 2px #9ED3DC, 0 8px 20px -10px rgba(158, 211, 220, 0.45);
 
   /* Radii */
   --radius-sm: 8px;
