@@ -119,6 +119,15 @@
       </div>
 
       <!-- BOTTOM: Live Activity, Room Chat & My Squad -->
+      <!-- Compact Upcoming Players Queue -->
+      <section class="card" style="padding:14px 16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <strong style="font-size:0.9rem;letter-spacing:0.04em;color:var(--gold-300);">UPCOMING PLAYERS (<span id="ar-upcoming-count">0</span>)</strong>
+          <button id="ar-upcoming-toggle" type="button" class="btn btn-sm btn-ghost hidden">View All</button>
+        </div>
+        <ol id="ar-upcoming-list" style="margin:0;padding-left:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:4px 16px;font-size:0.86rem;color:var(--text-muted);"></ol>
+      </section>
+
       <section class="card">
         <div class="tabs">
           <button class="tab-btn active" data-tab="activity">Live Activity</button>

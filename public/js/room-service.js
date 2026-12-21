@@ -21,13 +21,23 @@ const RESULT_DISPLAY_MS = 4500;
 const COORD_LEASE_MS = 10000; // 10s coordinator lease for failover recovery
 
 export const DEFAULT_CATEGORY_ORDER = [
-  'Marquee',
   'Batters',
-  'All-rounders',
   'Wicketkeepers',
-  'Fast bowlers',
-  'Spin bowlers',
+  'Batting All-rounders',
+  'Bowling All-rounders',
+  'Fast Bowlers',
+  'Spin Bowlers',
+  'Emerging IPL Players',
 ];
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
 
 export const DEFAULT_ROOM_SETTINGS = {
   teamCount: 6,
@@ -461,28 +471,30 @@ export async function startAuction(roomId, serverOffsetMs = 0) {
   const settings = normalizeSettings(room.settings || {});
   const allPlayers = Object.values(room.players || {});
 
-  // Pick the first random AVAILABLE player BEFORE switching status to LIVE
-  // so no client ever navigates to arena.html with an empty/stuck PICKING state.
-  let firstPick = null;
-  let activeCategory = settings.categoryOrder[0] || 'Marquee';
-  let activeCategoryIndex = 0;
-
-  for (let i = 0; i < settings.categoryOrder.length; i++) {
-    const cat = settings.categoryOrder[i];
-    const inCat = allPlayers.filter((p) => p.status === 'AVAILABLE' && p.category === cat);
-    if (inCat.length) {
-      firstPick = inCat[Math.floor(Math.random() * inCat.length)];
-      activeCategory = cat;
-      activeCategoryIndex = i;
-      break;
+  // Build a single randomized auctionQueue (each AVAILABLE player appears once, ordered by categoryOrder)
+  const queueIds = [];
+  const queuedSet = new Set();
+  for (const cat of settings.categoryOrder) {
+    const inCat = shuffleArray(allPlayers.filter((p) => p.status === 'AVAILABLE' && p.category === cat));
+    for (const p of inCat) {
+      if (!queuedSet.has(p.playerId)) {
+        queuedSet.add(p.playerId);
+        queueIds.push(p.playerId);
+      }
     }
   }
-  if (!firstPick) {
-    const fallback = allPlayers.filter((p) => p.status === 'AVAILABLE');
-    if (!fallback.length) throw new Error('No available players found in this room.');
-    firstPick = fallback[Math.floor(Math.random() * fallback.length)];
-    activeCategory = firstPick.category || 'Players';
+  for (const p of shuffleArray(allPlayers.filter((p) => p.status === 'AVAILABLE'))) {
+    if (!queuedSet.has(p.playerId)) {
+      queuedSet.add(p.playerId);
+      queueIds.push(p.playerId);
+    }
   }
+
+  if (!queueIds.length) throw new Error('No available players found in this room.');
+  const firstPickId = queueIds.shift();
+  const firstPick = allPlayers.find((p) => p.playerId === firstPickId);
+  const activeCategory = firstPick.category || 'Players';
+  const activeCategoryIndex = Math.max(0, settings.categoryOrder.indexOf(activeCategory));
 
   const basePrice = Number(firstPick.basePrice || 2000000);
   const timerSeconds = settings.auctionDuration;
@@ -491,6 +503,7 @@ export async function startAuction(roomId, serverOffsetMs = 0) {
   startUpdates[roomPath(roomId, 'meta/startedAt')] = now;
   startUpdates[roomPath(roomId, 'meta/updatedAt')] = now;
   startUpdates[roomPath(roomId, 'meta/activeCategoryIndex')] = activeCategoryIndex;
+  startUpdates[roomPath(roomId, 'auctionQueue')] = queueIds;
   startUpdates[roomPath(roomId, `players/${firstPick.playerId}/status`)] = 'LIVE';
   startUpdates[roomPath(roomId, 'currentAuction')] = {
     status: 'LIVE',
@@ -602,16 +615,19 @@ export async function autoPickNextRandomPlayer(roomId, expectedRound, serverOffs
 
   if (!lockTx.committed || !lockTx.snapshot.val()) return false;
 
-  const [playersSnap, settingsSnap, metaSnap, teamsSnap] = await Promise.all([
+  const [playersSnap, settingsSnap, metaSnap, teamsSnap, queueSnap] = await Promise.all([
     get(ref(database, roomPath(roomId, 'players'))),
     get(ref(database, roomPath(roomId, 'settings'))),
     get(ref(database, roomPath(roomId, 'meta'))),
     get(ref(database, roomPath(roomId, 'teams'))),
+    get(ref(database, roomPath(roomId, 'auctionQueue'))),
   ]);
 
   const settings = normalizeSettings(settingsSnap.val() || {});
   const meta = metaSnap.val() || {};
-  const allPlayers = Object.values(playersSnap.val() || {});
+  const playersMap = playersSnap.val() || {};
+  const allPlayers = Object.values(playersMap);
+  let auctionQueue = Array.isArray(queueSnap.val()) ? [...queueSnap.val()] : Object.values(queueSnap.val() || {});
   const allTeams = Object.values(teamsSnap.val() || {});
   const maxSquad = Number(settings.maximumSquad || 11);
   const maxOs = Number(settings.overseasLimit || 4);
@@ -707,6 +723,7 @@ export async function autoPickNextRandomPlayer(roomId, expectedRound, serverOffs
   const updates = {};
   updates[roomPath(roomId, `players/${pick.playerId}/status`)] = 'LIVE';
   updates[roomPath(roomId, 'meta/activeCategoryIndex')] = activeCategoryIndex;
+  updates[roomPath(roomId, 'auctionQueue')] = auctionQueue;
   updates[roomPath(roomId, 'currentAuction')] = {
     status: 'LIVE',
     roundNumber: nextRound,

@@ -268,6 +268,7 @@ function renderArena(data) {
   renderChatMessages(data.chatMessages || {});
   renderMySquad(myTeam, settings);
   renderAllTeamsSquads(data.teams, settings, myTeam?.teamId || '');
+  renderUpcomingPlayers(data);
   startAutoLoop();
 }
 
@@ -314,6 +315,47 @@ function renderChatMessages(msgsObj) {
     ? msgs.map((m) => `<div class="chat-msg"><strong style="color:var(--gold-300);">${escapeHtml(m.displayName)}${m.teamShort ? ` (${escapeHtml(m.teamShort)})` : ''}:</strong> ${escapeHtml(m.text)}</div>`).join('')
     : `<div class="card-subtitle" style="padding:14px;text-align:center;">Say hello to your friends!</div>`;
   box.scrollTop = box.scrollHeight;
+}
+
+let showAllUpcoming = false;
+document.getElementById('ar-upcoming-toggle')?.addEventListener('click', () => {
+  showAllUpcoming = !showAllUpcoming;
+  if (room) renderUpcomingPlayers(room);
+});
+
+function renderUpcomingPlayers(data) {
+  const countEl = document.getElementById('ar-upcoming-count');
+  const listEl = document.getElementById('ar-upcoming-list');
+  const toggleBtn = document.getElementById('ar-upcoming-toggle');
+  if (!countEl || !listEl) return;
+
+  const playersMap = data?.players || {};
+  const currentId = data?.currentAuction?.playerId || '';
+  const rawQueue = Array.isArray(data?.auctionQueue)
+    ? data.auctionQueue
+    : Object.values(data?.auctionQueue || {});
+
+  const seen = new Set();
+  const upcomingNames = [];
+  for (const pid of rawQueue) {
+    if (!pid || pid === currentId || seen.has(pid)) continue;
+    const p = playersMap[pid];
+    if (p && p.status === 'AVAILABLE') {
+      seen.add(pid);
+      upcomingNames.push(p.name);
+    }
+  }
+
+  countEl.textContent = String(upcomingNames.length);
+  if (toggleBtn) {
+    toggleBtn.classList.toggle('hidden', upcomingNames.length <= 6);
+    toggleBtn.textContent = showAllUpcoming ? 'Show Less' : `View All (${upcomingNames.length})`;
+  }
+
+  const visible = showAllUpcoming ? upcomingNames : upcomingNames.slice(0, 6);
+  listEl.innerHTML = visible.length
+    ? visible.map((name) => `<li style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(name)}</li>`).join('')
+    : `<li style="list-style:none;margin-left:-20px;color:var(--text-dim);">No upcoming players remaining.</li>`;
 }
 
 function renderAllTeamsSquads(teamsObj, settings, myTeamId) {
