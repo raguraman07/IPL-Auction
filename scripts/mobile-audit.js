@@ -32,16 +32,16 @@ const MIME = {
 };
 
 const VIEWPORTS = [
-  { name: 'small-android', width: 320, height: 568, mobile: true },
-  { name: 'android-360',   width: 360, height: 800, mobile: true },
-  { name: 'android-375',   width: 375, height: 812, mobile: true },
-  { name: 'iphone-390',    width: 390, height: 844, mobile: true },
-  { name: 'large-android', width: 412, height: 915, mobile: true },
-  { name: 'large-phone',   width: 430, height: 932, mobile: true },
-  { name: 'small-tablet',  width: 600, height: 960, mobile: true },
-  { name: 'ipad',          width: 768, height: 1024, mobile: true },
-  { name: 'tablet-land',   width: 1024, height: 768, mobile: false },
-  { name: 'desktop',       width: 1366, height: 768, mobile: false },
+  { name: 'small-320',    width: 320,  height: 568,  mobile: true },
+  { name: 'android-360',  width: 360,  height: 800,  mobile: true },
+  { name: 'iphone-375',   width: 375,  height: 812,  mobile: true },
+  { name: 'modern-390',   width: 390,  height: 844,  mobile: true },
+  { name: 'iphone-414',   width: 414,  height: 896,  mobile: true },
+  { name: 'large-430',    width: 430,  height: 932,  mobile: true },
+  { name: 'tablet-768',   width: 768,  height: 1024, mobile: true },
+  { name: 'tablet-1024',  width: 1024, height: 1366, mobile: true },
+  { name: 'laptop-1366',  width: 1366, height: 768,  mobile: false },
+  { name: 'desktop-1920', width: 1920, height: 1080, mobile: false },
 ];
 
 const PAGES = [

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0a1020" />
+  <meta name="theme-color" content="#080d1b" />
   <title>IPL Auction Arena</title>
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,34 +14,175 @@
   <link rel="stylesheet" href="./css/components.css" />
   <link rel="stylesheet" href="./css/pages.css" />
   <link rel="stylesheet" href="./css/mobile.css" />
+  <link rel="stylesheet" href="./css/home.css" />
 </head>
-<body>
-  <header id="app-topbar"></header>
+<body class="home-page">
+  <!-- Sticky Glass Navbar -->
+  <header id="app-topbar" class="topbar">
+    <div class="container topbar-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/favicon.svg" alt="IPL Auction Arena" />
+        <span>IPL <span class="brand-accent">AUCTION ARENA</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Homepage sections">
+        <a href="#top" class="nav-link active">Home</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#features" class="nav-link">Features</a>
+      </nav>
+      <div class="topbar-right">
+        <div id="network-pill" class="net-pill" title="Realtime Database status">
+          <span class="net-dot"></span>
+          <span id="network-label">Connecting</span>
+        </div>
+      </div>
+    </div>
+  </header>
   <div id="config-banner-slot"></div>
 
-  <main class="container page-main">
-    <section class="home-hero animate-in">
-      <img src="./assets/favicon.svg" alt="IPL Auction Arena" class="home-logo" />
-      <h1 class="home-title">IPL <span>Auction Arena</span></h1>
-      <p class="home-tagline">
-        Create a private room for 2–10 IPL teams, invite your friends and build your dream squad in a live automated auction.
-      </p>
-      <div class="home-cta-row">
-        <button id="open-create-btn" class="btn btn-gold btn-lg" type="button">Create Room</button>
-        <button id="open-join-btn" class="btn btn-lg" type="button">Join Room</button>
+  <main id="top">
+    <!-- Full-Width 2-Column Hero (No Card) -->
+    <section class="hero-band">
+      <div class="container hero-split animate-in">
+        <div class="hero-copy">
+          <span class="hero-kicker">THE ULTIMATE IPL EXPERIENCE</span>
+          <h1 class="hero-title">
+            BUILD YOUR
+            <span class="hero-title-gradient">DREAM IPL TEAM</span>
+          </h1>
+          <p class="hero-subtitle">Create. Bid. Compete.</p>
+          <div class="hero-actions">
+            <button id="open-create-btn" class="btn btn-lg btn-glow-gold" type="button">Create Room</button>
+            <button id="open-join-btn" class="btn btn-lg btn-glow-purple" type="button">Join Room</button>
+          </div>
+        </div>
+
+        <!-- Stadium-Inspired Cricket Visual -->
+        <div class="hero-visual" aria-hidden="true">
+          <svg class="hero-stadium-svg" viewBox="0 0 420 340" fill="none">
+            <defs>
+              <radialGradient id="stadGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.45"/>
+                <stop offset="60%" stop-color="#ff8a00" stop-opacity="0.16"/>
+                <stop offset="100%" stop-color="#080d1b" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="ringGrad" x1="0" y1="0" x2="420" y2="340" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffc247"/>
+                <stop offset="50%" stop-color="#8b5cf6"/>
+                <stop offset="100%" stop-color="#22d3ee"/>
+              </linearGradient>
+            </defs>
+            <circle cx="210" cy="170" r="150" fill="url(#stadGlow)"/>
+            <!-- Stadium Floodlight Arcs -->
+            <ellipse cx="210" cy="170" rx="142" ry="110" stroke="url(#ringGrad)" stroke-width="2" stroke-opacity="0.55" stroke-dasharray="8 8"/>
+            <ellipse cx="210" cy="170" rx="108" ry="82" stroke="#ffc247" stroke-width="1.5" stroke-opacity="0.35"/>
+            <!-- Cricket Pitch Strip -->
+            <rect x="186" y="88" width="48" height="164" rx="8" fill="#131c33" stroke="#ffc247" stroke-opacity="0.45" stroke-width="1.5"/>
+            <line x1="194" y1="112" x2="226" y2="112" stroke="#ffffff" stroke-opacity="0.5" stroke-width="2"/>
+            <line x1="194" y1="228" x2="226" y2="228" stroke="#ffffff" stroke-opacity="0.5" stroke-width="2"/>
+            <!-- Floating Cricket Ball -->
+            <g class="hero-float-ball">
+              <circle cx="210" cy="168" r="36" fill="#dc2626" stroke="#fca5a5" stroke-width="2.5"/>
+              <path d="M188 144C202 162 218 178 232 192" stroke="#fff" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/>
+            </g>
+            <!-- Floating IPL Accent Badges -->
+            <circle cx="96" cy="96" r="12" fill="#ffc247" fill-opacity="0.85"/>
+            <circle cx="330" cy="108" r="9" fill="#22d3ee" fill-opacity="0.85"/>
+            <circle cx="318" cy="248" r="11" fill="#8b5cf6" fill-opacity="0.85"/>
+          </svg>
+        </div>
       </div>
     </section>
 
-    <section class="five-steps-grid animate-in" aria-label="How it works">
-      <div class="step-card"><div class="step-number">1</div><h3>Create a room</h3><p class="card-subtitle">Enter your name and set your auction rules.</p></div>
-      <div class="step-card"><div class="step-number">2</div><h3>Choose IPL teams</h3><p class="card-subtitle">Pick 2 to 10 franchises from all 10 IPL 2026 teams.</p></div>
-      <div class="step-card"><div class="step-number">3</div><h3>Invite friends</h3><p class="card-subtitle">Share your 6-letter Room ID or invite link.</p></div>
-      <div class="step-card"><div class="step-number">4</div><h3>Select your team</h3><p class="card-subtitle">Each friend picks one unique franchise and gets ready.</p></div>
-      <div class="step-card"><div class="step-number">5</div><h3>Start the auction</h3><p class="card-subtitle">Bid live as players appear automatically by category.</p></div>
+    <!-- How It Works — Clean Timeline (No Cards) -->
+    <section id="how-it-works" class="band-alt reveal-on-scroll">
+      <div class="container">
+        <div class="band-header">
+          <h2>How It Works</h2>
+          <p>Three simple steps from room creation to building your squad</p>
+        </div>
+        <div class="timeline-steps">
+          <div class="timeline-step" style="--step-color:#ffc247;">
+            <div class="timeline-num">01</div>
+            <h3>01 – Create a Room</h3>
+            <p>Choose 2–10 IPL teams, customize rules, and share your 6-letter Room ID.</p>
+          </div>
+          <div class="timeline-step" style="--step-color:#8b5cf6;">
+            <div class="timeline-num">02</div>
+            <h3>02 – Select Your Teams</h3>
+            <p>Friends join with the code, pick unique franchises, and mark ready.</p>
+          </div>
+          <div class="timeline-step" style="--step-color:#22d3ee;">
+            <div class="timeline-num">03</div>
+            <h3>03 – Start Your Auction</h3>
+            <p>Bid live before the countdown ends and win international cricket stars.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features — Clean 3-Column Grid (No Boxy Borders) -->
+    <section id="features" class="features-band reveal-on-scroll">
+      <div class="container">
+        <div class="band-header">
+          <h2>Features</h2>
+          <p>Everything you need for a fast, fair multiplayer auction</p>
+        </div>
+        <div class="features-clean-grid">
+          <div class="feature-item" style="--feat-color:#22d3ee;">
+            <div class="feature-badge" aria-hidden="true">⚡</div>
+            <div><h3>Real-Time Multiplayer</h3><p>2–10 friends bid together in private rooms.</p></div>
+          </div>
+          <div class="feature-item" style="--feat-color:#8b5cf6;">
+            <div class="feature-badge" aria-hidden="true">🎲</div>
+            <div><h3>Automatic Player Selection</h3><p>Random category draws with zero repeats.</p></div>
+          </div>
+          <div class="feature-item" style="--feat-color:#ff8a00;">
+            <div class="feature-badge" aria-hidden="true">🔄</div>
+            <div><h3>Live Synchronisation</h3><p>Bids, timers, and results sync instantly.</p></div>
+          </div>
+          <div class="feature-item" style="--feat-color:#ffc247;">
+            <div class="feature-badge" aria-hidden="true">🏏</div>
+            <div><h3>Team Management</h3><p>Track squads, roles, and overseas limits.</p></div>
+          </div>
+          <div class="feature-item" style="--feat-color:#10b981;">
+            <div class="feature-badge" aria-hidden="true">💰</div>
+            <div><h3>Budget Tracking</h3><p>Remaining purse updates after every sale.</p></div>
+          </div>
+          <div class="feature-item" style="--feat-color:#ec4899;">
+            <div class="feature-badge" aria-hidden="true">📱</div>
+            <div><h3>Mobile Friendly</h3><p>Smooth controls on Android, iPhone, and desktop.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Full-Width Gradient CTA -->
+    <section class="cta-full-band reveal-on-scroll">
+      <div class="container">
+        <h2>YOUR TEAM. YOUR STRATEGY. YOUR VICTORY.</h2>
+        <button id="final-cta-btn" class="btn btn-lg btn-glow-gold" type="button">CREATE YOUR ROOM</button>
+      </div>
     </section>
   </main>
 
-  <!-- Create Room Modal (2-10 Team Selector + Settings) -->
+  <!-- Simple Full-Width Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <img src="./assets/favicon.svg" alt="" style="width:22px;height:22px;" />
+        <strong style="color:#fff;">IPL Auction Arena</strong>
+        <span>— Create. Bid. Compete.</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#top">Home</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#features">Features</a>
+      </nav>
+      <div>© 2026 IPL Auction Arena</div>
+    </div>
+  </footer>
+
+  <!-- Existing Create Room Modal (Preserved) -->
   <div id="create-modal" class="modal-backdrop hidden">
     <div class="modal-box modal-box-wide">
       <div class="card-header">
@@ -80,7 +221,6 @@
           </div>
         </div>
 
-        <!-- Dynamic 10-team selector -->
         <div>
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
             <strong style="font-size:0.9rem;">Select Participating IPL Teams</strong>
@@ -89,37 +229,18 @@
           <div id="creator-team-grid" class="creator-team-grid"></div>
         </div>
 
-        <!-- Collapsible Auction Settings -->
         <details class="clean-details" style="border-top:1px solid var(--border-subtle);padding-top:10px;">
           <summary>
             <span>Auction Settings <span class="card-subtitle" style="font-weight:400;font-size:0.82rem;">(₹100 Cr · ₹25 L · 20s · Re-auction ON)</span></span>
             <span class="badge badge-blue">Customize</span>
           </summary>
           <div class="form-grid" style="margin-bottom:12px;">
-            <div class="field">
-              <label for="cr-purse">Starting purse (INR)</label>
-              <input id="cr-purse" class="input mono" type="number" step="10000000" value="1000000000" />
-            </div>
-            <div class="field">
-              <label for="cr-inc">Bid increment (INR)</label>
-              <input id="cr-inc" class="input mono" type="number" step="100000" value="2500000" />
-            </div>
-            <div class="field">
-              <label for="cr-timer">Countdown (seconds)</label>
-              <input id="cr-timer" class="input mono" type="number" min="5" max="120" value="20" />
-            </div>
-            <div class="field">
-              <label for="cr-min">Min squad</label>
-              <input id="cr-min" class="input mono" type="number" min="1" max="25" value="15" />
-            </div>
-            <div class="field">
-              <label for="cr-max">Max squad</label>
-              <input id="cr-max" class="input mono" type="number" min="1" max="30" value="25" />
-            </div>
-            <div class="field">
-              <label for="cr-os">Overseas limit</label>
-              <input id="cr-os" class="input mono" type="number" min="0" max="15" value="8" />
-            </div>
+            <div class="field"><label for="cr-purse">Starting purse (INR)</label><input id="cr-purse" class="input mono" type="number" step="10000000" value="1000000000" /></div>
+            <div class="field"><label for="cr-inc">Bid increment (INR)</label><input id="cr-inc" class="input mono" type="number" step="100000" value="2500000" /></div>
+            <div class="field"><label for="cr-timer">Countdown (seconds)</label><input id="cr-timer" class="input mono" type="number" min="5" max="120" value="20" /></div>
+            <div class="field"><label for="cr-min">Min squad</label><input id="cr-min" class="input mono" type="number" min="1" max="25" value="15" /></div>
+            <div class="field"><label for="cr-max">Max squad</label><input id="cr-max" class="input mono" type="number" min="1" max="30" value="25" /></div>
+            <div class="field"><label for="cr-os">Overseas limit</label><input id="cr-os" class="input mono" type="number" min="0" max="15" value="8" /></div>
           </div>
 
           <label style="display:flex;align-items:center;gap:8px;font-size:0.88rem;color:var(--text-secondary);margin-bottom:12px;cursor:pointer;">
@@ -136,7 +257,6 @@
         <button id="cr-submit" class="btn btn-gold btn-lg" type="submit" disabled>Create Room (Select 6 Teams)</button>
       </form>
 
-      <!-- Success Step -->
       <div id="create-success" class="hidden" style="display:flex;flex-direction:column;gap:16px;text-align:center;">
         <div class="badge badge-sold" style="margin:0 auto;">Room Created</div>
         <p class="card-subtitle">Share this Room ID with your friends so they can join:</p>
@@ -152,11 +272,13 @@
     </div>
   </div>
 
-  <!-- Join Room Modal -->
+  <!-- Existing Join Room Modal (Preserved) -->
   <div id="join-modal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="card-header">
-        <div class="card-title">Join Auction Room</div>
+        <div>
+          <div class="card-title">Join Auction Room</div>
+        </div>
         <button class="btn btn-sm btn-ghost" data-close="join-modal" type="button" aria-label="Close">✕</button>
       </div>
       <form id="join-room-form" style="display:flex;flex-direction:column;gap:14px;">

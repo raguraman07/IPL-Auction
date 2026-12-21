@@ -11,9 +11,8 @@
 html, body {
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
-  overscroll-behavior-y: contain;
 }
 
 /* Global flex/grid overflow safety */

@@ -2,16 +2,34 @@ import { configured } from '../firebase-init.js';
 import { getParticipantId, getDisplayName, setDisplayName } from '../session.js';
 import { DEFAULT_CATEGORY_ORDER, createRoom, joinRoom, subscribeConnection } from '../room-service.js';
 import { LOCAL_TEAM_LOGOS } from '../assets.js';
-import { renderTopbar, updateNetworkPill, renderConfigBanner } from '../components.js';
+import { updateNetworkPill, renderConfigBanner } from '../components.js';
 import { escapeHtml, showToast, friendlyError } from '../utils.js';
 import { setOfflineBanner } from '../network.js';
 
-renderTopbar('home');
 if (!configured) renderConfigBanner();
 subscribeConnection((online) => {
   updateNetworkPill(online, configured);
   if (configured) setOfflineBanner(online);
 });
+
+// Scroll-triggered section reveals (respects prefers-reduced-motion)
+const revealEls = document.querySelectorAll('.reveal-on-scroll');
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  revealEls.forEach((el) => io.observe(el));
+} else {
+  revealEls.forEach((el) => el.classList.add('is-visible'));
+}
 
 const savedName = getDisplayName();
 if (savedName) {
@@ -121,7 +139,7 @@ countSelect.addEventListener('change', () => {
   renderCreatorTeams();
 });
 
-document.getElementById('open-create-btn').addEventListener('click', () => {
+const openCreateModal = () => {
   document.getElementById('cr-error').classList.add('hidden');
   document.getElementById('create-room-form').classList.remove('hidden');
   document.getElementById('create-success').classList.add('hidden');
@@ -129,7 +147,10 @@ document.getElementById('open-create-btn').addEventListener('click', () => {
   renderCreatorTeams();
   renderCategoryOrder();
   openModal('create-modal');
-});
+};
+
+document.getElementById('open-create-btn').addEventListener('click', openCreateModal);
+document.getElementById('final-cta-btn')?.addEventListener('click', openCreateModal);
 
 document.getElementById('open-join-btn').addEventListener('click', () => {
   document.getElementById('jr-error').classList.add('hidden');
