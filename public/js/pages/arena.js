@@ -83,6 +83,10 @@ subscribeServerTimeOffset((offset) => { serverOffset = offset; });
 window.addEventListener('beforeunload', (e) => {
   if (room?.meta?.status === 'LIVE') { e.preventDefault(); e.returnValue = ''; }
 });
+window.addEventListener('pagehide', () => {
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  if (leaseInterval) { clearInterval(leaseInterval); leaseInterval = null; }
+});
 
 document.querySelectorAll('.tab-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
@@ -495,7 +499,7 @@ function startAutoLoop() {
     const current = room?.currentAuction;
     if (!room || room.meta?.status !== 'LIVE' || !current) return;
     const serverNow = Date.now() + serverOffset;
-    const totalSec = Number(current.timerSeconds || room?.settings?.auctionDuration || 20);
+    const totalSec = Number(current.timerSeconds || room?.settings?.auctionDuration || 10);
     const leaseExpired = !room.meta?.coordinatorLeaseUntil || serverNow > Number(room.meta.coordinatorLeaseUntil);
     const shouldCoordinate = room.meta?.coordinatorId === participantId || leaseExpired;
 

@@ -24,8 +24,8 @@ export const DEFAULT_CATEGORY_ORDER = [
   'Batters',
   'All-rounders',
   'Wicketkeepers',
-  'Fast Bowlers',
-  'Spin Bowlers',
+  'Fast bowlers',
+  'Spin bowlers',
 ];
 
 export const DEFAULT_ROOM_SETTINGS = {
@@ -35,7 +35,7 @@ export const DEFAULT_ROOM_SETTINGS = {
   maximumSquad: 11,
   overseasLimit: 4,
   bidIncrement: 2500000,     // ₹25 L
-  auctionDuration: 20,       // seconds
+  auctionDuration: 10,       // seconds
   categoryOrder: [...DEFAULT_CATEGORY_ORDER],
   reAuctionUnsold: true,
 };
