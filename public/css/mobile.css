@@ -894,3 +894,82 @@ html, body, .hero-band, .topbar, .card, .modal-card, .mobile-nav-drawer, .input,
 @media (prefers-reduced-motion: reduce) {
   .stadium-arc, .cricket-ball-anim { animation: none !important; }
 }
+
+/* ============================================================
+   COMPACT AUCTION HAMMER & RULES OF THE GAME (#000000 / #F2F2F2)
+   ============================================================ */
+.hero-gavel-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 36px;
+  padding: 12px 0 20px;
+  position: relative;
+  z-index: 2;
+  overflow: visible;
+}
+.hero-gavel-scene {
+  overflow: visible;
+  max-width: 100%;
+  height: auto;
+}
+.hero-gavel-svg {
+  transform-origin: 35% 75%;
+  animation: gavelTap 2.4s ease-in-out infinite;
+}
+@keyframes gavelTap {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-14deg); }
+  45% { transform: rotate(6deg); }
+  60% { transform: rotate(0deg); }
+}
+
+.rules-section {
+  padding: 28px 0 42px;
+  border-top: 1px solid #000000;
+  background: #F2F2F2;
+}
+.rules-heading {
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  font-weight: 800;
+  color: #000000;
+  margin-bottom: 14px;
+  letter-spacing: 0.02em;
+}
+.rules-list {
+  margin: 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 8px;
+  color: #000000;
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-gavel-svg { animation: none !important; }
+}
+
+/* ============================================================
+   3D WOODEN AUCTION HAMMER & SOUND BLOCK ANIMATION
+   ============================================================ */
+.hero-gavel-svg {
+  transform-origin: 206px 82px;
+  animation: gavelStrike 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.gavel-block {
+  transform-origin: 92px 128px;
+  animation: blockImpact 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes gavelStrike {
+  0%, 15% { transform: rotate(22deg); }
+  38% { transform: rotate(-2deg); }
+  45% { transform: rotate(2deg); }
+  65%, 100% { transform: rotate(22deg); }
+}
+@keyframes blockImpact {
+  0%, 35%, 52%, 100% { transform: scale(1); }
+  40% { transform: scale(0.97, 0.94) translateY(1.5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-gavel-svg, .gavel-block { animation: none !important; }
+}

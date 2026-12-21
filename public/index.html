@@ -24,7 +24,9 @@
         <img src="./assets/favicon.svg" alt="IPL Auction Arena" />
         <span>IPL <span class="brand-accent">AUCTION ARENA</span></span>
       </a>
-      <nav class="nav-links" aria-label="Homepage sections"></nav>
+      <nav class="nav-links" aria-label="Homepage sections">
+        <a href="#rules-of-the-game" class="nav-link">RULES OF THE GAME</a>
+      </nav>
       <div class="topbar-right">
         <div id="network-pill" class="net-pill" title="Realtime Database status">
           <span class="net-dot"></span>
@@ -36,7 +38,7 @@
       </div>
     </div>
     <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
-      <a href="#top" class="mobile-nav-link">Home</a>
+      <a href="#rules-of-the-game" class="mobile-nav-link">RULES OF THE GAME</a>
     </nav>
   </header>
   <div id="config-banner-slot"></div>
@@ -58,53 +60,76 @@
           </div>
         </div>
 
-        <!-- Cricket Stadium & Ball Video Animation (Two-Colour #000000 / #F2F2F2) -->
-        <div class="hero-visual hero-video-wrap" aria-hidden="true">
-          <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="./assets/favicon.svg">
-            <source src="./assets/hero-cricket.mp4" type="video/mp4" />
-          </video>
-          <div class="hero-cricket-fallback">
-            <div class="stadium-arc"></div>
-            <div class="pitch-strip"></div>
-            <div class="cricket-ball-anim"></div>
-            <span class="hero-video-caption">LIVE STADIUM AUCTION</span>
-          </div>
-        </div>
-          <svg class="hero-stadium-svg" viewBox="0 0 420 340" fill="none">
+        <!-- Realistic 3D Wooden Auction Gavel & Sound Block -->
+        <div class="hero-gavel-wrap" aria-hidden="true">
+          <svg class="hero-gavel-scene" viewBox="0 0 240 160" width="220" height="146" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <radialGradient id="stadGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.45"/>
-                <stop offset="60%" stop-color="#ff8a00" stop-opacity="0.16"/>
-                <stop offset="100%" stop-color="#080d1b" stop-opacity="0"/>
-              </radialGradient>
-              <linearGradient id="ringGrad" x1="0" y1="0" x2="420" y2="340" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#ffc247"/>
-                <stop offset="50%" stop-color="#8b5cf6"/>
-                <stop offset="100%" stop-color="#22d3ee"/>
+              <linearGradient id="gavelHeadGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#9A5020"/>
+                <stop offset="45%" stop-color="#5E2C0C"/>
+                <stop offset="100%" stop-color="#331504"/>
               </linearGradient>
+              <linearGradient id="gavelHandleGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#B86B35"/>
+                <stop offset="55%" stop-color="#753814"/>
+                <stop offset="100%" stop-color="#421C07"/>
+              </linearGradient>
+              <linearGradient id="gavelGoldGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FEF08A"/>
+                <stop offset="50%" stop-color="#D4AF37"/>
+                <stop offset="100%" stop-color="#8A6612"/>
+              </linearGradient>
+              <radialGradient id="soundBlockTop" cx="50%" cy="38%" r="58%">
+                <stop offset="0%" stop-color="#A65E2E"/>
+                <stop offset="68%" stop-color="#6B3414"/>
+                <stop offset="100%" stop-color="#361605"/>
+              </radialGradient>
             </defs>
-            <circle cx="210" cy="170" r="150" fill="url(#stadGlow)"/>
-            <!-- Stadium Floodlight Arcs -->
-            <ellipse cx="210" cy="170" rx="142" ry="110" stroke="url(#ringGrad)" stroke-width="2" stroke-opacity="0.55" stroke-dasharray="8 8"/>
-            <ellipse cx="210" cy="170" rx="108" ry="82" stroke="#ffc247" stroke-width="1.5" stroke-opacity="0.35"/>
-            <!-- Cricket Pitch Strip -->
-            <rect x="186" y="88" width="48" height="164" rx="8" fill="#131c33" stroke="#ffc247" stroke-opacity="0.45" stroke-width="1.5"/>
-            <line x1="194" y1="112" x2="226" y2="112" stroke="#ffffff" stroke-opacity="0.5" stroke-width="2"/>
-            <line x1="194" y1="228" x2="226" y2="228" stroke="#ffffff" stroke-opacity="0.5" stroke-width="2"/>
-            <!-- Floating Cricket Ball -->
-            <g class="hero-float-ball">
-              <circle cx="210" cy="168" r="36" fill="#dc2626" stroke="#fca5a5" stroke-width="2.5"/>
-              <path d="M188 144C202 162 218 178 232 192" stroke="#fff" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/>
+
+            <!-- Solid Circular Wooden Sound Block -->
+            <g class="gavel-block">
+              <ellipse cx="92" cy="140" rx="56" ry="12" fill="rgba(0,0,0,0.20)"/>
+              <path d="M38 122 L38 134 A54 12 0 0 0 146 134 L146 122 Z" fill="#361605" stroke="#240D02" stroke-width="1.2"/>
+              <ellipse cx="92" cy="122" rx="54" ry="12" fill="url(#soundBlockTop)" stroke="#240D02" stroke-width="1.4"/>
+              <ellipse cx="92" cy="121" rx="42" ry="8" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
             </g>
-            <!-- Floating IPL Accent Badges -->
-            <circle cx="96" cy="96" r="12" fill="#ffc247" fill-opacity="0.85"/>
-            <circle cx="330" cy="108" r="9" fill="#22d3ee" fill-opacity="0.85"/>
-            <circle cx="318" cy="248" r="11" fill="#8b5cf6" fill-opacity="0.85"/>
+
+            <!-- Connected 3D Wooden Gavel (rotates as one unit around handle end 206,82) -->
+            <g class="hero-gavel-svg">
+              <!-- Straight Handle connected to center of hammerhead (92,82) -->
+              <rect x="92" y="76" width="118" height="12" rx="6" fill="url(#gavelHandleGrad)" stroke="#240D02" stroke-width="1.2"/>
+              <!-- Cylindrical Hammerhead with two wider striking ends -->
+              <rect x="68" y="48" width="48" height="68" rx="6" fill="url(#gavelHeadGrad)" stroke="#240D02" stroke-width="1.4"/>
+              <!-- Top & Bottom Wider Striking Caps -->
+              <rect x="64" y="44" width="56" height="12" rx="5" fill="url(#gavelHeadGrad)" stroke="#240D02" stroke-width="1.4"/>
+              <rect x="64" y="108" width="56" height="12" rx="5" fill="url(#gavelHeadGrad)" stroke="#240D02" stroke-width="1.4"/>
+              <!-- Golden Metallic Rings near both ends -->
+              <rect x="67" y="57" width="50" height="5" rx="1.5" fill="url(#gavelGoldGrad)"/>
+              <rect x="67" y="102" width="50" height="5" rx="1.5" fill="url(#gavelGoldGrad)"/>
+            </g>
           </svg>
         </div>
       </div>
     </section>
 
+    <!-- Rules of the Game -->
+    <section id="rules-of-the-game" class="rules-section">
+      <div class="container">
+        <h2 class="rules-heading">RULES OF THE GAME</h2>
+        <ol class="rules-list">
+          <li>Create a room or join an existing room.</li>
+          <li>Each participant selects one available IPL team.</li>
+          <li>The auction begins when the room is ready.</li>
+          <li>Every player enters the auction automatically.</li>
+          <li>Participants bid for players for their selected teams.</li>
+          <li>Each team starts with ₹100 crore.</li>
+          <li>Each team can purchase a maximum of 11 players.</li>
+          <li>A maximum of 4 overseas players is allowed per team.</li>
+          <li>The bidding timer is 10 seconds and resets after a valid bid.</li>
+          <li>Players are added to the winning team's squad after being sold.</li>
+        </ol>
+      </div>
+    </section>
   </main>
 
   <!-- Simple Full-Width Footer -->
