@@ -89,7 +89,7 @@ document.querySelectorAll('.tab-btn').forEach((btn) => {
     document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
     btn.classList.add('active');
     const target = btn.dataset.tab;
-    ['activity', 'bids', 'chat', 'myteam'].forEach((t) => {
+    ['activity', 'bids', 'chat', 'myteam', 'allteams'].forEach((t) => {
       document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== target);
     });
   });
@@ -263,6 +263,7 @@ function renderArena(data) {
   renderActivityFeed(data.activityLogs || {});
   renderChatMessages(data.chatMessages || {});
   renderMySquad(myTeam, settings);
+  renderAllTeamsSquads(data.teams, settings, myTeam?.teamId || '');
   startAutoLoop();
 }
 
@@ -311,6 +312,93 @@ function renderChatMessages(msgsObj) {
   box.scrollTop = box.scrollHeight;
 }
 
+function renderAllTeamsSquads(teamsObj, settings, myTeamId) {
+  const el = document.getElementById('allteams-content');
+  if (!el) return;
+  const teams = Object.values(teamsObj || {}).sort((a, b) => Number(b.remainingPurse || 0) - Number(a.remainingPurse || 0));
+  if (!teams.length) {
+    el.innerHTML = `<div class="empty-state"><p class="card-subtitle">No participating teams found.</p></div>`;
+    return;
+  }
+  const maxSquad = Number(settings.maximumSquad || settings.maxSquadSize || 11);
+  const maxOs = Number(settings.overseasLimit || settings.maxOverseas || 4);
+
+  el.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+      <strong style="font-size:1rem;letter-spacing:0.04em;color:var(--gold-300);">LIVE TEAM SQUADS</strong>
+      <span class="card-subtitle" style="font-size:0.8rem;">Click any purchased player to view full IPL stats</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;">
+      ${teams
+        .map((t) => {
+          const squad = t.players ? Object.values(t.players).sort((a, b) => Number(b.soldPrice || 0) - Number(a.soldPrice || 0)) : [];
+          const os = squad.filter((p) => p.isOverseas || isOverseas(p)).length;
+          const ind = squad.length - os;
+          const pct = maxSquad > 0 ? Math.min(100, Math.round((squad.length / maxSquad) * 100)) : 0;
+          const roles = {};
+          let pace = 0;
+          let spin = 0;
+          squad.forEach((p) => {
+            roles[p.role] = (roles[p.role] || 0) + 1;
+            if (p.bowling_type === 'Pace') pace++;
+            else if (p.bowling_type === 'Spin') spin++;
+          });
+          const isMine = t.teamId === myTeamId;
+          return `
+            <div class="card" style="padding:14px;border-top:3px solid ${escapeHtml(t.color || '#f5b942')};background:rgba(15,23,42,0.65);">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+                <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                  <img src="${escapeHtml(t.logoUrl)}" alt="${escapeHtml(t.shortName)}" style="width:36px;height:36px;object-fit:contain;" loading="lazy" onerror="this.src='./assets/placeholders/team-placeholder.svg'" />
+                  <div style="min-width:0;">
+                    <div style="font-weight:700;font-size:0.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(t.name)}${isMine ? ' (You)' : ''}</div>
+                    <div class="card-subtitle" style="font-size:0.75rem;">${escapeHtml(t.ownerName || 'Open')}</div>
+                  </div>
+                </div>
+                <div class="mono" style="font-weight:700;color:var(--gold-400);white-space:nowrap;">${formatINR(t.remainingPurse)}</div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;font-size:0.74rem;color:var(--text-muted);margin-bottom:10px;">
+                <span class="badge ${squad.length >= maxSquad ? 'badge-sold' : 'badge-blue'}" style="font-size:0.7rem;">Squad: ${squad.length}/${maxSquad} (${pct}%)</span>
+                <span>IND ${ind}</span> · <span>OS ${os}/${maxOs}</span> · <span>Bat ${roles.Batter || 0}</span> · <span>AR ${roles['All-rounder'] || 0}</span> · <span>WK ${roles.Wicketkeeper || 0}</span> · <span>Pace ${pace}</span> · <span>Spin ${spin}</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px;max-height:240px;overflow-y:auto;">
+                ${
+                  squad.length
+                    ? squad
+                        .map(
+                          (p, idx) => `
+                          <button type="button" class="allteam-player-btn" data-pid="${escapeHtml(p.playerId)}" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.03);color:#fff;cursor:pointer;text-align:left;width:100%;">
+                            <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                              <span class="mono" style="font-size:0.72rem;color:var(--text-dim);">${idx + 1}.</span>
+                              <img src="${escapeHtml(getPlayerPhoto(p))}" alt="${escapeHtml(p.name)}" style="width:26px;height:26px;border-radius:50%;object-fit:cover;" loading="lazy" onerror="this.src='./assets/avatars/default.svg'" />
+                              <div style="min-width:0;">
+                                <div style="font-weight:600;font-size:0.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.name)}</div>
+                                <div style="font-size:0.7rem;color:var(--text-muted);">${escapeHtml(p.role)} · ${escapeHtml(p.nationality || p.country || '')}</div>
+                              </div>
+                            </div>
+                            <span class="mono" style="font-weight:700;font-size:0.8rem;color:var(--gold-300);white-space:nowrap;">${formatINR(p.soldPrice)}</span>
+                          </button>
+                        `
+                        )
+                        .join('')
+                    : `<div class="card-subtitle" style="font-size:0.8rem;padding:10px 0;text-align:center;">No players purchased yet.</div>`
+                }
+              </div>
+            </div>
+          `;
+        })
+        .join('')}
+    </div>
+  `;
+
+  el.querySelectorAll('.allteam-player-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const pid = btn.dataset.pid;
+      const player = pid ? room?.players?.[pid] : null;
+      if (player) openPlayerStatsModal(player);
+    });
+  });
+}
+
 function renderMySquad(myTeam, settings) {
   const el = document.getElementById('myteam-content');
   if (!myTeam) { el.innerHTML = `<div class="empty-state"><p class="card-subtitle">No team assigned.</p></div>`; return; }
@@ -330,6 +418,7 @@ function renderMySquad(myTeam, settings) {
     }
   });
   const ind = squad.length - os;
+  const completionPct = maxSquad > 0 ? Math.min(100, Math.round((squad.length / maxSquad) * 100)) : 0;
   const warnings = [];
   if ((roles.Wicketkeeper || 0) === 0) warnings.push('No Wicketkeeper');
   if (paceBowlers === 0) warnings.push('No Specialist Pace Bowler');
@@ -342,7 +431,7 @@ function renderMySquad(myTeam, settings) {
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
       <div>
         <strong>${escapeHtml(myTeam.name)}</strong>
-        <span class="card-subtitle" style="margin-left:8px;">Total ${squad.length}/${maxSquad} · IND ${ind} · OS ${os}/${maxOs} · Bat ${roles.Batter || 0} · AR ${roles['All-rounder'] || 0} · WK ${roles.Wicketkeeper || 0} · Pace ${paceBowlers} · Spin ${spinBowlers}</span>
+        <span class="card-subtitle" style="margin-left:8px;">Total ${squad.length}/${maxSquad} (${completionPct}%) · IND ${ind} · OS ${os}/${maxOs} · Bat ${roles.Batter || 0} · AR ${roles['All-rounder'] || 0} · WK ${roles.Wicketkeeper || 0} · Pace ${paceBowlers} · Spin ${spinBowlers}</span>
       </div>
       <span class="mono" style="color:var(--gold-400);font-weight:700;">Spent: ${formatINR(myTeam.totalSpent || 0)} · Left: ${formatINR(myTeam.remainingPurse)}</span>
     </div>
@@ -605,9 +694,7 @@ function renderStatsFormat(player, fmt) {
   `;
 }
 
-document.getElementById('btn-player-stats')?.addEventListener('click', () => {
-  const pid = room?.currentAuction?.playerId;
-  const player = pid ? room?.players?.[pid] : null;
+function openPlayerStatsModal(player) {
   if (!player) return;
   activeStatsPlayer = player;
   activeStatsFmt = 'test';
@@ -629,6 +716,12 @@ document.getElementById('btn-player-stats')?.addEventListener('click', () => {
   });
   renderStatsFormat(player, 'test');
   document.getElementById('stats-modal').classList.remove('hidden');
+}
+
+document.getElementById('btn-player-stats')?.addEventListener('click', () => {
+  const pid = room?.currentAuction?.playerId;
+  const player = pid ? room?.players?.[pid] : null;
+  openPlayerStatsModal(player);
 });
 
 document.querySelectorAll('#stats-format-tabs .tab-btn').forEach((btn) => {
