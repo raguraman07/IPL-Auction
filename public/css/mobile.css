@@ -610,3 +610,287 @@ html, body {
   border-radius: 14px;
   box-shadow: 0 6px 20px -12px rgba(0, 0, 0, 0.10);
 }
+
+/* ============================================================
+   GLOBAL DARK TYPOGRAPHY & READABLE BUTTON CONTRAST
+   ============================================================ */
+body, h1, h2, h3, h4, h5, h6, a, label, input, select, textarea, button, th, td, li {
+  color: #000000;
+}
+p, .card-subtitle {
+  color: #222222;
+}
+::placeholder {
+  color: #555555 !important;
+  opacity: 1;
+}
+
+.btn-primary, .btn-gold, .btn-glow-gold, #ar-bid-btn {
+  background: #E8E6DC !important;
+  color: #000000 !important;
+  border: 2px solid #3E0703 !important;
+  font-weight: 700;
+}
+.btn-primary:hover:not(:disabled),
+.btn-gold:hover:not(:disabled),
+.btn-glow-gold:hover:not(:disabled),
+#ar-bid-btn:hover:not(:disabled) {
+  background: #DFDDD1 !important;
+  color: #000000 !important;
+  border-color: #3E0703 !important;
+}
+
+.btn-ghost, .btn-glow-purple {
+  background: #F3F2EC !important;
+  color: #000000 !important;
+  border: 1.5px solid #3E0703 !important;
+}
+.btn-ghost:hover:not(:disabled),
+.btn-glow-purple:hover:not(:disabled) {
+  background: #E8E6DC !important;
+  color: #000000 !important;
+}
+
+.arena-summary-bar {
+  background: #E8E6DC !important;
+  color: #000000 !important;
+  border: 1.5px solid #3E0703;
+}
+.arena-summary-label, .arena-summary-val {
+  color: #000000 !important;
+}
+.section-header-aqua {
+  background: #E8E6DC !important;
+  color: #000000 !important;
+  border-bottom: 2px solid #3E0703;
+}
+.upcoming-num-badge {
+  background: #E8E6DC !important;
+  color: #000000 !important;
+  border: 1.5px solid #3E0703;
+}
+
+/* ============================================================
+   FINAL TEXT VISIBILITY FIX (overrides home.css load order)
+   ============================================================ */
+.hero-title {
+  color: #000000 !important;
+  text-shadow: none !important;
+}
+.hero-title-gradient {
+  background: none !important;
+  -webkit-text-fill-color: #3E0703 !important;
+  color: #3E0703 !important;
+  border-bottom: 3px solid #3E0703;
+}
+.hero-kicker {
+  color: #3E0703 !important;
+}
+.hero-subtitle {
+  color: #222222 !important;
+}
+.brand, .brand span, .nav-link, .site-footer, .site-footer a, .site-footer p {
+  color: #000000 !important;
+  opacity: 1 !important;
+}
+.site-footer {
+  background: #F3F2EC !important;
+  border-top: 1px solid rgba(0, 0, 0, 0.14) !important;
+}
+
+/* ============================================================
+   MUTED #DCD9D0 PALETTE & PREMIUM GPU-ACCELERATED ANIMATIONS
+   ============================================================ */
+html, body {
+  background-color: #DCD9D0 !important;
+  color: #000000 !important;
+}
+.topbar {
+  background: rgba(220, 217, 208, 0.94) !important;
+}
+.card, .modal-card {
+  background: #E7E4DC !important;
+  border: 1px solid rgba(0, 0, 0, 0.14) !important;
+  box-shadow: 0 10px 26px -14px rgba(0, 0, 0, 0.22) !important;
+}
+.site-footer {
+  background: #DCD9D0 !important;
+}
+
+@keyframes fadeUpReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-kicker {
+  animation: fadeUpReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-title {
+  animation: fadeUpReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+.hero-subtitle {
+  animation: fadeUpReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+.hero-actions {
+  animation: fadeUpReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+.btn {
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px -10px rgba(62, 7, 3, 0.35);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-kicker, .hero-title, .hero-subtitle, .hero-actions {
+    animation: none !important;
+  }
+  .btn {
+    transition: none !important;
+  }
+  .btn:hover:not(:disabled), .btn:active:not(:disabled) {
+    transform: none !important;
+  }
+}
+
+/* ============================================================
+   STRICT TWO-COLOUR SYSTEM (#000000 & #F2F2F2 ONLY)
+   ============================================================ */
+html, body, .hero-band, .topbar, .card, .modal-card, .mobile-nav-drawer, .input, select, textarea {
+  background: #F2F2F2 !important;
+  color: #000000 !important;
+}
+.topbar, .card, .modal-card, .input, select, textarea {
+  border-color: #000000 !important;
+}
+.hero-title, .hero-title-gradient, .hero-kicker, .hero-subtitle, .brand, .brand span, .nav-link {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  border-bottom-color: #000000 !important;
+}
+
+/* Primary buttons: #000000 bg, #F2F2F2 text */
+.btn-primary, .btn-gold, .btn-glow-gold, #ar-bid-btn {
+  background: #000000 !important;
+  color: #F2F2F2 !important;
+  border: 2px solid #000000 !important;
+}
+.btn-primary:hover:not(:disabled), .btn-gold:hover:not(:disabled), .btn-glow-gold:hover:not(:disabled), #ar-bid-btn:hover:not(:disabled) {
+  background: #F2F2F2 !important;
+  color: #000000 !important;
+}
+
+/* Secondary buttons: #F2F2F2 bg, #000000 text, #000000 border */
+.btn-ghost, .btn-glow-purple, .mobile-menu-btn {
+  background: #F2F2F2 !important;
+  color: #000000 !important;
+  border: 1.5px solid #000000 !important;
+}
+.btn-ghost:hover:not(:disabled), .btn-glow-purple:hover:not(:disabled) {
+  background: #000000 !important;
+  color: #F2F2F2 !important;
+}
+
+/* Footer: #000000 bg, #F2F2F2 text */
+.site-footer, .site-footer a, .site-footer p, .site-footer span {
+  background: #000000 !important;
+  color: #F2F2F2 !important;
+}
+
+/* Arena summary & upcoming list */
+.arena-summary-bar, .section-header-aqua, .upcoming-num-badge {
+  background: #F2F2F2 !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
+}
+.arena-summary-label, .arena-summary-val {
+  color: #000000 !important;
+}
+
+/* ============================================================
+   HERO VIDEO & TWO-COLOUR CRICKET ANIMATION (#000000 / #F2F2F2)
+   ============================================================ */
+.hero-video-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+  border: 2px solid #000000;
+  background: #F2F2F2;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.15);
+  z-index: 2;
+}
+.hero-cricket-fallback {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+.stadium-arc {
+  position: absolute;
+  width: 82%;
+  height: 76%;
+  border: 2px dashed #000000;
+  border-radius: 50%;
+  opacity: 0.35;
+  animation: spinSlow 24s linear infinite;
+}
+.pitch-strip {
+  width: 56%;
+  height: 28%;
+  border: 2px solid #000000;
+  border-radius: 8px;
+  background: #F2F2F2;
+}
+.cricket-ball-anim {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #000000;
+  animation: ballBounce 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+.hero-video-caption {
+  position: absolute;
+  bottom: 12px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #000000;
+}
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes ballBounce {
+  0%, 100% { transform: translate(-70px, -18px); }
+  50% { transform: translate(70px, 14px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stadium-arc, .cricket-ball-anim { animation: none !important; }
+}

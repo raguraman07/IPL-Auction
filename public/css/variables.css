@@ -1,38 +1,42 @@
 /* ============================================================
-   IPL AUCTION ARENA — Clean Modern Sports Dashboard Tokens
-   Dark navy base • Restrained IPL gold & crisp slate palette
+   IPL AUCTION ARENA — Two-Colour Design System (#000000 & #F2F2F2)
    ============================================================ */
 
 :root {
-  /* Light cream & crisp surfaces */
-  /* Light warm stone surfaces */
-  --bg-page: #F3F2EC;
-  --bg-surface: #FFFFFF;
-  --bg-surface-alt: #E8E6DC;
-  --bg-surface-hover: #DFDDD1;
-  --bg-input: #FFFFFF;
+  --primary: #000000;
+  --background: #F2F2F2;
+  --text: #000000;
+  --surface: #F2F2F2;
+  --border: #000000;
 
-  /* Crisp subtle borders */
-  --border-subtle: rgba(0, 0, 0, 0.10);
-  --border-default: rgba(0, 0, 0, 0.18);
-  --border-gold: #3E0703;
-  --border-blue: #3E0703;
+  /* Two-colour surfaces */
+  --bg-page: #F2F2F2;
+  --bg-surface: #F2F2F2;
+  --bg-surface-alt: #F2F2F2;
+  --bg-surface-hover: #E5E5E5;
+  --bg-input: #F2F2F2;
 
-  /* Accent colors (#3E0703 primary accent, #000000 text) */
+  /* Borders */
+  --border-subtle: #000000;
+  --border-default: #000000;
+  --border-gold: #000000;
+  --border-blue: #000000;
+
+  /* Accents */
   --gold-300: #000000;
-  --gold-400: #3E0703;
-  --gold-500: #2A0502;
-  --blue-400: #3E0703;
-  --blue-500: #2A0502;
-  --indigo-400: #3E0703;
-  --indigo-500: #2A0502;
+  --gold-400: #000000;
+  --gold-500: #000000;
+  --blue-400: #000000;
+  --blue-500: #000000;
+  --indigo-400: #000000;
+  --indigo-500: #000000;
 
   /* Semantic */
-  --live-red: #dc2626;
-  --sold-green: #059669;
-  --unsold-slate: #4B5563;
-  --warn-amber: #d97706;
-  --danger: #dc2626;
+  --live-red: #000000;
+  --sold-green: #000000;
+  --unsold-slate: #000000;
+  --warn-amber: #000000;
+  --danger: #000000;
 
   /* Typography */
   --font-display: 'Rajdhani', system-ui, -apple-system, sans-serif;
@@ -41,13 +45,13 @@
 
   /* Text */
   --text-primary: #000000;
-  --text-secondary: #1F2937;
-  --text-muted: #4B5563;
-  --text-dim: #6B7280;
+  --text-secondary: #000000;
+  --text-muted: #000000;
+  --text-dim: #000000;
 
   /* Shadows */
-  --shadow-card: 0 8px 24px -12px rgba(0, 0, 0, 0.12);
-  --shadow-gold: 0 0 0 2px #E8DBB3, 0 8px 20px -10px rgba(232, 219, 179, 0.45);
+  --shadow-card: 0 8px 24px -14px rgba(0, 0, 0, 0.25);
+  --shadow-gold: 0 0 0 1px #000000;
 
   /* Radii */
   --radius-sm: 8px;

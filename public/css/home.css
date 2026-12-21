@@ -59,7 +59,7 @@ body.home-page {
   line-height: 1.02;
   letter-spacing: 0.015em;
   text-transform: uppercase;
-  color: #ffffff;
+  color: #000000;
   margin-bottom: 14px;
 }
 
@@ -101,7 +101,7 @@ body.home-page {
 
 .btn-glow-purple {
   background: rgba(139, 92, 246, 0.16);
-  color: #ffffff;
+  color: #000000;
   border: 1px solid rgba(139, 92, 246, 0.55);
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -148,7 +148,7 @@ body.home-page {
   font-size: clamp(1.65rem, 4vw, 2.3rem);
   font-weight: 800;
   text-transform: uppercase;
-  color: #ffffff;
+  color: #000000;
 }
 .band-header p {
   color: #94a3b8;
@@ -201,7 +201,7 @@ body.home-page {
 .timeline-step h3 {
   font-size: 1.15rem;
   text-transform: uppercase;
-  color: #ffffff;
+  color: #000000;
   margin-bottom: 4px;
 }
 .timeline-step p {
@@ -239,7 +239,7 @@ body.home-page {
 }
 .feature-item h3 {
   font-size: 1.08rem;
-  color: #ffffff;
+  color: #000000;
   margin-bottom: 3px;
 }
 .feature-item p {
@@ -260,7 +260,7 @@ body.home-page {
   font-size: clamp(1.7rem, 4.4vw, 2.75rem);
   font-weight: 800;
   text-transform: uppercase;
-  color: #ffffff;
+  color: #000000;
   margin-bottom: 20px;
 }
 
