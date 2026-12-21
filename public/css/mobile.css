@@ -425,7 +425,7 @@ input, select, textarea {
 
 .section-header-aqua {
   background: #E8DBB3;
-  color: #000000;
+  color: #F4FAFB;
   padding: 10px 14px;
   border-radius: 12px 12px 0 0;
   display: flex;
@@ -450,7 +450,7 @@ input, select, textarea {
   padding-bottom: 6px;
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
   font-weight: 600;
-  color: #000000;
+  color: #F4FAFB;
   font-size: 0.9rem;
 }
 .upcoming-numbered-item:last-child { border-bottom: none; padding-bottom: 0; }
@@ -459,7 +459,7 @@ input, select, textarea {
   height: 24px;
   border-radius: 50%;
   background: #E8DBB3;
-  color: #000000;
+  color: #F4FAFB;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -523,14 +523,14 @@ input, select, textarea {
   display: block;
   padding: 10px 12px;
   border-radius: 10px;
-  color: #000000;
+  color: #F4FAFB;
   font-weight: 700;
   text-decoration: none;
   font-size: 0.96rem;
 }
 .mobile-nav-link:hover, .mobile-nav-link:active {
   background: #E8DBB3;
-  color: #000000;
+  color: #F4FAFB;
 }
 
 @media (max-width: 768px) {
@@ -550,8 +550,8 @@ input, select, textarea {
    ============================================================ */
 html, body {
   overflow-x: hidden;
-  background-color: #F4FAFB;
-  color: #000000;
+  background-color: #091413;
+  color: #F4FAFB;
 }
 
 .topbar {
@@ -561,20 +561,20 @@ html, body {
 }
 
 .hero-band {
-  background: linear-gradient(180deg, #F4FAFB 0%, #EAF4F6 100%);
+  background: linear-gradient(180deg, #091413 0%, #10211F 100%);
   padding: clamp(28px, 5vw, 56px) 0;
 }
 
 .hero-title {
   font-size: clamp(2rem, 5vw, 3.3rem);
   line-height: 1.08;
-  color: #000000;
+  color: #F4FAFB;
   letter-spacing: -0.01em;
 }
 
 .hero-title-gradient {
   background: none !important;
-  -webkit-text-fill-color: #000000 !important;
+  -webkit-text-fill-color: #E8DBB3 !important;
   color: #000000 !important;
   border-bottom: 4px solid #E8DBB3;
   display: inline-block;
@@ -605,7 +605,7 @@ html, body {
 }
 
 .card {
-  background: #FFFFFF;
+  background: #10211F;
   border: 1px solid rgba(0, 0, 0, 0.12);
   border-radius: 14px;
   box-shadow: 0 6px 20px -12px rgba(0, 0, 0, 0.10);
