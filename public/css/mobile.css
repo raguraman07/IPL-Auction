@@ -399,13 +399,13 @@ input, select, textarea {
 }
 
 /* ============================================================
-   MOBILE-FIRST AUCTION ARENA LAYOUT (#9ED3DC / #000000 / #FFF9F2)
+   MOBILE-FIRST AUCTION ARENA LAYOUT (#E8DBB3 / #000000 / #F4FAFB)
    ============================================================ */
 .arena-summary-bar {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   background: #000000;
-  color: #FFF9F2;
+  color: #F4FAFB;
   border-radius: 14px;
   padding: 10px 12px;
   gap: 8px;
@@ -420,11 +420,11 @@ input, select, textarea {
   padding: 0 4px;
 }
 .arena-summary-item:last-child { border-right: none; }
-.arena-summary-label { font-size: 0.72rem; color: #9ED3DC; font-weight: 600; }
+.arena-summary-label { font-size: 0.72rem; color: #E8DBB3; font-weight: 600; }
 .arena-summary-val { font-size: 0.98rem; font-weight: 800; color: #FFFFFF; }
 
 .section-header-aqua {
-  background: #9ED3DC;
+  background: #E8DBB3;
   color: #000000;
   padding: 10px 14px;
   border-radius: 12px 12px 0 0;
@@ -458,7 +458,7 @@ input, select, textarea {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: #9ED3DC;
+  background: #E8DBB3;
   color: #000000;
   display: inline-flex;
   align-items: center;
@@ -470,24 +470,24 @@ input, select, textarea {
 
 #ar-bid-btn {
   background: #000000 !important;
-  color: #FFF9F2 !important;
+  color: #F4FAFB !important;
   border: 2px solid #000000 !important;
 }
 #ar-bid-btn:hover:not(:disabled) {
-  background: #9ED3DC !important;
+  background: #E8DBB3 !important;
   color: #000000 !important;
-  border-color: #9ED3DC !important;
+  border-color: #E8DBB3 !important;
 }
 
 /* ============================================================
-   MOBILE HEADER & HAMBURGER NAVIGATION (#9ED3DC / #000000 / #FFF9F2)
+   MOBILE HEADER & HAMBURGER NAVIGATION (#E8DBB3 / #000000 / #F4FAFB)
    ============================================================ */
 .mobile-menu-btn {
   display: none;
   width: 44px;
   height: 44px;
   border-radius: 10px;
-  background: #9ED3DC;
+  background: #E8DBB3;
   border: 1.5px solid #000000;
   flex-direction: column;
   align-items: center;
@@ -512,9 +512,9 @@ input, select, textarea {
 .mobile-nav-drawer {
   display: none;
   flex-direction: column;
-  background: #FFF9F2;
+  background: #F4FAFB;
   border-top: 1px solid rgba(0, 0, 0, 0.10);
-  border-bottom: 2px solid #9ED3DC;
+  border-bottom: 2px solid #E8DBB3;
   padding: 8px 16px 14px;
   gap: 6px;
 }
@@ -529,7 +529,7 @@ input, select, textarea {
   font-size: 0.96rem;
 }
 .mobile-nav-link:hover, .mobile-nav-link:active {
-  background: #9ED3DC;
+  background: #E8DBB3;
   color: #000000;
 }
 
@@ -546,11 +546,11 @@ input, select, textarea {
 }
 
 /* ============================================================
-   PRODUCTION POLISH — UNIFIED #FFF9F2 / #000000 / #9ED3DC SYSTEM
+   PRODUCTION POLISH — UNIFIED #F4FAFB / #000000 / #E8DBB3 SYSTEM
    ============================================================ */
 html, body {
   overflow-x: hidden;
-  background-color: #FFF9F2;
+  background-color: #F4FAFB;
   color: #000000;
 }
 
@@ -561,7 +561,7 @@ html, body {
 }
 
 .hero-band {
-  background: linear-gradient(180deg, #FFF9F2 0%, #EDF7F9 100%);
+  background: linear-gradient(180deg, #F4FAFB 0%, #EAF4F6 100%);
   padding: clamp(28px, 5vw, 56px) 0;
 }
 
@@ -576,31 +576,31 @@ html, body {
   background: none !important;
   -webkit-text-fill-color: #000000 !important;
   color: #000000 !important;
-  border-bottom: 4px solid #9ED3DC;
+  border-bottom: 4px solid #E8DBB3;
   display: inline-block;
 }
 
 .btn-glow-gold {
   background: #000000 !important;
-  color: #FFF9F2 !important;
+  color: #F4FAFB !important;
   border: 2px solid #000000 !important;
   box-shadow: none !important;
 }
 .btn-glow-gold:hover {
-  background: #9ED3DC !important;
+  background: #E8DBB3 !important;
   color: #000000 !important;
-  border-color: #9ED3DC !important;
+  border-color: #E8DBB3 !important;
 }
 
 .btn-glow-purple {
-  background: #9ED3DC !important;
+  background: #E8DBB3 !important;
   color: #000000 !important;
-  border: 2px solid #9ED3DC !important;
+  border: 2px solid #E8DBB3 !important;
   box-shadow: none !important;
 }
 .btn-glow-purple:hover {
   background: #000000 !important;
-  color: #FFF9F2 !important;
+  color: #F4FAFB !important;
   border-color: #000000 !important;
 }
 

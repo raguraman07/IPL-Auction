@@ -5,24 +5,24 @@
 
 :root {
   /* Light cream & crisp surfaces */
-  --bg-page: #FFF9F2;
+  --bg-page: #F4FAFB;
   --bg-surface: #FFFFFF;
-  --bg-surface-alt: #F6EFE6;
-  --bg-surface-hover: #E8F4F6;
+  --bg-surface-alt: #EAF4F6;
+  --bg-surface-hover: #F5EFE0;
   --bg-input: #FFFFFF;
 
   /* Crisp subtle borders */
   --border-subtle: rgba(0, 0, 0, 0.10);
   --border-default: rgba(0, 0, 0, 0.18);
-  --border-gold: rgba(158, 211, 220, 0.9);
-  --border-blue: #9ED3DC;
+  --border-gold: #E8DBB3;
+  --border-blue: #E8DBB3;
 
-  /* Accent colors (#9ED3DC primary, #000000 secondary) */
+  /* Accent colors (#E8DBB3 primary, #000000 secondary) */
   --gold-300: #000000;
-  --gold-400: #9ED3DC;
-  --gold-500: #7EC3CF;
-  --blue-400: #9ED3DC;
-  --blue-500: #6FB7C4;
+  --gold-400: #E8DBB3;
+  --gold-500: #D8C796;
+  --blue-400: #E8DBB3;
+  --blue-500: #D8C796;
   --indigo-400: #000000;
   --indigo-500: #1F2937;
 
@@ -46,7 +46,7 @@
 
   /* Shadows */
   --shadow-card: 0 8px 24px -12px rgba(0, 0, 0, 0.12);
-  --shadow-gold: 0 0 0 2px #9ED3DC, 0 8px 20px -10px rgba(158, 211, 220, 0.45);
+  --shadow-gold: 0 0 0 2px #E8DBB3, 0 8px 20px -10px rgba(232, 219, 179, 0.45);
 
   /* Radii */
   --radius-sm: 8px;
