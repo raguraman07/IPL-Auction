@@ -352,10 +352,15 @@ function renderUpcomingPlayers(data) {
     toggleBtn.textContent = showAllUpcoming ? 'Show Less' : `View All (${upcomingNames.length})`;
   }
 
-  const visible = showAllUpcoming ? upcomingNames : upcomingNames.slice(0, 6);
+  const visible = showAllUpcoming ? upcomingNames : upcomingNames.slice(0, 5);
   listEl.innerHTML = visible.length
-    ? visible.map((name) => `<li style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(name)}</li>`).join('')
-    : `<li style="list-style:none;margin-left:-20px;color:var(--text-dim);">No upcoming players remaining.</li>`;
+    ? visible
+        .map(
+          (name, idx) =>
+            `<li class="upcoming-numbered-item"><span class="upcoming-num-badge">${idx + 1}</span><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(name)}</span></li>`
+        )
+        .join('')
+    : `<li style="color:var(--text-dim);padding:8px 0;">No upcoming players remaining.</li>`;
 }
 
 function renderAllTeamsSquads(teamsObj, settings, myTeamId) {

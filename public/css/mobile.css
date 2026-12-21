@@ -397,3 +397,84 @@ input, select, textarea {
     scroll-behavior: auto !important;
   }
 }
+
+/* ============================================================
+   MOBILE-FIRST AUCTION ARENA LAYOUT (#9ED3DC / #000000 / #FFF9F2)
+   ============================================================ */
+.arena-summary-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #000000;
+  color: #FFF9F2;
+  border-radius: 14px;
+  padding: 10px 12px;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.arena-summary-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-right: 1px solid rgba(255, 249, 242, 0.18);
+  padding: 0 4px;
+}
+.arena-summary-item:last-child { border-right: none; }
+.arena-summary-label { font-size: 0.72rem; color: #9ED3DC; font-weight: 600; }
+.arena-summary-val { font-size: 0.98rem; font-weight: 800; color: #FFFFFF; }
+
+.section-header-aqua {
+  background: #9ED3DC;
+  color: #000000;
+  padding: 10px 14px;
+  border-radius: 12px 12px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.upcoming-numbered-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.upcoming-numbered-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  font-weight: 600;
+  color: #000000;
+  font-size: 0.9rem;
+}
+.upcoming-numbered-item:last-child { border-bottom: none; padding-bottom: 0; }
+.upcoming-num-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #9ED3DC;
+  color: #000000;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+#ar-bid-btn {
+  background: #000000 !important;
+  color: #FFF9F2 !important;
+  border: 2px solid #000000 !important;
+}
+#ar-bid-btn:hover:not(:disabled) {
+  background: #9ED3DC !important;
+  color: #000000 !important;
+  border-color: #9ED3DC !important;
+}
