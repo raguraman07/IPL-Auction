@@ -5,33 +5,34 @@
 
 :root {
   /* Light cream & crisp surfaces */
-  --bg-page: #4B2E2B;
-  --bg-surface: #5A3834;
-  --bg-surface-alt: #68423D;
-  --bg-surface-hover: #754C46;
-  --bg-input: #3E2523;
+  /* Light warm stone surfaces */
+  --bg-page: #F3F2EC;
+  --bg-surface: #FFFFFF;
+  --bg-surface-alt: #E8E6DC;
+  --bg-surface-hover: #DFDDD1;
+  --bg-input: #FFFFFF;
 
   /* Crisp subtle borders */
-  --border-subtle: rgba(244, 250, 251, 0.12);
-  --border-default: rgba(244, 250, 251, 0.22);
-  --border-gold: rgba(232, 219, 179, 0.65);
-  --border-blue: rgba(244, 250, 251, 0.35);
+  --border-subtle: rgba(0, 0, 0, 0.10);
+  --border-default: rgba(0, 0, 0, 0.18);
+  --border-gold: #3E0703;
+  --border-blue: #3E0703;
 
-  /* Accent colors (#222222 primary, #F4FAFB secondary) */
-  --gold-300: #F4FAFB;
-  --gold-400: #222222;
-  --gold-500: #181818;
-  --blue-400: #F4FAFB;
-  --blue-500: #DCEBEE;
-  --indigo-400: #222222;
-  --indigo-500: #181818;
+  /* Accent colors (#3E0703 primary accent, #000000 text) */
+  --gold-300: #000000;
+  --gold-400: #3E0703;
+  --gold-500: #2A0502;
+  --blue-400: #3E0703;
+  --blue-500: #2A0502;
+  --indigo-400: #3E0703;
+  --indigo-500: #2A0502;
 
   /* Semantic */
-  --live-red: #ef4444;
-  --sold-green: #10b981;
-  --unsold-slate: #94a3b8;
-  --warn-amber: #f59e0b;
-  --danger: #f43f5e;
+  --live-red: #dc2626;
+  --sold-green: #059669;
+  --unsold-slate: #4B5563;
+  --warn-amber: #d97706;
+  --danger: #dc2626;
 
   /* Typography */
   --font-display: 'Rajdhani', system-ui, -apple-system, sans-serif;
@@ -39,10 +40,10 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Text */
-  --text-primary: #F4FAFB;
-  --text-secondary: #DCEBEE;
-  --text-muted: #A7C0C3;
-  --text-dim: #799699;
+  --text-primary: #000000;
+  --text-secondary: #1F2937;
+  --text-muted: #4B5563;
+  --text-dim: #6B7280;
 
   /* Shadows */
   --shadow-card: 0 8px 24px -12px rgba(0, 0, 0, 0.12);
