@@ -383,7 +383,7 @@ function startAutoLoop() {
       const ceilSec = Math.ceil(remSec);
       if (ceilSec <= 5 && ceilSec > 0 && ceilSec !== lastTickSec) {
         lastTickSec = ceilSec;
-        playTickSound();
+        try { playTickSound(); } catch (_) {}
       }
 
       if (remSec <= 0 && !finalizeInFlight && shouldCoordinate) {
@@ -478,13 +478,54 @@ let activeStatsFmt = 'test';
 function renderStatsFormat(player, fmt) {
   const body = document.getElementById('st-format-body');
   const fmtData = player?.stats?.[fmt];
+  const val = (v) => (v === null || v === undefined || v === '' ? '—' : v);
+
   if (!fmtData) {
-    body.innerHTML = `<div class="empty-state" style="padding:24px;"><p class="card-subtitle">Did not play ${fmt.toUpperCase()} international cricket.</p></div>`;
+    const teamsList = Array.isArray(player?.teams) && player.teams.length ? player.teams.join(', ') : '—';
+    const seasonsList = Array.isArray(player?.seasons_played) && player.seasons_played.length
+      ? `${player.seasons_played[0]}–${player.seasons_played[player.seasons_played.length - 1]} (${player.seasons_played.length})`
+      : '—';
+    body.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:0.82rem;color:var(--text-muted);">
+          <span><strong>IPL Teams:</strong> ${escapeHtml(teamsList)}</span>
+          <span>·</span>
+          <span><strong>Seasons:</strong> ${escapeHtml(seasonsList)}</span>
+        </div>
+        <div>
+          <strong style="font-size:0.86rem;color:var(--gold-300);">IPL Batting</strong>
+          <div class="table-wrap" style="margin-top:6px;">
+            <table class="data-table">
+              <thead><tr><th>Mat</th><th>Runs</th><th>HS</th><th>Avg</th><th>SR</th></tr></thead>
+              <tbody><tr>
+                <td class="mono">${val(player?.matches)}</td>
+                <td class="mono" style="color:var(--gold-300);font-weight:700;">${val(player?.runs)}</td>
+                <td class="mono">${val(player?.highest_score)}</td>
+                <td class="mono">${val(player?.average)}</td>
+                <td class="mono">${val(player?.strike_rate)}</td>
+              </tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <strong style="font-size:0.86rem;color:var(--blue-400);">IPL Bowling</strong>
+          <div class="table-wrap" style="margin-top:6px;">
+            <table class="data-table">
+              <thead><tr><th>Wkts</th><th>Econ</th><th>Best</th></tr></thead>
+              <tbody><tr>
+                <td class="mono" style="color:#6ee7b7;font-weight:700;">${val(player?.wickets)}</td>
+                <td class="mono">${val(player?.economy)}</td>
+                <td class="mono">${val(player?.best_bowling)}</td>
+              </tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    `;
     return;
   }
   const b = fmtData.batting;
   const bw = fmtData.bowling;
-  const val = (v) => (v === null || v === undefined || v === '' ? '—' : v);
 
   body.innerHTML = `
     <div style="display:flex;flex-direction:column;gap:12px;">
@@ -542,8 +583,8 @@ document.getElementById('btn-player-stats')?.addEventListener('click', () => {
   document.getElementById('st-meta').textContent = `${player.countryFlag || ''} ${player.country || player.nationality} · ${player.role}`;
   document.getElementById('st-bat-style').textContent = player.battingStyle || '—';
   document.getElementById('st-bowl-style').textContent = player.bowlingStyle || '—';
-  document.getElementById('st-career').textContent = player.careerYears || '—';
-  document.getElementById('st-status').textContent = player.careerStatus || '—';
+  document.getElementById('st-career').textContent = player.ipl_experience || player.careerYears || '—';
+  document.getElementById('st-status').textContent = Array.isArray(player.teams) ? player.teams.join(', ') : (player.careerStatus || '—');
   document.getElementById('st-retrieved').textContent = `Stats retrieved: ${player.statsRetrievedAt || '—'}`;
   const link = document.getElementById('st-source-link');
   link.href = player.statsSourceUrl || '#';

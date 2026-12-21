@@ -544,7 +544,7 @@ export async function autoPickNextRandomPlayer(roomId, expectedRound, serverOffs
   const serverNow = Date.now() + Number(serverOffsetMs || 0);
 
   const lockTx = await runTransaction(ref(database, roomPath(roomId, 'currentAuction')), (current) => {
-    if (current === null) return null;
+    if (current === null) return;
     if (current.status === 'LIVE' && current.playerId) return;
     // Allow recovery if another client got stuck in PICKING for >5 seconds
     const pickingStale = current.status === 'PICKING' && (serverNow - Number(current.updatedAt || 0) > 5000);
@@ -680,7 +680,7 @@ export async function autoFinalizeCurrentPlayer(roomId, expectedPlayerId, server
   const outcome = current.hasBids && current.highestBidTeamId ? 'SOLD' : 'UNSOLD';
 
   const lockTx = await runTransaction(ref(database, roomPath(roomId, `players/${expectedPlayerId}/status`)), (s) => {
-    if (s === null) return null;
+    if (s === null) return;
     if (s !== 'LIVE') return;
     return outcome;
   });
@@ -695,7 +695,7 @@ export async function autoFinalizeCurrentPlayer(roomId, expectedPlayerId, server
     const finalPrice = Number(current.currentBid || 0);
 
     const teamTx = await runTransaction(ref(database, roomPath(roomId, `teams/${teamId}`)), (t) => {
-      if (t === null) return null;
+      if (t === null) return;
       const rem = Number(t.remainingPurse || 0);
       if (rem < finalPrice) return;
       if (t.players && t.players[expectedPlayerId]) return;
@@ -841,7 +841,7 @@ export async function placeBid({ roomId, participantId, teamId, expectedPlayerId
 
   const tx = await runTransaction(ref(database, roomPath(roomId, 'currentAuction')), (current) => {
     rejection = null;
-    if (current === null) return null;
+    if (current === null) return;
     if (!current.playerId || current.status !== 'LIVE') {
       rejection = 'Bidding is closed for this player.';
       return;
@@ -907,27 +907,31 @@ export async function placeBid({ roomId, participantId, teamId, expectedPlayerId
 
   if (!tx.committed || !tx.snapshot.val()) throw new Error(rejection || 'Another bid arrived first. Try again.');
 
-  const bidRef = push(ref(database, roomPath(roomId, `bidHistory/${expectedPlayerId}`)));
-  await set(bidRef, {
-    bidId: bidRef.key,
-    playerId: expectedPlayerId,
-    playerName: livePlayerName,
-    teamId,
-    teamName: team.name,
-    teamShortName: team.shortName,
-    teamColor: team.color,
-    bidderName: team.ownerName || '',
-    amount: committedBid,
-    timestamp: Date.now() + Number(serverOffsetMs || 0),
-  });
+  try {
+    const bidRef = push(ref(database, roomPath(roomId, `bidHistory/${expectedPlayerId}`)));
+    await set(bidRef, {
+      bidId: bidRef.key,
+      playerId: expectedPlayerId,
+      playerName: livePlayerName,
+      teamId,
+      teamName: team.name,
+      teamShortName: team.shortName,
+      teamColor: team.color,
+      bidderName: team.ownerName || '',
+      amount: committedBid,
+      timestamp: Date.now() + Number(serverOffsetMs || 0),
+    });
 
-  await logRoomActivity(
-    roomId,
-    'BID',
-    wasFirstBid
-      ? `${team.shortName} placed opening bid of ${formatINR(committedBid)} for ${livePlayerName}.`
-      : `${team.shortName} increased the bid to ${formatINR(committedBid)}.`
-  );
+    await logRoomActivity(
+      roomId,
+      'BID',
+      wasFirstBid
+        ? `${team.shortName} placed opening bid of ${formatINR(committedBid)} for ${livePlayerName}.`
+        : `${team.shortName} increased the bid to ${formatINR(committedBid)}.`
+    );
+  } catch (logErr) {
+    console.warn('[PlaceBidLog]', logErr);
+  }
   return committedBid;
 }
 
