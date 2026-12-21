@@ -41,7 +41,12 @@
     "photoUrl": "./assets/avatars/batter.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Virat_Kohli"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Virat_Kohli",
+    "primary_role": "Batter",
+    "secondary_role": "Top-order Batter",
+    "batting_position": "Top-order",
+    "bowling_type": "None",
+    "is_wicketkeeper": false
   },
   {
     "id": 2,
@@ -86,7 +91,12 @@
     "photoUrl": "./assets/avatars/batter.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Rohit_Sharma"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Rohit_Sharma",
+    "primary_role": "Batter",
+    "secondary_role": "Opening Batter",
+    "batting_position": "Opener",
+    "bowling_type": "None",
+    "is_wicketkeeper": false
   },
   {
     "id": 3,
@@ -130,7 +140,12 @@
     "photoUrl": "./assets/avatars/wicketkeeper.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/MS_Dhoni"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/MS_Dhoni",
+    "primary_role": "Wicketkeeper",
+    "secondary_role": "Wicketkeeper Batter",
+    "batting_position": "Finisher",
+    "bowling_type": "None",
+    "is_wicketkeeper": true
   },
   {
     "id": 4,
@@ -173,7 +188,12 @@
     "photoUrl": "./assets/avatars/bowler.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Jasprit_Bumrah"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Jasprit_Bumrah",
+    "primary_role": "Bowler",
+    "secondary_role": "Fast Bowler",
+    "batting_position": "Lower-order",
+    "bowling_type": "Pace",
+    "is_wicketkeeper": false
   },
   {
     "id": 5,
@@ -218,7 +238,12 @@
     "photoUrl": "./assets/avatars/all-rounder.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Hardik_Pandya"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Hardik_Pandya",
+    "primary_role": "All-rounder",
+    "secondary_role": "Pace All-rounder",
+    "batting_position": "Middle-order",
+    "bowling_type": "Pace",
+    "is_wicketkeeper": false
   },
   {
     "id": 6,
@@ -264,7 +289,12 @@
     "photoUrl": "./assets/avatars/all-rounder.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Ravindra_Jadeja"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Ravindra_Jadeja",
+    "primary_role": "All-rounder",
+    "secondary_role": "Spin All-rounder",
+    "batting_position": "Middle-order",
+    "bowling_type": "Spin",
+    "is_wicketkeeper": false
   },
   {
     "id": 7,
@@ -307,7 +337,12 @@
     "photoUrl": "./assets/avatars/bowler.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Rashid_Khan"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Rashid_Khan",
+    "primary_role": "Bowler",
+    "secondary_role": "Leg Spinner",
+    "batting_position": "Lower-order",
+    "bowling_type": "Spin",
+    "is_wicketkeeper": false
   },
   {
     "id": 8,
@@ -352,7 +387,12 @@
     "photoUrl": "./assets/avatars/wicketkeeper.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Jos_Buttler"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Jos_Buttler",
+    "primary_role": "Wicketkeeper",
+    "secondary_role": "Wicketkeeper Batter",
+    "batting_position": "Opener",
+    "bowling_type": "None",
+    "is_wicketkeeper": true
   },
   {
     "id": 9,
@@ -394,7 +434,12 @@
     "photoUrl": "./assets/avatars/bowler.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Pat_Cummins"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Pat_Cummins",
+    "primary_role": "Bowler",
+    "secondary_role": "Fast Bowler",
+    "batting_position": "Lower-order",
+    "bowling_type": "Pace",
+    "is_wicketkeeper": false
   },
   {
     "id": 10,
@@ -438,7 +483,12 @@
     "photoUrl": "./assets/avatars/all-rounder.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Sunil_Narine"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Sunil_Narine",
+    "primary_role": "All-rounder",
+    "secondary_role": "Spin All-rounder",
+    "batting_position": "Opener",
+    "bowling_type": "Spin",
+    "is_wicketkeeper": false
   },
   {
     "id": 11,
@@ -483,7 +533,12 @@
     "photoUrl": "./assets/avatars/batter.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Suryakumar_Yadav"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Suryakumar_Yadav",
+    "primary_role": "Batter",
+    "secondary_role": "Middle-order Batter",
+    "batting_position": "Middle-order",
+    "bowling_type": "None",
+    "is_wicketkeeper": false
   },
   {
     "id": 12,
@@ -525,7 +580,12 @@
     "photoUrl": "./assets/avatars/batter.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Shubman_Gill"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Shubman_Gill",
+    "primary_role": "Batter",
+    "secondary_role": "Opening Batter",
+    "batting_position": "Opener",
+    "bowling_type": "None",
+    "is_wicketkeeper": false
   },
   {
     "id": 13,
@@ -564,7 +624,12 @@
     "photoUrl": "./assets/avatars/batter.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Yashasvi_Jaiswal"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Yashasvi_Jaiswal",
+    "primary_role": "Batter",
+    "secondary_role": "Opening Batter",
+    "batting_position": "Opener",
+    "bowling_type": "None",
+    "is_wicketkeeper": false
   },
   {
     "id": 14,
@@ -609,7 +674,12 @@
     "photoUrl": "./assets/avatars/batter.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Shreyas_Iyer"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Shreyas_Iyer",
+    "primary_role": "Batter",
+    "secondary_role": "Top-order Batter",
+    "batting_position": "Top-order",
+    "bowling_type": "None",
+    "is_wicketkeeper": false
   },
   {
     "id": 15,
@@ -648,7 +718,12 @@
     "photoUrl": "./assets/avatars/batter.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Ruturaj_Gaikwad"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Ruturaj_Gaikwad",
+    "primary_role": "Batter",
+    "secondary_role": "Opening Batter",
+    "batting_position": "Opener",
+    "bowling_type": "None",
+    "is_wicketkeeper": false
   },
   {
     "id": 16,
@@ -691,7 +766,12 @@
     "photoUrl": "./assets/avatars/batter.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/David_Warner_(cricketer)"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/David_Warner_(cricketer)",
+    "primary_role": "Batter",
+    "secondary_role": "Opening Batter",
+    "batting_position": "Opener",
+    "bowling_type": "None",
+    "is_wicketkeeper": false
   },
   {
     "id": 17,
@@ -735,7 +815,12 @@
     "photoUrl": "./assets/avatars/batter.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Shikhar_Dhawan"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Shikhar_Dhawan",
+    "primary_role": "Batter",
+    "secondary_role": "Opening Batter",
+    "batting_position": "Opener",
+    "bowling_type": "None",
+    "is_wicketkeeper": false
   },
   {
     "id": 18,
@@ -774,7 +859,12 @@
     "photoUrl": "./assets/avatars/batter.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Suresh_Raina"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Suresh_Raina",
+    "primary_role": "Batter",
+    "secondary_role": "Top-order Batter",
+    "batting_position": "Top-order",
+    "bowling_type": "None",
+    "is_wicketkeeper": false
   },
   {
     "id": 19,
@@ -814,7 +904,12 @@
     "photoUrl": "./assets/avatars/batter.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/AB_de_Villiers"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/AB_de_Villiers",
+    "primary_role": "Batter",
+    "secondary_role": "Middle-order Batter",
+    "batting_position": "Middle-order",
+    "bowling_type": "None",
+    "is_wicketkeeper": false
   },
   {
     "id": 20,
@@ -855,7 +950,12 @@
     "photoUrl": "./assets/avatars/batter.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Chris_Gayle"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Chris_Gayle",
+    "primary_role": "Batter",
+    "secondary_role": "Opening Batter",
+    "batting_position": "Opener",
+    "bowling_type": "None",
+    "is_wicketkeeper": false
   },
   {
     "id": 21,
@@ -901,7 +1001,12 @@
     "photoUrl": "./assets/avatars/batter.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Faf_du_Plessis"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Faf_du_Plessis",
+    "primary_role": "Batter",
+    "secondary_role": "Opening Batter",
+    "batting_position": "Opener",
+    "bowling_type": "None",
+    "is_wicketkeeper": false
   },
   {
     "id": 22,
@@ -939,7 +1044,12 @@
     "photoUrl": "./assets/avatars/batter.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Travis_Head"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Travis_Head",
+    "primary_role": "Batter",
+    "secondary_role": "Opening Batter",
+    "batting_position": "Opener",
+    "bowling_type": "None",
+    "is_wicketkeeper": false
   },
   {
     "id": 23,
@@ -978,7 +1088,12 @@
     "photoUrl": "./assets/avatars/batter.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Rinku_Singh"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Rinku_Singh",
+    "primary_role": "Batter",
+    "secondary_role": "Finisher",
+    "batting_position": "Finisher",
+    "bowling_type": "None",
+    "is_wicketkeeper": false
   },
   {
     "id": 24,
@@ -1015,7 +1130,12 @@
     "photoUrl": "./assets/avatars/batter.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Tilak_Varma"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Tilak_Varma",
+    "primary_role": "Batter",
+    "secondary_role": "Middle-order Batter",
+    "batting_position": "Middle-order",
+    "bowling_type": "None",
+    "is_wicketkeeper": false
   },
   {
     "id": 25,
@@ -1052,7 +1172,12 @@
     "photoUrl": "./assets/avatars/batter.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Sai_Sudharsan"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Sai_Sudharsan",
+    "primary_role": "Batter",
+    "secondary_role": "Top-order Batter",
+    "batting_position": "Top-order",
+    "bowling_type": "None",
+    "is_wicketkeeper": false
   },
   {
     "id": 26,
@@ -1098,7 +1223,12 @@
     "photoUrl": "./assets/avatars/wicketkeeper.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/KL_Rahul"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/KL_Rahul",
+    "primary_role": "Wicketkeeper",
+    "secondary_role": "Wicketkeeper Batter",
+    "batting_position": "Opener",
+    "bowling_type": "None",
+    "is_wicketkeeper": true
   },
   {
     "id": 27,
@@ -1141,7 +1271,12 @@
     "photoUrl": "./assets/avatars/wicketkeeper.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Rishabh_Pant"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Rishabh_Pant",
+    "primary_role": "Wicketkeeper",
+    "secondary_role": "Wicketkeeper Batter",
+    "batting_position": "Middle-order",
+    "bowling_type": "None",
+    "is_wicketkeeper": true
   },
   {
     "id": 28,
@@ -1186,7 +1321,12 @@
     "photoUrl": "./assets/avatars/wicketkeeper.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Sanju_Samson"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Sanju_Samson",
+    "primary_role": "Wicketkeeper",
+    "secondary_role": "Wicketkeeper Batter",
+    "batting_position": "Top-order",
+    "bowling_type": "None",
+    "is_wicketkeeper": true
   },
   {
     "id": 29,
@@ -1231,7 +1371,12 @@
     "photoUrl": "./assets/avatars/wicketkeeper.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Ishan_Kishan"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Ishan_Kishan",
+    "primary_role": "Wicketkeeper",
+    "secondary_role": "Wicketkeeper Batter",
+    "batting_position": "Opener",
+    "bowling_type": "None",
+    "is_wicketkeeper": true
   },
   {
     "id": 30,
@@ -1273,7 +1418,12 @@
     "photoUrl": "./assets/avatars/wicketkeeper.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Nicholas_Pooran"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Nicholas_Pooran",
+    "primary_role": "Wicketkeeper",
+    "secondary_role": "Wicketkeeper Batter",
+    "batting_position": "Middle-order",
+    "bowling_type": "None",
+    "is_wicketkeeper": true
   },
   {
     "id": 31,
@@ -1319,7 +1469,12 @@
     "photoUrl": "./assets/avatars/wicketkeeper.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Quinton_de_Kock"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Quinton_de_Kock",
+    "primary_role": "Wicketkeeper",
+    "secondary_role": "Wicketkeeper Batter",
+    "batting_position": "Opener",
+    "bowling_type": "None",
+    "is_wicketkeeper": true
   },
   {
     "id": 32,
@@ -1359,7 +1514,12 @@
     "photoUrl": "./assets/avatars/wicketkeeper.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Heinrich_Klaasen"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Heinrich_Klaasen",
+    "primary_role": "Wicketkeeper",
+    "secondary_role": "Wicketkeeper Batter",
+    "batting_position": "Middle-order",
+    "bowling_type": "None",
+    "is_wicketkeeper": true
   },
   {
     "id": 33,
@@ -1397,7 +1557,12 @@
     "photoUrl": "./assets/avatars/wicketkeeper.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Phil_Salt"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Phil_Salt",
+    "primary_role": "Wicketkeeper",
+    "secondary_role": "Wicketkeeper Batter",
+    "batting_position": "Opener",
+    "bowling_type": "None",
+    "is_wicketkeeper": true
   },
   {
     "id": 34,
@@ -1435,7 +1600,12 @@
     "photoUrl": "./assets/avatars/wicketkeeper.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Jitesh_Sharma"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Jitesh_Sharma",
+    "primary_role": "Wicketkeeper",
+    "secondary_role": "Wicketkeeper Batter",
+    "batting_position": "Finisher",
+    "bowling_type": "None",
+    "is_wicketkeeper": true
   },
   {
     "id": 35,
@@ -1479,7 +1649,12 @@
     "photoUrl": "./assets/avatars/all-rounder.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Andre_Russell"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Andre_Russell",
+    "primary_role": "All-rounder",
+    "secondary_role": "Pace All-rounder",
+    "batting_position": "Finisher",
+    "bowling_type": "Pace",
+    "is_wicketkeeper": false
   },
   {
     "id": 36,
@@ -1524,7 +1699,12 @@
     "photoUrl": "./assets/avatars/all-rounder.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Axar_Patel"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Axar_Patel",
+    "primary_role": "All-rounder",
+    "secondary_role": "Spin All-rounder",
+    "batting_position": "Middle-order",
+    "bowling_type": "Spin",
+    "is_wicketkeeper": false
   },
   {
     "id": 37,
@@ -1569,7 +1749,12 @@
     "photoUrl": "./assets/avatars/all-rounder.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Glenn_Maxwell"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Glenn_Maxwell",
+    "primary_role": "All-rounder",
+    "secondary_role": "Batting All-rounder",
+    "batting_position": "Middle-order",
+    "bowling_type": "Spin",
+    "is_wicketkeeper": false
   },
   {
     "id": 38,
@@ -1611,7 +1796,12 @@
     "photoUrl": "./assets/avatars/all-rounder.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Shivam_Dube"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Shivam_Dube",
+    "primary_role": "All-rounder",
+    "secondary_role": "Batting All-rounder",
+    "batting_position": "Middle-order",
+    "bowling_type": "Pace",
+    "is_wicketkeeper": false
   },
   {
     "id": 39,
@@ -1657,7 +1847,12 @@
     "photoUrl": "./assets/avatars/all-rounder.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Marcus_Stoinis"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Marcus_Stoinis",
+    "primary_role": "All-rounder",
+    "secondary_role": "Pace All-rounder",
+    "batting_position": "Middle-order",
+    "bowling_type": "Pace",
+    "is_wicketkeeper": false
   },
   {
     "id": 40,
@@ -1697,7 +1892,12 @@
     "photoUrl": "./assets/avatars/all-rounder.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Sam_Curran"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Sam_Curran",
+    "primary_role": "All-rounder",
+    "secondary_role": "Pace All-rounder",
+    "batting_position": "Middle-order",
+    "bowling_type": "Pace",
+    "is_wicketkeeper": false
   },
   {
     "id": 41,
@@ -1737,7 +1937,12 @@
     "photoUrl": "./assets/avatars/all-rounder.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Liam_Livingstone"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Liam_Livingstone",
+    "primary_role": "All-rounder",
+    "secondary_role": "Batting All-rounder",
+    "batting_position": "Middle-order",
+    "bowling_type": "Spin",
+    "is_wicketkeeper": false
   },
   {
     "id": 42,
@@ -1779,7 +1984,12 @@
     "photoUrl": "./assets/avatars/all-rounder.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Abhishek_Sharma_(cricketer,_born_2000)"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Abhishek_Sharma_(cricketer,_born_2000)",
+    "primary_role": "All-rounder",
+    "secondary_role": "Batting All-rounder",
+    "batting_position": "Opener",
+    "bowling_type": "Spin",
+    "is_wicketkeeper": false
   },
   {
     "id": 43,
@@ -1819,7 +2029,12 @@
     "photoUrl": "./assets/avatars/all-rounder.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Riyan_Parag"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Riyan_Parag",
+    "primary_role": "All-rounder",
+    "secondary_role": "Batting All-rounder",
+    "batting_position": "Middle-order",
+    "bowling_type": "Spin",
+    "is_wicketkeeper": false
   },
   {
     "id": 44,
@@ -1864,7 +2079,12 @@
     "photoUrl": "./assets/avatars/all-rounder.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Krunal_Pandya"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Krunal_Pandya",
+    "primary_role": "All-rounder",
+    "secondary_role": "Spin All-rounder",
+    "batting_position": "Middle-order",
+    "bowling_type": "Spin",
+    "is_wicketkeeper": false
   },
   {
     "id": 45,
@@ -1910,7 +2130,12 @@
     "photoUrl": "./assets/avatars/bowler.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Mohammed_Shami"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Mohammed_Shami",
+    "primary_role": "Bowler",
+    "secondary_role": "Fast Bowler",
+    "batting_position": "Lower-order",
+    "bowling_type": "Pace",
+    "is_wicketkeeper": false
   },
   {
     "id": 46,
@@ -1954,7 +2179,12 @@
     "photoUrl": "./assets/avatars/bowler.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Mohammed_Siraj"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Mohammed_Siraj",
+    "primary_role": "Bowler",
+    "secondary_role": "Fast Bowler",
+    "batting_position": "Lower-order",
+    "bowling_type": "Pace",
+    "is_wicketkeeper": false
   },
   {
     "id": 47,
@@ -1994,7 +2224,12 @@
     "photoUrl": "./assets/avatars/bowler.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Arshdeep_Singh_(cricketer)"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Arshdeep_Singh_(cricketer)",
+    "primary_role": "Bowler",
+    "secondary_role": "Fast-medium Bowler",
+    "batting_position": "Lower-order",
+    "bowling_type": "Pace",
+    "is_wicketkeeper": false
   },
   {
     "id": 48,
@@ -2032,7 +2267,12 @@
     "photoUrl": "./assets/avatars/bowler.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Mitchell_Starc"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Mitchell_Starc",
+    "primary_role": "Bowler",
+    "secondary_role": "Fast Bowler",
+    "batting_position": "Lower-order",
+    "bowling_type": "Pace",
+    "is_wicketkeeper": false
   },
   {
     "id": 49,
@@ -2080,7 +2320,12 @@
     "photoUrl": "./assets/avatars/bowler.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Trent_Boult"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Trent_Boult",
+    "primary_role": "Bowler",
+    "secondary_role": "Fast-medium Bowler",
+    "batting_position": "Lower-order",
+    "bowling_type": "Pace",
+    "is_wicketkeeper": false
   },
   {
     "id": 50,
@@ -2123,7 +2368,12 @@
     "photoUrl": "./assets/avatars/bowler.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Kagiso_Rabada"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Kagiso_Rabada",
+    "primary_role": "Bowler",
+    "secondary_role": "Fast Bowler",
+    "batting_position": "Lower-order",
+    "bowling_type": "Pace",
+    "is_wicketkeeper": false
   },
   {
     "id": 51,
@@ -2169,7 +2419,12 @@
     "photoUrl": "./assets/avatars/bowler.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Bhuvneshwar_Kumar"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Bhuvneshwar_Kumar",
+    "primary_role": "Bowler",
+    "secondary_role": "Fast-medium Bowler",
+    "batting_position": "Lower-order",
+    "bowling_type": "Pace",
+    "is_wicketkeeper": false
   },
   {
     "id": 52,
@@ -2216,7 +2471,12 @@
     "photoUrl": "./assets/avatars/bowler.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Harshal_Patel"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Harshal_Patel",
+    "primary_role": "Bowler",
+    "secondary_role": "Medium Pacer",
+    "batting_position": "Lower-order",
+    "bowling_type": "Pace",
+    "is_wicketkeeper": false
   },
   {
     "id": 53,
@@ -2260,7 +2520,12 @@
     "photoUrl": "./assets/avatars/bowler.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Deepak_Chahar"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Deepak_Chahar",
+    "primary_role": "Bowler",
+    "secondary_role": "Fast-medium Bowler",
+    "batting_position": "Lower-order",
+    "bowling_type": "Pace",
+    "is_wicketkeeper": false
   },
   {
     "id": 54,
@@ -2297,7 +2562,12 @@
     "photoUrl": "./assets/avatars/bowler.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Matheesha_Pathirana"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Matheesha_Pathirana",
+    "primary_role": "Bowler",
+    "secondary_role": "Fast Bowler",
+    "batting_position": "Lower-order",
+    "bowling_type": "Pace",
+    "is_wicketkeeper": false
   },
   {
     "id": 55,
@@ -2344,7 +2614,12 @@
     "photoUrl": "./assets/avatars/bowler.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Yuzvendra_Chahal"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Yuzvendra_Chahal",
+    "primary_role": "Bowler",
+    "secondary_role": "Leg Spinner",
+    "batting_position": "Lower-order",
+    "bowling_type": "Spin",
+    "is_wicketkeeper": false
   },
   {
     "id": 56,
@@ -2387,7 +2662,12 @@
     "photoUrl": "./assets/avatars/bowler.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Kuldeep_Yadav"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Kuldeep_Yadav",
+    "primary_role": "Bowler",
+    "secondary_role": "Left-arm Wrist Spinner",
+    "batting_position": "Lower-order",
+    "bowling_type": "Spin",
+    "is_wicketkeeper": false
   },
   {
     "id": 57,
@@ -2433,7 +2713,12 @@
     "photoUrl": "./assets/avatars/bowler.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Ravichandran_Ashwin"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Ravichandran_Ashwin",
+    "primary_role": "Bowler",
+    "secondary_role": "Off Spinner",
+    "batting_position": "Lower-order",
+    "bowling_type": "Spin",
+    "is_wicketkeeper": false
   },
   {
     "id": 58,
@@ -2474,7 +2759,12 @@
     "photoUrl": "./assets/avatars/bowler.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Varun_Chakaravarthy"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Varun_Chakaravarthy",
+    "primary_role": "Bowler",
+    "secondary_role": "Leg Spinner",
+    "batting_position": "Lower-order",
+    "bowling_type": "Spin",
+    "is_wicketkeeper": false
   },
   {
     "id": 59,
@@ -2514,7 +2804,12 @@
     "photoUrl": "./assets/avatars/bowler.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Ravi_Bishnoi"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Ravi_Bishnoi",
+    "primary_role": "Bowler",
+    "secondary_role": "Leg Spinner",
+    "batting_position": "Lower-order",
+    "bowling_type": "Spin",
+    "is_wicketkeeper": false
   },
   {
     "id": 60,
@@ -2552,7 +2847,12 @@
     "photoUrl": "./assets/avatars/bowler.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Wanindu_Hasaranga"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Wanindu_Hasaranga",
+    "primary_role": "Bowler",
+    "secondary_role": "Leg Spinner",
+    "batting_position": "Lower-order",
+    "bowling_type": "Spin",
+    "is_wicketkeeper": false
   },
   {
     "id": 61,
@@ -2589,7 +2889,12 @@
     "photoUrl": "./assets/avatars/bowler.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Noor_Ahmad"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Noor_Ahmad",
+    "primary_role": "Bowler",
+    "secondary_role": "Left-arm Wrist Spinner",
+    "batting_position": "Lower-order",
+    "bowling_type": "Spin",
+    "is_wicketkeeper": false
   },
   {
     "id": 62,
@@ -2629,6 +2934,11 @@
     "photoUrl": "./assets/avatars/bowler.svg",
     "status": "AVAILABLE",
     "statsRetrievedAt": "2026-12-21",
-    "statsSourceUrl": "https://en.wikipedia.org/wiki/Adam_Zampa"
+    "statsSourceUrl": "https://en.wikipedia.org/wiki/Adam_Zampa",
+    "primary_role": "Bowler",
+    "secondary_role": "Leg Spinner",
+    "batting_position": "Lower-order",
+    "bowling_type": "Spin",
+    "is_wicketkeeper": false
   }
 ]

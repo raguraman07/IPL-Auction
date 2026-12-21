@@ -189,7 +189,15 @@ function renderArena(data) {
     }
 
     photoEl.src = getPlayerPhoto(current);
-    document.getElementById('ar-role-badge').textContent = current.role;
+    const fullPlayer = data.players?.[current.playerId] || current;
+    const secRole = current.secondary_role || fullPlayer.secondary_role || '';
+    const batStyle = current.battingStyle || fullPlayer.battingStyle || '';
+    const bowlType = current.bowling_type || fullPlayer.bowling_type || '';
+    const teamsStr = Array.isArray(fullPlayer.teams) && fullPlayer.teams.length ? fullPlayer.teams.join(', ') : '';
+    const roleText = [current.role, secRole, batStyle, bowlType && bowlType !== 'None' ? `${bowlType} Bowl` : '', teamsStr ? `IPL: ${teamsStr}` : '']
+      .filter(Boolean)
+      .join(' · ');
+    document.getElementById('ar-role-badge').textContent = roleText;
     document.getElementById('ar-type-badge').textContent = current.isOverseas ? 'Overseas' : 'Indian';
     document.getElementById('ar-name').textContent = current.playerName;
     const flag = current.countryFlag || room.players?.[current.playerId]?.countryFlag || '';
@@ -312,16 +320,37 @@ function renderMySquad(myTeam, settings) {
   const maxOs = Number(settings.overseasLimit || settings.maxOverseas || 4);
 
   const roles = {};
-  squad.forEach((p) => { roles[p.role] = (roles[p.role] || 0) + 1; });
+  let paceBowlers = 0;
+  let spinBowlers = 0;
+  squad.forEach((p) => {
+    roles[p.role] = (roles[p.role] || 0) + 1;
+    if (p.role === 'Bowler' || p.bowling_type === 'Pace' || p.bowling_type === 'Spin') {
+      if (p.bowling_type === 'Pace') paceBowlers++;
+      else if (p.bowling_type === 'Spin') spinBowlers++;
+    }
+  });
+  const ind = squad.length - os;
+  const warnings = [];
+  if ((roles.Wicketkeeper || 0) === 0) warnings.push('No Wicketkeeper');
+  if (paceBowlers === 0) warnings.push('No Specialist Pace Bowler');
+  if (spinBowlers === 0) warnings.push('No Specialist Spinner');
+  if ((roles.Batter || 0) < 3) warnings.push('Too Few Batters (<3)');
+  if (squad.length >= maxSquad) warnings.push(`Squad Full (${maxSquad}/${maxSquad})`);
+  if (os >= maxOs) warnings.push(`Overseas Limit Reached (${maxOs}/${maxOs})`);
 
   el.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
       <div>
         <strong>${escapeHtml(myTeam.name)}</strong>
-        <span class="card-subtitle" style="margin-left:8px;">${squad.length}/${maxSquad} players · ${os}/${maxOs} overseas · Bat ${roles.Batter || 0} / Bowl ${roles.Bowler || 0} / AR ${roles['All-rounder'] || 0} / WK ${roles.Wicketkeeper || 0}</span>
+        <span class="card-subtitle" style="margin-left:8px;">Total ${squad.length}/${maxSquad} · IND ${ind} · OS ${os}/${maxOs} · Bat ${roles.Batter || 0} · AR ${roles['All-rounder'] || 0} · WK ${roles.Wicketkeeper || 0} · Pace ${paceBowlers} · Spin ${spinBowlers}</span>
       </div>
       <span class="mono" style="color:var(--gold-400);font-weight:700;">Spent: ${formatINR(myTeam.totalSpent || 0)} · Left: ${formatINR(myTeam.remainingPurse)}</span>
     </div>
+    ${
+      warnings.length
+        ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">${warnings.map((w) => `<span class="badge badge-unsold" style="font-size:0.72rem;">⚠ ${escapeHtml(w)}</span>`).join('')}</div>`
+        : ''
+    }
     <div class="table-wrap">
       <table class="data-table">
         <thead><tr><th>Player</th><th>Role</th><th>Country</th><th>Price</th></tr></thead>
