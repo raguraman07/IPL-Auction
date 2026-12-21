@@ -399,7 +399,7 @@ input, select, textarea {
 }
 
 /* ============================================================
-   MOBILE-FIRST AUCTION ARENA LAYOUT (#E8DBB3 / #000000 / #F4FAFB)
+   MOBILE-FIRST AUCTION ARENA LAYOUT (#222222 / #000000 / #F4FAFB)
    ============================================================ */
 .arena-summary-bar {
   display: grid;
@@ -420,11 +420,11 @@ input, select, textarea {
   padding: 0 4px;
 }
 .arena-summary-item:last-child { border-right: none; }
-.arena-summary-label { font-size: 0.72rem; color: #E8DBB3; font-weight: 600; }
+.arena-summary-label { font-size: 0.72rem; color: #222222; font-weight: 600; }
 .arena-summary-val { font-size: 0.98rem; font-weight: 800; color: #FFFFFF; }
 
 .section-header-aqua {
-  background: #E8DBB3;
+  background: #222222;
   color: #F4FAFB;
   padding: 10px 14px;
   border-radius: 12px 12px 0 0;
@@ -458,7 +458,7 @@ input, select, textarea {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: #E8DBB3;
+  background: #222222;
   color: #F4FAFB;
   display: inline-flex;
   align-items: center;
@@ -474,20 +474,20 @@ input, select, textarea {
   border: 2px solid #000000 !important;
 }
 #ar-bid-btn:hover:not(:disabled) {
-  background: #E8DBB3 !important;
+  background: #222222 !important;
   color: #000000 !important;
-  border-color: #E8DBB3 !important;
+  border-color: #222222 !important;
 }
 
 /* ============================================================
-   MOBILE HEADER & HAMBURGER NAVIGATION (#E8DBB3 / #000000 / #F4FAFB)
+   MOBILE HEADER & HAMBURGER NAVIGATION (#222222 / #000000 / #F4FAFB)
    ============================================================ */
 .mobile-menu-btn {
   display: none;
   width: 44px;
   height: 44px;
   border-radius: 10px;
-  background: #E8DBB3;
+  background: #222222;
   border: 1.5px solid #000000;
   flex-direction: column;
   align-items: center;
@@ -514,7 +514,7 @@ input, select, textarea {
   flex-direction: column;
   background: #F4FAFB;
   border-top: 1px solid rgba(0, 0, 0, 0.10);
-  border-bottom: 2px solid #E8DBB3;
+  border-bottom: 2px solid #222222;
   padding: 8px 16px 14px;
   gap: 6px;
 }
@@ -529,7 +529,7 @@ input, select, textarea {
   font-size: 0.96rem;
 }
 .mobile-nav-link:hover, .mobile-nav-link:active {
-  background: #E8DBB3;
+  background: #222222;
   color: #F4FAFB;
 }
 
@@ -546,7 +546,7 @@ input, select, textarea {
 }
 
 /* ============================================================
-   PRODUCTION POLISH — UNIFIED #F4FAFB / #000000 / #E8DBB3 SYSTEM
+   PRODUCTION POLISH — UNIFIED #F4FAFB / #000000 / #222222 SYSTEM
    ============================================================ */
 html, body {
   overflow-x: hidden;
@@ -574,9 +574,9 @@ html, body {
 
 .hero-title-gradient {
   background: none !important;
-  -webkit-text-fill-color: #E8DBB3 !important;
+  -webkit-text-fill-color: #222222 !important;
   color: #000000 !important;
-  border-bottom: 4px solid #E8DBB3;
+  border-bottom: 4px solid #222222;
   display: inline-block;
 }
 
@@ -587,15 +587,15 @@ html, body {
   box-shadow: none !important;
 }
 .btn-glow-gold:hover {
-  background: #E8DBB3 !important;
+  background: #222222 !important;
   color: #000000 !important;
-  border-color: #E8DBB3 !important;
+  border-color: #222222 !important;
 }
 
 .btn-glow-purple {
-  background: #E8DBB3 !important;
+  background: #222222 !important;
   color: #000000 !important;
-  border: 2px solid #E8DBB3 !important;
+  border: 2px solid #222222 !important;
   box-shadow: none !important;
 }
 .btn-glow-purple:hover {

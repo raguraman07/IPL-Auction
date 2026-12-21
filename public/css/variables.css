@@ -17,14 +17,14 @@
   --border-gold: rgba(232, 219, 179, 0.65);
   --border-blue: rgba(244, 250, 251, 0.35);
 
-  /* Accent colors (#E8DBB3 primary, #F4FAFB secondary) */
-  --gold-300: #E8DBB3;
-  --gold-400: #E8DBB3;
-  --gold-500: #D8C796;
+  /* Accent colors (#222222 primary, #F4FAFB secondary) */
+  --gold-300: #F4FAFB;
+  --gold-400: #222222;
+  --gold-500: #181818;
   --blue-400: #F4FAFB;
   --blue-500: #DCEBEE;
-  --indigo-400: #E8DBB3;
-  --indigo-500: #D8C796;
+  --indigo-400: #222222;
+  --indigo-500: #181818;
 
   /* Semantic */
   --live-red: #ef4444;
