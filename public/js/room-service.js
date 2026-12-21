@@ -31,9 +31,9 @@ export const DEFAULT_CATEGORY_ORDER = [
 export const DEFAULT_ROOM_SETTINGS = {
   teamCount: 6,
   startingPurse: 1000000000, // ₹100 Cr
-  minimumSquad: 15,
-  maximumSquad: 25,
-  overseasLimit: 8,
+  minimumSquad: 11,
+  maximumSquad: 11,
+  overseasLimit: 4,
   bidIncrement: 2500000,     // ₹25 L
   auctionDuration: 20,       // seconds
   categoryOrder: [...DEFAULT_CATEGORY_ORDER],
@@ -462,7 +462,7 @@ export async function startAuction(roomId, serverOffsetMs = 0) {
 
   for (let i = 0; i < settings.categoryOrder.length; i++) {
     const cat = settings.categoryOrder[i];
-    const inCat = allPlayers.filter((p) => p.status === 'AVAILABLE' && p.category === cat);
+    const inCat = allPlayers.filter((p) => p.status === 'AVAILABLE' && p.category === cat && isPlayerEligibleForAnyTeam(p));
     if (inCat.length) {
       firstPick = inCat[Math.floor(Math.random() * inCat.length)];
       activeCategory = cat;
@@ -561,15 +561,42 @@ export async function autoPickNextRandomPlayer(roomId, expectedRound, serverOffs
 
   if (!lockTx.committed || !lockTx.snapshot.val()) return false;
 
-  const [playersSnap, settingsSnap, metaSnap] = await Promise.all([
+  const [playersSnap, settingsSnap, metaSnap, teamsSnap] = await Promise.all([
     get(ref(database, roomPath(roomId, 'players'))),
     get(ref(database, roomPath(roomId, 'settings'))),
     get(ref(database, roomPath(roomId, 'meta'))),
+    get(ref(database, roomPath(roomId, 'teams'))),
   ]);
 
   const settings = normalizeSettings(settingsSnap.val() || {});
   const meta = metaSnap.val() || {};
   const allPlayers = Object.values(playersSnap.val() || {});
+  const allTeams = Object.values(teamsSnap.val() || {});
+  const maxSquad = Number(settings.maximumSquad || 11);
+  const maxOs = Number(settings.overseasLimit || 4);
+
+  const nonFullTeams = allTeams.filter((t) => Object.keys(t.players || {}).length < maxSquad);
+  if (allTeams.length > 0 && nonFullTeams.length === 0) {
+    await update(ref(database), {
+      [roomPath(roomId, 'meta/status')]: 'COMPLETED',
+      [roomPath(roomId, 'meta/completedAt')]: serverNow,
+      [roomPath(roomId, 'currentAuction/status')]: 'COMPLETED',
+      [roomPath(roomId, 'currentAuction/playerId')]: null,
+    });
+    await logRoomActivity(roomId, 'COMPLETED', `All teams have completed their ${maxSquad}-player squads! Showing final results.`);
+    return true;
+  }
+
+  const isPlayerEligibleForAnyTeam = (p) => {
+    if (allTeams.length === 0) return true;
+    const os = isOverseas(p);
+    return nonFullTeams.some((t) => {
+      const sq = Object.values(t.players || {});
+      if (sq.length >= maxSquad) return false;
+      if (os && sq.filter((sp) => sp.isOverseas || isOverseas(sp)).length >= maxOs) return false;
+      return true;
+    });
+  };
 
   // 1. Pick from active category in configured order
   let pick = null;
@@ -578,7 +605,7 @@ export async function autoPickNextRandomPlayer(roomId, expectedRound, serverOffs
 
   for (let i = activeCategoryIndex; i < settings.categoryOrder.length; i++) {
     const cat = settings.categoryOrder[i];
-    const inCat = allPlayers.filter((p) => p.status === 'AVAILABLE' && p.category === cat);
+    const inCat = allPlayers.filter((p) => p.status === 'AVAILABLE' && p.category === cat && isPlayerEligibleForAnyTeam(p));
     if (inCat.length) {
       pick = inCat[Math.floor(Math.random() * inCat.length)];
       activeCategory = cat;
@@ -589,7 +616,7 @@ export async function autoPickNextRandomPlayer(roomId, expectedRound, serverOffs
 
   // Fallback: any remaining AVAILABLE player
   if (!pick) {
-    const anyAvail = allPlayers.filter((p) => p.status === 'AVAILABLE');
+    const anyAvail = allPlayers.filter((p) => p.status === 'AVAILABLE' && isPlayerEligibleForAnyTeam(p));
     if (anyAvail.length) {
       pick = anyAvail[Math.floor(Math.random() * anyAvail.length)];
       activeCategory = pick.category || 'Players';
@@ -614,15 +641,19 @@ export async function autoPickNextRandomPlayer(roomId, expectedRound, serverOffs
     }
   }
 
-  // 3. Finish auction when no players remain
+  // 3. Finish auction when no eligible players remain
   if (!pick) {
+    const incompleteCount = nonFullTeams.length;
+    const msg = incompleteCount > 0
+      ? `Warning: ${incompleteCount} team(s) could not complete their ${maxSquad}-player squad due to insufficient eligible players.`
+      : 'Auction finished! Showing final results.';
     await update(ref(database), {
       [roomPath(roomId, 'meta/status')]: 'COMPLETED',
       [roomPath(roomId, 'meta/completedAt')]: serverNow,
       [roomPath(roomId, 'currentAuction/status')]: 'COMPLETED',
       [roomPath(roomId, 'currentAuction/playerId')]: null,
     });
-    await logRoomActivity(roomId, 'COMPLETED', 'Auction finished! Showing final results.');
+    await logRoomActivity(roomId, 'COMPLETED', msg);
     return true;
   }
 
@@ -699,6 +730,9 @@ export async function autoFinalizeCurrentPlayer(roomId, expectedPlayerId, server
       const rem = Number(t.remainingPurse || 0);
       if (rem < finalPrice) return;
       if (t.players && t.players[expectedPlayerId]) return;
+      const existingSquad = Object.values(t.players || {});
+      if (existingSquad.length >= 11) return;
+      if (current.isOverseas && existingSquad.filter((p) => p.isOverseas || isOverseas(p)).length >= 4) return;
       const players = { ...(t.players || {}) };
       players[expectedPlayerId] = {
         playerId: expectedPlayerId,

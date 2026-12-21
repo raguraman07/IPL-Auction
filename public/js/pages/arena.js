@@ -260,19 +260,24 @@ function renderArena(data) {
 
 function renderTeamsRightPanel(teamsObj, settings, myTeamId) {
   const teams = Object.values(teamsObj || {}).sort((a, b) => Number(b.remainingPurse || 0) - Number(a.remainingPurse || 0));
-  const maxSquad = Number(settings.maximumSquad || settings.maxSquadSize || 25);
+  const maxSquad = Number(settings.maximumSquad || settings.maxSquadSize || 11);
+  const maxOs = Number(settings.overseasLimit || settings.maxOverseas || 4);
   document.getElementById('ar-teams-count').textContent = `${teams.length} Teams`;
   document.getElementById('ar-team-mini-list').innerHTML = teams
     .map((t) => {
-      const count = t.players ? Object.keys(t.players).length : 0;
+      const squad = t.players ? Object.values(t.players) : [];
+      const count = squad.length;
+      const os = squad.filter((p) => p.isOverseas || isOverseas(p)).length;
+      const ind = count - os;
+      const isFull = count >= maxSquad;
       const isMine = t.teamId === myTeamId;
       return `
         <div class="team-mini-card ${isMine ? 'mine' : ''}" style="--team-color:${escapeHtml(t.color || '#f5b942')}">
           <div style="display:flex;align-items:center;gap:9px;min-width:0;">
             <img src="${escapeHtml(t.logoUrl)}" alt="${escapeHtml(t.shortName)}" loading="lazy" onerror="this.src='./assets/placeholders/team-placeholder.svg'" />
             <div style="min-width:0;">
-              <div style="font-weight:700;font-size:0.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(t.shortName)}${isMine ? ' (You)' : ''}</div>
-              <div class="card-subtitle" style="font-size:0.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(t.ownerName || 'Open')} · ${count}/${maxSquad}</div>
+              <div style="font-weight:700;font-size:0.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(t.shortName)}${isMine ? ' (You)' : ''} <span class="badge ${isFull ? 'badge-sold' : 'badge-blue'}" style="font-size:0.65rem;padding:1px 5px;margin-left:4px;">${isFull ? 'FULL' : `${count}/${maxSquad}`}</span></div>
+              <div class="card-subtitle" style="font-size:0.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">IND ${ind} · OS ${os}/${maxOs} · ${escapeHtml(t.ownerName || 'Open')}</div>
             </div>
           </div>
           <div class="mono" style="font-weight:700;font-size:0.9rem;color:var(--gold-400);white-space:nowrap;">${formatINR(t.remainingPurse)}</div>
@@ -303,8 +308,8 @@ function renderMySquad(myTeam, settings) {
   if (!myTeam) { el.innerHTML = `<div class="empty-state"><p class="card-subtitle">No team assigned.</p></div>`; return; }
   const squad = myTeam.players ? Object.values(myTeam.players) : [];
   const os = squad.filter((p) => p.isOverseas || isOverseas(p)).length;
-  const maxSquad = Number(settings.maximumSquad || settings.maxSquadSize || 25);
-  const maxOs = Number(settings.overseasLimit || settings.maxOverseas || 8);
+  const maxSquad = Number(settings.maximumSquad || settings.maxSquadSize || 11);
+  const maxOs = Number(settings.overseasLimit || settings.maxOverseas || 4);
 
   const roles = {};
   squad.forEach((p) => { roles[p.role] = (roles[p.role] || 0) + 1; });
@@ -360,8 +365,8 @@ function updateBidButtonState(myTeam, current, settings) {
 
   if (expired) { bidBtn.disabled = true; bidHint.textContent = 'Time is up! Finalizing...'; }
   else if (current.highestBidTeamId === myTeam.teamId) { bidBtn.disabled = true; bidHint.textContent = 'You hold the highest bid!'; }
-  else if (squad.length >= Number(settings.maximumSquad || settings.maxSquadSize || 25)) { bidBtn.disabled = true; bidHint.textContent = 'Your squad is full.'; }
-  else if (current.isOverseas && osCount >= Number(settings.overseasLimit || settings.maxOverseas || 8)) { bidBtn.disabled = true; bidHint.textContent = 'Overseas limit reached.'; }
+  else if (squad.length >= Number(settings.maximumSquad || settings.maxSquadSize || 11)) { bidBtn.disabled = true; bidHint.textContent = 'Your squad is full (11/11).'; }
+  else if (current.isOverseas && osCount >= Number(settings.overseasLimit || settings.maxOverseas || 4)) { bidBtn.disabled = true; bidHint.textContent = 'Overseas limit reached (4/4).'; }
   else if (nextBid > Number(myTeam.remainingPurse || 0)) { bidBtn.disabled = true; bidHint.textContent = 'Not enough purse remaining.'; }
   else { bidBtn.disabled = false; bidHint.textContent = `Purse left after bid: ${formatINR(Number(myTeam.remainingPurse) - nextBid)}`; }
 }
