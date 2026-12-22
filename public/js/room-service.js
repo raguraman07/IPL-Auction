@@ -1046,10 +1046,14 @@ export async function placeBid({ roomId, participantId, teamId, expectedPlayerId
 
 export async function finishAuction(roomId) {
   const database = ensureDb();
-  await update(ref(database, roomPath(roomId, 'meta')), {
-    status: 'COMPLETED',
-    completedAt: Date.now(),
-    updatedAt: Date.now(),
+  const now = Date.now();
+  await update(ref(database), {
+    [roomPath(roomId, 'meta/status')]: 'COMPLETED',
+    [roomPath(roomId, 'meta/completedAt')]: now,
+    [roomPath(roomId, 'meta/expiresAt')]: now + COMPLETED_ROOM_TTL_MS,
+    [roomPath(roomId, 'meta/updatedAt')]: now,
+    [roomPath(roomId, 'currentAuction/status')]: 'COMPLETED',
+    [roomPath(roomId, 'currentAuction/biddingEnabled')]: false,
   });
   await logRoomActivity(roomId, 'COMPLETED', 'Auction completed! Showing final results.');
 }
