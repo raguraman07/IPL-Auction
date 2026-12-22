@@ -146,24 +146,26 @@ function renderLobby(room) {
     readyBtn.className = `btn btn-lg ${amReady ? 'btn-gold' : 'btn-success'}`;
   }
 
-  // What happens next message + Start button (strictly N/N ready)
+  // What happens next message + Start button (MIN 2, MAX 10)
+  const MIN_PARTICIPANTS = 2;
+  const MAX_PARTICIPANTS = 10;
   const notice = document.getElementById('lobby-next-notice');
-  const allJoined = partList.length === requiredCount;
+  const hasMin = partList.length >= MIN_PARTICIPANTS && partList.length <= MAX_PARTICIPANTS;
   const allHaveTeams = partList.every((p) => Boolean(p.teamId));
-  const allReady = allJoined && allHaveTeams && readyCount === requiredCount;
+  const allReady = hasMin && allHaveTeams && readyCount === partList.length;
 
   if (!me?.teamId) {
     notice.textContent = 'Tap "Change Team" to choose your IPL franchise before clicking Ready.';
-  } else if (!allJoined) {
-    notice.textContent = `Teams selected: ${requiredCount} · Waiting for ${requiredCount - partList.length} more friend(s) to join (${partList.length}/${requiredCount}).`;
+  } else if (partList.length < MIN_PARTICIPANTS) {
+    notice.textContent = `${partList.length}/${MAX_PARTICIPANTS} joined – Need 1 more participant.`;
   } else if (!allHaveTeams) {
-    notice.textContent = `All ${requiredCount} players are here! Waiting for everyone to pick their IPL team.`;
+    notice.textContent = `${partList.length}/${MAX_PARTICIPANTS} joined – Minimum players reached. Waiting for all joined participants to pick a team.`;
   } else if (!allReady) {
-    notice.textContent = `Almost there! ${readyCount}/${requiredCount} players are ready. Tap "I'm Ready" when you are set.`;
+    notice.textContent = `${partList.length}/${MAX_PARTICIPANTS} joined – Minimum players reached. Waiting for all joined participants to be ready.`;
   } else {
     notice.textContent = isOwner
-      ? 'Everyone is ready! Click "Start Auction" to launch the live auction.'
-      : 'Everyone is ready! Waiting for the host to start the auction.';
+      ? `${partList.length}/${MAX_PARTICIPANTS} joined – Everyone is ready! Click "Start Auction" to launch.`
+      : `${partList.length}/${MAX_PARTICIPANTS} joined – Everyone is ready! Waiting for the host to start the auction.`;
   }
 
   document.getElementById('owner-controls').classList.toggle('hidden', !isOwner);
@@ -172,7 +174,13 @@ function renderLobby(room) {
 
   const startBtn = document.getElementById('start-auction-btn');
   startBtn.disabled = !allReady;
-  startBtn.textContent = allReady ? 'Start Auction' : `Start Auction (${readyCount}/${requiredCount} Ready)`;
+  if (partList.length < MIN_PARTICIPANTS) {
+    startBtn.textContent = 'Waiting for 1 More Participant';
+  } else if (!allHaveTeams || !allReady) {
+    startBtn.textContent = 'Waiting for Participants to Be Ready';
+  } else {
+    startBtn.textContent = `Start Auction (${readyCount}/${MAX_PARTICIPANTS} Ready)`;
+  }
 
   // Settings fields (read-only summary in lobby — locked after creation)
   const fields = {

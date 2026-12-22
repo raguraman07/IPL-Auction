@@ -125,7 +125,7 @@
           <li>Each team starts with ₹100 crore.</li>
           <li>Each team can purchase a maximum of 11 players.</li>
           <li>A maximum of 4 overseas players is allowed per team.</li>
-          <li>The bidding timer is 10 seconds and resets after a valid bid.</li>
+          <li>The bidding timer is 12 seconds and resets after a valid bid.</li>
           <li>Players are added to the winning team's squad after being sold.</li>
         </ol>
       </div>
@@ -169,39 +169,17 @@
             <label for="cr-room">Room name (optional)</label>
             <input id="cr-room" class="input" type="text" maxlength="48" placeholder="e.g. Friends IPL 2026" />
           </div>
-          <div class="field">
-            <label for="cr-team-count">Teams (2–10)</label>
-            <select id="cr-team-count" class="select mono">
-              <option value="2">2 Teams</option>
-              <option value="3">3 Teams</option>
-              <option value="4">4 Teams</option>
-              <option value="5">5 Teams</option>
-              <option value="6" selected>6 Teams</option>
-              <option value="7">7 Teams</option>
-              <option value="8">8 Teams</option>
-              <option value="9">9 Teams</option>
-              <option value="10">10 Teams</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
-            <strong style="font-size:0.9rem;">Select Participating IPL Teams</strong>
-            <span id="cr-selected-badge" class="badge badge-gold mono">0 / 6 Selected</span>
-          </div>
-          <div id="creator-team-grid" class="creator-team-grid"></div>
         </div>
 
         <details class="clean-details" style="border-top:1px solid var(--border-subtle);padding-top:10px;">
           <summary>
-            <span>Auction Settings <span class="card-subtitle" style="font-weight:400;font-size:0.82rem;">(₹100 Cr · ₹25 L · 10s · Re-auction ON)</span></span>
+            <span>Auction Settings <span class="card-subtitle" style="font-weight:400;font-size:0.82rem;">(₹100 Cr · ₹25 L · 12s · Re-auction ON)</span></span>
             <span class="badge badge-blue">Customize</span>
           </summary>
           <div class="form-grid" style="margin-bottom:12px;">
             <div class="field"><label for="cr-purse">Starting purse (INR)</label><input id="cr-purse" class="input mono" type="number" step="10000000" value="1000000000" /></div>
             <div class="field"><label for="cr-inc">Bid increment (INR)</label><input id="cr-inc" class="input mono" type="number" step="100000" value="2500000" /></div>
-            <div class="field"><label for="cr-timer">Countdown (seconds)</label><input id="cr-timer" class="input mono" type="number" min="5" max="120" value="10" /></div>
+            <div class="field"><label for="cr-timer">Countdown (seconds)</label><input id="cr-timer" class="input mono" type="number" min="5" max="120" value="12" /></div>
             <div class="field"><label for="cr-min">Min squad</label><input id="cr-min" class="input mono" type="number" min="1" max="25" value="11" /></div>
             <div class="field"><label for="cr-max">Max squad</label><input id="cr-max" class="input mono" type="number" min="1" max="30" value="11" /></div>
             <div class="field"><label for="cr-os">Overseas limit</label><input id="cr-os" class="input mono" type="number" min="0" max="15" value="4" /></div>
@@ -218,7 +196,7 @@
           </div>
         </details>
 
-        <button id="cr-submit" class="btn btn-gold btn-lg" type="submit" disabled>Create Room (Select 6 Teams)</button>
+        <button id="cr-submit" class="btn btn-gold btn-lg" type="submit">Create Room</button>
       </form>
 
       <div id="create-success" class="hidden" style="display:flex;flex-direction:column;gap:16px;text-align:center;">

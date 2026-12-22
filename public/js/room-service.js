@@ -220,10 +220,9 @@ export async function createRoom({ participantId, displayName, roomName, selecte
     throw new Error('Minimum squad size cannot be greater than maximum squad size.');
   }
 
-  const chosen = Array.isArray(selectedTeamIds) ? [...new Set(selectedTeamIds)] : [];
-  if (chosen.length !== settings.teamCount) {
-    throw new Error(`Please select exactly ${settings.teamCount} IPL teams (${chosen.length} selected).`);
-  }
+  const { teamsList, playersList } = await loadLocalDatasets();
+  const allTeamIds = teamsList.map((x) => x.teamId);
+  settings.teamCount = Math.min(10, allTeamIds.length || 10);
 
   let roomId = '';
   for (let attempt = 0; attempt < 6; attempt++) {
@@ -236,13 +235,10 @@ export async function createRoom({ participantId, displayName, roomName, selecte
   }
   if (!roomId) throw new Error('Could not generate a unique Room ID. Please try again.');
 
-  const { teamsList, playersList } = await loadLocalDatasets();
   const now = Date.now();
 
   const teamsMap = {};
-  for (const tid of chosen) {
-    const t = teamsList.find((x) => x.teamId === tid);
-    if (!t) continue;
+  for (const t of teamsList) {
     teamsMap[t.teamId] = {
       ...t,
       ownerId: '',
@@ -271,7 +267,7 @@ export async function createRoom({ participantId, displayName, roomName, selecte
       coordinatorId: participantId,
       coordinatorLeaseUntil: now + COORD_LEASE_MS,
       teamCount: settings.teamCount,
-      selectedTeams: chosen,
+      selectedTeams: allTeamIds,
       status: 'WAITING',
       reAuctionStarted: false,
       activeCategoryIndex: 0,
@@ -281,7 +277,7 @@ export async function createRoom({ participantId, displayName, roomName, selecte
     },
     settings: {
       ...settings,
-      selectedTeams: chosen,
+      selectedTeams: allTeamIds,
       // Keep backward-compatible aliases for older views
       initialPurse: settings.startingPurse,
       minSquadSize: settings.minimumSquad,
@@ -454,13 +450,16 @@ export async function startAuction(roomId, serverOffsetMs = 0) {
   if (room.meta?.status === 'LIVE') {
     return;
   }
-  if (participants.length !== required) {
-    throw new Error(`Waiting for all ${required} players to join (${participants.length}/${required}).`);
+  if (participants.length < 2) {
+    throw new Error(`At least 2 participants are required to start (${participants.length}/2).`);
+  }
+  if (participants.length > 10) {
+    throw new Error('Maximum 10 participants allowed per room.');
   }
   if (participants.some((p) => !p.teamId)) {
     throw new Error('Every player must select a unique IPL team before starting.');
   }
-  if (new Set(participants.map((p) => p.teamId)).size !== required) {
+  if (new Set(participants.map((p) => p.teamId)).size !== participants.length) {
     throw new Error('Duplicate team selection detected. Each participant must have a unique team.');
   }
   if (participants.some((p) => !p.ready)) {

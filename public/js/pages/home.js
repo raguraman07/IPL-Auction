@@ -131,20 +131,21 @@ function renderCategoryOrder() {
   });
 }
 
-countSelect.addEventListener('change', () => {
-  targetTeamCount = Number(countSelect.value);
-  if (selectedTeams.length > targetTeamCount) {
-    selectedTeams = selectedTeams.slice(0, targetTeamCount);
-  }
-  renderCreatorTeams();
-});
+if (countSelect) {
+  countSelect.addEventListener('change', () => {
+    targetTeamCount = Number(countSelect.value);
+    if (selectedTeams.length > targetTeamCount) {
+      selectedTeams = selectedTeams.slice(0, targetTeamCount);
+    }
+    renderCreatorTeams();
+  });
+}
 
 const openCreateModal = () => {
   document.getElementById('cr-error').classList.add('hidden');
   document.getElementById('create-room-form').classList.remove('hidden');
   document.getElementById('create-success').classList.add('hidden');
-  targetTeamCount = Number(countSelect.value);
-  renderCreatorTeams();
+  targetTeamCount = countSelect ? Number(countSelect.value) : 10;
   renderCategoryOrder();
   openModal('create-modal');
 };
@@ -165,12 +166,6 @@ document.getElementById('create-room-form').addEventListener('submit', async (e)
   const displayName = setDisplayName(document.getElementById('cr-name').value);
   const roomName = document.getElementById('cr-room').value.trim();
 
-  if (selectedTeams.length !== targetTeamCount) {
-    errBox.textContent = `Please select exactly ${targetTeamCount} IPL teams.`;
-    errBox.classList.remove('hidden');
-    return;
-  }
-
   submitBtn.disabled = true;
   submitBtn.textContent = 'Creating room...';
   try {
@@ -181,7 +176,7 @@ document.getElementById('create-room-form').addEventListener('submit', async (e)
       roomName,
       selectedTeamIds: selectedTeams,
       settings: {
-        teamCount: targetTeamCount,
+        teamCount: 10,
         startingPurse: Number(document.getElementById('cr-purse').value),
         bidIncrement: Number(document.getElementById('cr-inc').value),
         auctionDuration: Number(document.getElementById('cr-timer').value),

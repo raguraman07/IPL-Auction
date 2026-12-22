@@ -273,6 +273,9 @@ function renderArena(data) {
 }
 
 function renderTeamsRightPanel(teamsObj, settings, myTeamId) {
+  const listEl = document.getElementById('ar-team-mini-list');
+  const countEl = document.getElementById('ar-teams-count');
+  if (!listEl || !countEl) return;
   const teams = Object.values(teamsObj || {}).sort((a, b) => Number(b.remainingPurse || 0) - Number(a.remainingPurse || 0));
   const maxSquad = Number(settings.maximumSquad || settings.maxSquadSize || 11);
   const maxOs = Number(settings.overseasLimit || settings.maxOverseas || 4);
@@ -317,16 +320,9 @@ function renderChatMessages(msgsObj) {
   box.scrollTop = box.scrollHeight;
 }
 
-let showAllUpcoming = false;
-document.getElementById('ar-upcoming-toggle')?.addEventListener('click', () => {
-  showAllUpcoming = !showAllUpcoming;
-  if (room) renderUpcomingPlayers(room);
-});
-
 function renderUpcomingPlayers(data) {
   const countEl = document.getElementById('ar-upcoming-count');
   const listEl = document.getElementById('ar-upcoming-list');
-  const toggleBtn = document.getElementById('ar-upcoming-toggle');
   if (!countEl || !listEl) return;
 
   const playersMap = data?.players || {};
@@ -336,31 +332,35 @@ function renderUpcomingPlayers(data) {
     : Object.values(data?.auctionQueue || {});
 
   const seen = new Set();
-  const upcomingNames = [];
+  const upcoming = [];
   for (const pid of rawQueue) {
     if (!pid || pid === currentId || seen.has(pid)) continue;
     const p = playersMap[pid];
     if (p && p.status === 'AVAILABLE') {
       seen.add(pid);
-      upcomingNames.push(p.name);
+      upcoming.push(p);
+      if (upcoming.length >= 10) break;
     }
   }
 
-  countEl.textContent = String(upcomingNames.length);
-  if (toggleBtn) {
-    toggleBtn.classList.toggle('hidden', upcomingNames.length <= 6);
-    toggleBtn.textContent = showAllUpcoming ? 'Show Less' : `View All (${upcomingNames.length})`;
-  }
+  countEl.textContent = String(upcoming.length);
 
-  const visible = showAllUpcoming ? upcomingNames : upcomingNames.slice(0, 5);
-  listEl.innerHTML = visible.length
-    ? visible
+  listEl.innerHTML = upcoming.length
+    ? upcoming
         .map(
-          (name, idx) =>
-            `<li class="upcoming-numbered-item"><span class="upcoming-num-badge">${idx + 1}</span><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(name)}</span></li>`
+          (p) => `
+          <div style="display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--border-subtle);border-radius:10px;background:var(--bg-surface);">
+            <img src="${escapeHtml(getPlayerPhoto(p))}" alt="${escapeHtml(p.name)}" style="width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0;" loading="lazy" onerror="this.src='./assets/avatars/default.svg'" />
+            <div style="min-width:0;flex:1;">
+              <div style="font-weight:700;font-size:0.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.name)}</div>
+              <div style="font-size:0.74rem;color:var(--text-muted);">${escapeHtml(p.role)} · ${escapeHtml(p.category || 'Players')}</div>
+              <div class="mono" style="font-size:0.78rem;font-weight:700;">Base: ${formatINR(p.basePrice)}</div>
+            </div>
+          </div>
+        `
         )
         .join('')
-    : `<li style="color:var(--text-dim);padding:8px 0;">No upcoming players remaining.</li>`;
+    : `<div class="card-subtitle" style="padding:10px;text-align:center;grid-column:1/-1;">No upcoming players remaining.</div>`;
 }
 
 function renderAllTeamsSquads(teamsObj, settings, myTeamId) {
@@ -546,7 +546,7 @@ function startAutoLoop() {
     const current = room?.currentAuction;
     if (!room || room.meta?.status !== 'LIVE' || !current) return;
     const serverNow = Date.now() + serverOffset;
-    const totalSec = Number(current.timerSeconds || room?.settings?.auctionDuration || 10);
+    const totalSec = Number(current.timerSeconds || room?.settings?.auctionDuration || 12);
     const leaseExpired = !room.meta?.coordinatorLeaseUntil || serverNow > Number(room.meta.coordinatorLeaseUntil);
     const shouldCoordinate = room.meta?.coordinatorId === participantId || leaseExpired;
 

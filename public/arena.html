@@ -108,14 +108,6 @@
           </div>
         </section>
 
-        <!-- RIGHT: Dynamic Participating Teams (2–10) -->
-        <aside class="card arena-teams-col">
-          <div class="card-header" style="margin-bottom:10px;">
-            <div class="card-title">Teams</div>
-            <span id="ar-teams-count" class="badge badge-blue mono">0 Teams</span>
-          </div>
-          <div id="ar-team-mini-list" class="team-mini-list"></div>
-        </aside>
       </div>
 
       <!-- BOTTOM: Live Activity, Room Chat & My Squad -->
@@ -131,17 +123,17 @@
         </div>
         <div class="arena-summary-item">
           <span class="arena-summary-label">⏱ Timer</span>
-          <span class="arena-summary-val" id="ar-summary-timer">10s</span>
+          <span class="arena-summary-val" id="ar-summary-timer">12s</span>
         </div>
       </div>
 
       <!-- Compact Upcoming Players Queue -->
       <section class="card" style="padding:0;overflow:hidden;">
         <div class="section-header-aqua">
-          <span>🕒 Upcoming Players (<span id="ar-upcoming-count">0</span>)</span>
-          <button id="ar-upcoming-toggle" type="button" class="btn btn-sm btn-ghost hidden" style="color:#000000;font-weight:700;">View All →</button>
+          <span>UPCOMING PLAYERS</span>
+          <span class="mono" style="font-size:0.82rem;font-weight:700;"><span id="ar-upcoming-count">0</span> Players Upcoming</span>
         </div>
-        <ol id="ar-upcoming-list" class="upcoming-numbered-list"></ol>
+        <div id="ar-upcoming-list" style="padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;"></div>
       </section>
 
       <section class="card">
