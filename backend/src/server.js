@@ -8,6 +8,7 @@ import { ensureRoomIndexes } from './config/indexes.js';
 import healthRouter from './routes/health.js';
 import { createRoomsRouter } from './routes/rooms.js';
 import { initSocketServer } from './sockets/index.js';
+import { recoverActiveAuctions } from './services/auctionService.js';
 
 const PORT = Number(process.env.PORT || 5000);
 const CLIENT_ORIGINS = (process.env.CLIENT_ORIGINS || 'http://localhost:5500,http://127.0.0.1:5500')
@@ -36,6 +37,7 @@ app.use('/api', createRoomsRouter(io));
 
 await connectDatabase();
 await ensureRoomIndexes();
+await recoverActiveAuctions(io);
 
 httpServer.listen(PORT, () => {
   console.info(`[Server] Listening on http://localhost:${PORT}`);
