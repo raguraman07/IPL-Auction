@@ -467,6 +467,7 @@ export async function startAuction(roomId, serverOffsetMs = 0) {
     throw new Error('All players must mark themselves Ready before starting.');
   }
 
+  const allPlayers = Object.values(room.players || {});
   if (!allPlayers.length) {
     throw new Error('Player database is not loaded in this room.');
   }
@@ -482,8 +483,6 @@ export async function startAuction(roomId, serverOffsetMs = 0) {
   }
   const now = Date.now() + Number(serverOffsetMs || 0);
   const settings = normalizeSettings(room.settings || {});
-  const allPlayersMap = room.players || {};
-  const allPlayers = Object.values(room.players || {});
 
   // Build a single randomized auctionQueue (each AVAILABLE player appears once, ordered by categoryOrder)
   const queueIds = [];
@@ -572,6 +571,7 @@ export async function startAuction(roomId, serverOffsetMs = 0) {
 
 export async function cleanupExpiredCompletedRooms(serverOffsetMs = 0) {
   const database = ensureDb();
+  const allPlayers = Object.values(room.players || {});
   if (!allPlayers.length) {
     throw new Error('Player database is not loaded in this room.');
   }
