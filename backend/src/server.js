@@ -39,8 +39,8 @@ await connectDatabase();
 await ensureRoomIndexes();
 await recoverActiveAuctions(io);
 
-httpServer.listen(PORT, () => {
-  console.info(`[Server] Listening on http://localhost:${PORT}`);
+httpServer.listen(PORT, '0.0.0.0', () => {
+  console.info(`[Server] Listening on 0.0.0.0:${PORT}`);
 });
 
 async function shutdown(signal) {
