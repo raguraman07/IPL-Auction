@@ -7,10 +7,13 @@
         ".read": false,
         "$roomId": {
           ".read": true,
-          ".write": "!data.exists() && $roomId.length === 6",
+          ".write": "(!data.exists() && $roomId.length === 6) || (!newData.exists() && data.child('meta/status').val() === 'COMPLETED')",
           "meta": {
             ".write": true,
-            ".validate": "newData.hasChildren(['roomId', 'roomName', 'ownerId', 'status']) && newData.child('roomId').val() === $roomId && (newData.child('status').val() === 'WAITING' || newData.child('status').val() === 'LIVE' || newData.child('status').val() === 'COMPLETED' || newData.child('status').val() === 'CLOSED')"
+            ".validate": "newData.hasChildren(['roomId', 'roomName', 'ownerId', 'status']) && newData.child('roomId').val() === $roomId && (newData.child('status').val() === 'WAITING' || newData.child('status').val() === 'STARTING' || newData.child('status').val() === 'LIVE' || newData.child('status').val() === 'COMPLETED' || newData.child('status').val() === 'CLOSED')"
+          },
+          "auctionQueue": {
+            ".write": true
           },
           "settings": {
             ".write": true,
