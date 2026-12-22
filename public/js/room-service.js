@@ -467,8 +467,22 @@ export async function startAuction(roomId, serverOffsetMs = 0) {
     throw new Error('All players must mark themselves Ready before starting.');
   }
 
+  if (!allPlayers.length) {
+    throw new Error('Player database is not loaded in this room.');
+  }
+
+  // Atomic WAITING -> STARTING lock to prevent simultaneous startAuction calls
+  const startLockTx = await runTransaction(ref(database, roomPath(roomId, 'meta/status')), (s) => {
+    if (s === null) return;
+    if (s !== 'WAITING') return;
+    return 'STARTING';
+  });
+  if (!startLockTx.committed) {
+    throw new Error('Auction is already starting or live.');
+  }
   const now = Date.now() + Number(serverOffsetMs || 0);
   const settings = normalizeSettings(room.settings || {});
+  const allPlayersMap = room.players || {};
   const allPlayers = Object.values(room.players || {});
 
   // Build a single randomized auctionQueue (each AVAILABLE player appears once, ordered by categoryOrder)
@@ -547,13 +561,30 @@ export async function startAuction(roomId, serverOffsetMs = 0) {
     lastResult: null,
   };
 
-  await update(ref(database), startUpdates);
+  try {
+    await update(ref(database), startUpdates);
+  } catch (err) {
+    await set(ref(database, roomPath(roomId, 'meta/status')), 'WAITING').catch(() => {});
+    throw err;
+  }
   await logRoomActivity(roomId, 'AUCTION_STARTED', `Auction started! First player: [${activeCategory}] ${firstPick.name}.`);
 }
 
 export async function cleanupExpiredCompletedRooms(serverOffsetMs = 0) {
   const database = ensureDb();
-  const now = Date.now() + Number(serverOffsetMs || 0);
+  if (!allPlayers.length) {
+    throw new Error('Player database is not loaded in this room.');
+  }
+
+  // Atomic WAITING -> STARTING lock to prevent simultaneous startAuction calls
+  const startLockTx = await runTransaction(ref(database, roomPath(roomId, 'meta/status')), (s) => {
+    if (s === null) return;
+    if (s !== 'WAITING') return;
+    return 'STARTING';
+  });
+  if (!startLockTx.committed) {
+    throw new Error('Auction is already starting or live.');
+  }
   try {
     const snap = await get(ref(database, ROOMS_ROOT));
     if (!snap.exists()) return 0;
