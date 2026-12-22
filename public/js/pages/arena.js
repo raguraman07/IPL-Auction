@@ -366,7 +366,9 @@ function renderUpcomingPlayers(data) {
 function renderAllTeamsSquads(teamsObj, settings, myTeamId) {
   const el = document.getElementById('allteams-content');
   if (!el) return;
-  const teams = Object.values(teamsObj || {}).sort((a, b) => Number(b.remainingPurse || 0) - Number(a.remainingPurse || 0));
+  const teams = Object.values(teamsObj || {})
+    .filter((t) => Boolean(t.ownerId))
+    .sort((a, b) => Number(b.remainingPurse || 0) - Number(a.remainingPurse || 0));
   if (!teams.length) {
     el.innerHTML = `<div class="empty-state"><p class="card-subtitle">No participating teams found.</p></div>`;
     return;
@@ -611,7 +613,6 @@ bidBtn.addEventListener('click', async () => {
       amount: nextBid,
       serverOffsetMs: serverOffset,
     });
-    showToast(`Bid placed: ${formatINR(nextBid)}!`, 'success');
   } catch (err) {
     showToast(friendlyError(err), 'error');
   } finally {
