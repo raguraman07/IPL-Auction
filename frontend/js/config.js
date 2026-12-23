@@ -2,7 +2,7 @@
  * Centralized Frontend Configuration
  * Automatically uses localhost:5000 in local dev, and the Render backend URL in production.
  */
-const PRODUCTION_BACKEND_URL = 'https://ipl-auction-0m8d.onrender.com';
+const PRODUCTION_BACKEND_URL = 'https://ipl-auction-0m8d.onrender.com//api/rooms';
 
 const isLocal =
   typeof window !== 'undefined' &&
