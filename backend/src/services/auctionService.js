@@ -18,7 +18,7 @@ const DEFAULT_CATEGORY_ORDER = [
 let cachedPlayers = null;
 function loadPlayersDataset() {
   if (cachedPlayers) return cachedPlayers;
-  const playersPath = path.resolve('..', 'public', 'data', 'players.json');
+  const playersPath = path.resolve('..', 'frontend', 'data', 'players.json');
   cachedPlayers = JSON.parse(fs.readFileSync(playersPath, 'utf8'));
   return cachedPlayers;
 }

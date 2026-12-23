@@ -10,7 +10,7 @@ const MAX_PARTICIPANTS = 10;
 let cachedTeams = null;
 function loadTeamsDataset() {
   if (cachedTeams) return cachedTeams;
-  const teamsPath = path.resolve('..', 'public', 'data', 'teams.json');
+  const teamsPath = path.resolve('..', 'frontend', 'data', 'teams.json');
   cachedTeams = JSON.parse(fs.readFileSync(teamsPath, 'utf8'));
   return cachedTeams;
 }
