@@ -1,4 +1,4 @@
-import { configured } from '../firebase-init.js';
+import { configured } from '../room-service.js';
 import { getParticipantId, getDisplayName, getRoomIdFromUrl } from '../session.js';
 import {
   subscribeConnection,

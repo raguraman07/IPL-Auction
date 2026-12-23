@@ -9,7 +9,10 @@ import {
   apiSelectTeam,
   apiSetReady,
   connectRoomSocket,
+  BACKEND_URL,
 } from './api-client.js';
+
+export const configured = Boolean(BACKEND_URL);
 
 export const DEFAULT_CATEGORY_ORDER = [
   'Batters',

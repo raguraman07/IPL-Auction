@@ -3,7 +3,7 @@
  *
  * Uses `sessionStorage` so each browser tab can act as a separate friend when
  * testing multiplayer rooms on the same machine, while 100% of room, team,
- * purse, bid, and auction state lives in Firebase Realtime Database.
+ * purse, bid, and auction state lives in Backend Realtime Database.
  */
 
 const KEY_PID = 'iplArena_participantId';

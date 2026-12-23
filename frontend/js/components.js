@@ -54,8 +54,8 @@ export function renderConfigBanner(containerId = 'config-banner-slot') {
   slot.innerHTML = `
     <div class="config-banner container">
       <div>
-        <strong>Firebase Realtime Database Setup Required:</strong>
-        Paste your Firebase Web App config into <code>public/js/firebase-config.js</code> and deploy <code>database.rules.json</code>.
+        <strong>MongoDB Atlas + Socket.IO Setup Required:</strong>
+        Paste your Backend Web App config into <code>frontend/js/config.js</code> and deploy <code>database.rules.json</code>.
         Works 100% on the free Spark plan — no login, Storage, or Cloud Functions required.
       </div>
       <span class="badge badge-gold">See README.md</span>

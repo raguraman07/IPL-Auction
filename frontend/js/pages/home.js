@@ -1,4 +1,4 @@
-import { configured } from '../firebase-init.js';
+import { configured } from '../room-service.js';
 import { getParticipantId, getDisplayName, setDisplayName } from '../session.js';
 import { DEFAULT_CATEGORY_ORDER, createRoom, joinRoom, subscribeConnection } from '../room-service.js';
 import { LOCAL_TEAM_LOGOS } from '../assets.js';

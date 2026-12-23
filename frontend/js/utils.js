@@ -185,19 +185,19 @@ export function friendlyError(err) {
     return 'Please enter a valid email address.';
   }
   if (code.includes('user-disabled')) {
-    return 'This account has been disabled in Firebase Authentication. Contact the administrator.';
+    return 'This account has been disabled in Backend Authentication. Contact the administrator.';
   }
   if (code.includes('wrong-password')) {
     return 'Incorrect password. Please try again.';
   }
   if (code.includes('user-not-found')) {
-    return 'No Firebase Authentication account was found for this email address.';
+    return 'No Backend Authentication account was found for this email address.';
   }
   if (code.includes('invalid-credential')) {
-    return 'Invalid email or password. Verify this account exists in Firebase Console → Authentication → Users.';
+    return 'Invalid email or password. Verify this account exists in Backend Console → Authentication → Users.';
   }
   if (code.includes('permission-denied') || raw.toUpperCase().includes('PERMISSION_DENIED')) {
-    return 'Action rejected by Firebase Security Rules. Check your role, purse, bid increment, and timer.';
+    return 'Action rejected by Backend Security Rules. Check your role, purse, bid increment, and timer.';
   }
   if (code.includes('too-many-requests')) {
     return 'Too many failed attempts. Please wait a moment and try again.';
@@ -205,5 +205,5 @@ export function friendlyError(err) {
   if (code.includes('network-request-failed')) {
     return 'Network error. Please check your internet connection.';
   }
-  return raw.replace(/^Firebase:\s*/i, '').trim();
+  return raw.replace(/^Backend:\s*/i, '').trim();
 }
