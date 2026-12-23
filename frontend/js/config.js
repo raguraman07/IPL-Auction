@@ -3,7 +3,7 @@
  * Automatically uses localhost:5000 in local dev, and your Render backend URL in production.
  * Update PRODUCTION_BACKEND_URL after deploying to Render.
  */
-const PRODUCTION_BACKEND_URL = 'https://YOUR-RENDER-BACKEND.onrender.com';
+const PRODUCTION_BACKEND_URL = 'https://ipl-auction-0m8d.onrender.com/';
 
 const isLocal =
   typeof window !== 'undefined' &&
