@@ -11,9 +11,12 @@ import { initSocketServer } from './sockets/index.js';
 import { recoverActiveAuctions } from './services/auctionService.js';
 
 const PORT = Number(process.env.PORT || 5000);
-const CLIENT_ORIGINS = (process.env.CLIENT_ORIGINS || 'http://localhost:5500,http://127.0.0.1:5500')
+const CLIENT_ORIGINS = (
+  process.env.CLIENT_ORIGINS ||
+  'https://iplatti.vercel.app,http://localhost:5500,http://127.0.0.1:5500'
+)
   .split(',')
-  .map((s) => s.trim())
+  .map((s) => s.trim().replace(/\/+$/, ''))
   .filter(Boolean);
 
 const app = express();

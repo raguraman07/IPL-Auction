@@ -65,6 +65,7 @@ const selectedBadge = document.getElementById('cr-selected-badge');
 const submitBtn = document.getElementById('cr-submit');
 
 function renderCreatorTeams() {
+  if (!selectedBadge || !teamGrid) return;
   selectedBadge.textContent = `${selectedTeams.length} / ${targetTeamCount} Selected`;
   const exactMatch = selectedTeams.length === targetTeamCount;
   submitBtn.disabled = !exactMatch;
