@@ -198,6 +198,8 @@ document.getElementById('create-room-form').addEventListener('submit', async (e)
     errBox.textContent = friendlyError(err);
     errBox.classList.remove('hidden');
   } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Create Room';
     renderCreatorTeams();
   }
 });
